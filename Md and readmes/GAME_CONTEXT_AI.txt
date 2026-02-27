@@ -1,0 +1,160 @@
+﻿RTA'S WHISPER - COMPLETE AI CONTEXT PACK
+Version: project snapshot context
+
+========================================
+1) CORE GAME IDENTITY
+========================================
+Title: Rta's Whisper - The Hymns of Creation
+Genre: Browser-based visual novel with Vedic lore + interactive systems
+Scope: Rigveda-inspired journey across 10 Mandalas
+Data scale: 1028 hymns total, 10552 stanzas total (from mandala JSON files)
+
+Player role:
+- The player is "Seeker" (custom name + gender selection at start)
+- Guided through ritual, philosophy, and self-inquiry
+
+Core guides:
+- Apsara: emotional/devotional interpretation
+- Gandharva: analytical/ritual interpretation
+
+
+
+C) Choice systems
+- Intro identity choice (Heart/Mind/Unity)
+- Hymn approach choices
+- Ritual choices
+- Deep answer choices at major moments
+
+
+ 
+G) Codex and educational layer
+- Codex entries unlock through choices and progression
+- Meaning modal for hymn text, deities, themes
+- Educational systems include glossary, deity encyclopedia, quizzes, bookmarks
+
+H) Achievements and blessings
+Example achievements:
+- heartPath, mindPath, unityPath
+- puzzleMaster, scholar, debateMaster, rtaWeaver
+
+Blessings exist for:
+- Agni
+- Indra
+- Varuna
+- Saraswati
+
+I) Minigames
+Includes music/skill minigames such as:
+- Yajna Offering
+- Veena Mantra
+- Sama Veda Rhythm
+- Gandharva Challenge
+- Apsara Dance
+Some unlock by mandala progression.
+
+========================================
+4) CHARACTER ROSTER FOR AI CONTEXT
+========================================
+Primary recurring:
+- Seeker (Player / You)
+- Apsara
+- Gandharva
+- Narrator
+
+
+========================================
+5) CHARACTER PROFILES + PERSONALITY
+========================================
+Seeker:
+- Curious, sincere, asks direct questions
+- Learns through guided dialogue
+- Not an expert voice; acts as perspective anchor
+
+Apsara:
+- Warm, devotional, symbolic, emotionally intelligent
+- Frames hymns as inner transformation and lived feeling
+- Uses metaphors and nurturing language
+
+Gandharva:
+- Precise, conceptual, ritual-philosophical
+- Frames hymns through structure, function, and interpretation logic
+- Often clarifies terms, process, and meaning architecture
+
+Narrator:
+- Scene framing voice
+- Concise atmospheric transitions
+
+Rishi voices:
+- Used for authenticity and key hymn emphasis
+- Often appear in spotlight hymns to anchor script in tradition
+
+========================================
+6) SPEAKING STYLE EXAMPLES (FOR FUTURE AI)
+========================================
+Apsara-style examples:
+- "The ritual is not just action, but intention made manifest."
+- "It opens the doors of perception, allowing communion with the divine."
+- "Order is not rigidity but dynamic balance."
+
+Gandharva-style examples:
+- "He transforms the material into the spiritual."
+- "Power without direction is chaos."
+- "The Veda ends in silence and honest uncertainty."
+
+Seeker-style examples:
+- "What makes Agni the chosen priest?"
+- "How did Atri save the Sun?"
+- "Even the Veda does not claim to know everything?"
+
+Spotlight rishi-line examples:
+- Grtsamada: "He who slew the Dragon... he, O men, is Indra."
+- Vishvamitra (Gayatri context): prayer for illumination of intelligence
+- Vasistha: confession and request for forgiveness before Varuna
+
+========================================
+7) IMPORTANT SPOTLIGHT HYMNS IN CURRENT SCRIPT
+========================================
+- 2.12 (Who is Indra?)
+- 2.33 (Rudra as fierce healer)
+- 3.62 (Gayatri mantra)
+- 4.18 (Birth of Indra)
+- 5.40 (Solar eclipse restoration)
+- 6.53 (Pusan, lord of paths)
+- 7.86 (Confession to Varuna)
+- 8.48 (Soma ecstasy / immortality declaration)
+- 9.113 (Prayer for heavenly light)
+- 10.129 (Nasadiya, creation uncertainty)
+
+========================================
+8) AI WRITING GUARDRAILS FOR THIS PROJECT
+========================================
+When generating future dialogue/content:
+1. Keep Apsara and Gandharva distinct and complementary.
+2. Use Heart/Mind/Unity as interpretation channels, not moral alignment.
+3. Preserve Vedic framing and terminology (Rta, hymn, sacrifice, seer).
+4. Let Seeker ask and discover; avoid making Seeker omniscient.
+5. Match chapter tone:
+   - Mandala 1 can support rich back-and-forth dialogue.
+   - Later mandalas currently use many concise bridge steps, except spotlight hymns.
+6. Keep respectful, reflective tone; avoid modern slang in sacred passages.
+
+========================================
+9) TECH CONTEXT SUMMARY
+========================================
+Core files in runtime:
+- index.html (entry + script load order)
+- game.js (state, scenes, progression, save/load, achievements)
+- mandala1.js ... mandala10.js (chapter scenes + choices)
+- stanza_system.js (optional stanza side-content system)
+- minigames/minigames.js + related minigame modules
+- educational.js (encyclopedia, glossary, quiz, bookmarks)
+- codex.json + json/mandala_1..10.json (content data)
+
+Libraries loaded in index:
+- Tone.js
+- GSAP
+- html2canvas
+
+========================================
+END OF CONTEXT PACK
+========================================

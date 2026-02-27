@@ -1,0 +1,94 @@
+PRD — Ṛta's Whisper (working title)
+
+Product
+- Narrative-driven interactive visual novel exploring the Rigveda through hymns and reflections.
+- Platform: Web (desktop + mobile browsers).
+
+Vision
+- One-line: An evocative VN that teaches and lets players experience Rigvedic hymns through story, reflection and light puzzles.
+- Goal: Create a contemplative, accessible web experience combining spoken/typed verse, collectible codex entries, and affinity-driven branching (Heart / Mind / Unity).
+
+Target Audience
+- Primary: VN and interactive fiction players (16+).
+- Secondary: Students/researchers of Vedic literature, educational platforms.
+
+Files Reviewed
+- index.html, game.js, audio.js, codex.json, lore_data.json, stanza_system.js
+
+Core Features (implemented or required)
+- Scene engine with typewriter text, next/back, autosave and slot saves.
+- Mandala structure: 10 mandalas, hymn-by-hymn progression; mandala JSONs loaded lazily.
+- Stanza reflections: Apsara/Gandharva commentary, unlockable CGs/scenes/lore.
+- Affinity system: `heart`, `mind`, `unity` values influence choices/endings.
+- Codex & Lore: Unlockable entries (codex.json) and meaning modal.
+- Mantra puzzle: Glyph selection puzzle with hints, rewards, and progression.
+- Audio: WebAudio synthesis + audio element BGM (AudioManager in audio.js).
+- Accessibility: TTS, dyslexia font toggle, color-blind modes, haptic/audio fallback.
+- UX: HUD (Bhakti/Jnana/Yoga), FABs for Codex/Save/Menu, cinematic intro, character creation.
+
+Technical Requirements & Constraints
+- Browser-first; AudioContext must be resumed on user interaction (already handled).
+- Uses localStorage keys: `rta_autosave_v1`, `rta_save_v1`, `rta_save_slot_X`.
+- Asset inventory required: BG images (`bg/`), sprites (`sprite/`), audio files (`audio/`), rigveda JSONs.
+- CDNs used for html2canvas, Tone.js, GSAP — consider bundling for offline/packaged builds.
+- Performance: lazy-load mandala JSONs, cap html2canvas scale.
+
+UI / UX Requirements
+- Dialog system: typewriter, auto/skip controls, speaker highlight, sprite transitions.
+- Stanza/Meaning modal: show Sanskrit, translation, explanation, deities, themes.
+- Save/Load: manual slot saves + autosave; restore visual state (BG, sprites, scene/step).
+- Mobile: landscape-first prompt, orientation lock option; touch-friendly controls.
+
+Audio & SFX
+- BGM mapped per scene/mandala via `AudioManager.selectBGMForScene`.
+- Ambience via WebAudio synthesized drones/noise (void/fire/water/nature/celestial).
+- SFX: typewriter, hover, scene-change, character chimes; volumes controlled by settings.
+- Missing MP3 assets: provide synthesized fallback or procure licensed tracks.
+
+Assets Needed for MVP (Mandala I)
+- Backgrounds referenced in `index.html` (optimize for web).
+- Sprites for player, Apsara, Gandharva (poses/variants).
+- Audio tracks: `audio/intro.mp3`, `audio/main.mp3`, `audio/meditation.mp3`, SFX or rely on AudioManager.
+- Data: `rigveda_data.js`/`rigveda_data.json`, `codex.json`, `json/mandala_2.json` etc.
+
+Deliverables for MVP (Mandala I)
+- Playable Mandala I: hymn navigation, stanza reflections, mantra puzzle, codex entries, save/load.
+- Accessibility toggles (TTS, dyslexia font, CB modes).
+- Basic audio (synth ambience + at least one BGM track).
+- README: quick start and content source notes; asset manifest.
+
+Milestones & Estimates (2 devs, 1 artist, 1 audio)
+- M0 (1 week): Stabilize VN engine, autosave, tutorial.
+- M1 (4–6 weeks): Ship Mandala I content and features above.
+- M2 (6–8 weeks): Add Mandalas 2–5 and audio polish.
+- M3 (4 weeks): Final content, localization, QA, accessibility pass.
+- Beta → RC: 2 weeks.
+
+Risks & Mitigations
+- Missing audio assets: use AudioManager synthesis and source licensed tracks.
+- Large data: lazy-load mandala JSONs and compress media.
+- Cultural sensitivity: consult subject-matter experts for translation/interpretation and cite sources.
+
+Acceptance Criteria
+- New Game → cinematic → tutorial starts and HUD updates.
+- Mandala I playable end-to-end, autosave present and loads correctly.
+- Stanza reflections unlock CG/lore and update codex.
+- Mantra puzzle functions with hints, rewards and advances hymns.
+- Accessibility toggles work and TTS reads dialogue when enabled.
+
+QA Checklist (quick)
+- Scene progression: next/back/auto/skip operate without UI conflicts.
+- Save/load: visual state and scene/step restored.
+- Audio: BGM & ambience start on first interaction; volumes adjustable.
+- Data: mandala JSONs load lazily; codex entries populate.
+- Screenshots: html2canvas capture works when triggered.
+
+Next steps (choose one)
+- Produce an asset manifest from repo references.
+- Create issue board / task list for M1 implementation.
+- Draft acceptance test scripts for QA.
+
+Contact & Notes
+- All hymns/data are in `rigveda_data` and `json/` folders; ensure license/source citations in final release.
+
+--- End PRD ---

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "description": "Mandala 1 chapter slices: paths and hymn id ranges (inclusive). Edit ranges if your part files use different splits.",
+  "parts": [
+    {
+      "key": "part1",
+      "dataPath": "json/mandala_1_part1.json",
+      "vnPath": "json/mandala_1_part1_vn.json",
+      "hymnStart": 1,
+      "hymnEnd": 39
+    },
+    {
+      "key": "part2",
+      "dataPath": "json/mandala_1_part2.json",
+      "vnPath": "json/mandala_1_part2_vn.json",
+      "hymnStart": 40,
+      "hymnEnd": 77
+    },
+    {
+      "key": "part3",
+      "dataPath": "json/mandala_1_part3.json",
+      "vnPath": null,
+      "hymnStart": 78,
+      "hymnEnd": 115
+    },
+    {
+      "key": "part4",
+      "dataPath": "json/mandala_1_part4.json",
+      "vnPath": null,
+      "hymnStart": 116,
+      "hymnEnd": 153
+    },
+    {
+      "key": "part5",
+      "dataPath": "json/mandala_1_part5.json",
+      "vnPath": null,
+      "hymnStart": 154,
+      "hymnEnd": 191
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rigveda - Scene Transitions</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #0a0a15;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        .demo-scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .scene-label {
+            font-size: 80px;
+            color: var(--gold);
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        #fade {
+            background: #000;
+            opacity: 0;
+        }
+
+        #wipe {
+            background: #000;
+            transform: translateX(-100%);
+        }
+
+        #circle {
+            background: #000;
+            clip-path: circle(0% at 50% 50%);
+        }
+
+        #flash {
+            background: #fff;
+            opacity: 0;
+        }
+
+        #divine {
+            background: radial-gradient(ellipse, rgba(212, 175, 55, 0) 0%, rgba(212, 175, 55, 0.3) 50%, #000 100%);
+            opacity: 0;
+        }
+
+        .blinds {
+            display: flex;
+            height: 100%;
+        }
+
+        .blind {
+            flex: 1;
+            background: #000;
+            transform: scaleY(0);
+            transform-origin: top;
+        }
+
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 200;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid var(--gold);
+        }
+
+        .controls h3 {
+            color: var(--gold);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--text);
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: rgba(212, 175, 55, 0.3);
+            transform: translateX(-5px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="demo-scene" id="scene">
+        <div class="scene-label" id="label">Scene A</div>
+    </div>
+    <div class="overlay" id="fade"></div>
+    <div class="overlay" id="wipe"></div>
+    <div class="overlay" id="circle"></div>
+    <div class="overlay" id="flash"></div>
+    <div class="overlay" id="divine"></div>
+    <div class="overlay" id="blinds">
+        <div class="blinds" id="blindsBox"></div>
+    </div>
+
+    <div class="controls">
+        <h3>Transitions</h3>
+        <button class="btn" onclick="play('fade')">Fade to Black</button>
+        <button class="btn" onclick="play('wipe')">Wipe</button>
+        <button class="btn" onclick="play('circle')">Circle Iris</button>
+        <button class="btn" onclick="play('blinds')">Blinds</button>
+        <button class="btn" onclick="play('flash')">Flash</button>
+        <button class="btn" onclick="play('divine')">Divine Light</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        let current = 'A';
+        const blindsBox = document.getElementById('blindsBox');
+        for (let i = 0; i < 12; i++) { const b = document.createElement('div'); b.className = 'blind'; blindsBox.appendChild(b); }
+
+        function swap() {
+            current = current === 'A' ? 'B' : 'A';
+            document.getElementById('scene').style.background = current === 'A' ? '#0a0a15' : '#150a0a';
+            document.getElementById('label').textContent = 'Scene ' + current;
+        }
+
+        function play(type) {
+            const tl = gsap.timeline();
+            if (type === 'fade') {
+                tl.to('#fade', { opacity: 1, duration: 0.5 }).call(swap).to('#fade', { opacity: 0, duration: 0.5 });
+            } else if (type === 'wipe') {
+                tl.to('#wipe', { x: '0%', duration: 0.5 }).call(swap).to('#wipe', { x: '100%', duration: 0.5 }).set('#wipe', { x: '-100%' });
+            } else if (type === 'circle') {
+                tl.to('#circle', { clipPath: 'circle(150% at 50% 50%)', duration: 0.6 }).call(swap)
+                    .to('#circle', { clipPath: 'circle(0% at 50% 50%)', duration: 0.6 });
+            } else if (type === 'blinds') {
+                const blinds = document.querySelectorAll('.blind');
+                tl.to(blinds, { scaleY: 1, duration: 0.3, stagger: 0.02 }).call(swap)
+                    .to(blinds, { scaleY: 0, duration: 0.3, stagger: 0.02, transformOrigin: 'bottom' })
+                    .set(blinds, { transformOrigin: 'top' });
+            } else if (type === 'flash') {
+                tl.to('#flash', { opacity: 1, duration: 0.1 }).call(swap).to('#flash', { opacity: 0, duration: 0.4 });
+            } else if (type === 'divine') {
+                tl.to('#divine', { opacity: 1, duration: 0.6 }).call(swap).to('#divine', { opacity: 0, duration: 0.8 });
+            }
+        }
+    </script>
+</body>
+
+</html>

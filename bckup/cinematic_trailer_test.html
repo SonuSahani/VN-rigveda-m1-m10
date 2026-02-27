@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ṛta's Whisper — Cinematic Trailer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BA;
+            --gold-dark: #8B7355;
+            --saffron: #FF8C42;
+            --text: #ECE5D8;
+            --bg-dark: #050510;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: var(--bg-dark);
+            overflow: hidden;
+            color: var(--text);
+            cursor: none;
+        }
+
+        /* Custom cursor */
+        .custom-cursor {
+            position: fixed;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.08s;
+            mix-blend-mode: screen;
+        }
+
+        .custom-cursor::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Canvas containers */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        #particle-canvas,
+        #fire-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #particle-canvas {
+            z-index: 15;
+        }
+
+        #fire-canvas {
+            z-index: 16;
+        }
+
+        .overlay-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* Letterbox cinematic bars */
+        .letterbox {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: 12%;
+            background: #000;
+            z-index: 50;
+        }
+
+        .letterbox-top {
+            top: -12%;
+        }
+
+        .letterbox-bottom {
+            bottom: -12%;
+        }
+
+        /* Vignette */
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.7) 100%);
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        /* Film grain overlay */
+        .film-grain {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            z-index: 25;
+            pointer-events: none;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            animation: grain 0.3s steps(6) infinite;
+        }
+
+        @keyframes grain {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            20% {
+                transform: translate(-5%, -8%);
+            }
+
+            40% {
+                transform: translate(3%, 12%);
+            }
+
+            60% {
+                transform: translate(-8%, 5%);
+            }
+
+            80% {
+                transform: translate(6%, -3%);
+            }
+        }
+
+        /* Chromatic aberration overlay */
+        .chromatic-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 22;
+            pointer-events: none;
+            opacity: 0;
+            mix-blend-mode: screen;
+        }
+
+        /* God-ray container */
+        .god-rays {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200%;
+            height: 100%;
+            z-index: 5;
+            opacity: 0;
+            background: conic-gradient(from 90deg at 50% 0%,
+                    transparent 0deg, rgba(255, 200, 100, 0.12) 8deg, transparent 16deg,
+                    rgba(255, 200, 100, 0.06) 34deg, transparent 42deg,
+                    rgba(255, 200, 100, 0.1) 60deg, transparent 68deg,
+                    rgba(255, 200, 100, 0.05) 90deg, transparent 98deg,
+                    rgba(255, 200, 100, 0.12) 120deg, transparent 128deg,
+                    rgba(255, 200, 100, 0.06) 150deg, transparent 158deg,
+                    rgba(255, 200, 100, 0.1) 175deg, transparent 180deg);
+            animation: rayRotate 80s linear infinite;
+        }
+
+        @keyframes rayRotate {
+            from {
+                transform: translateX(-50%) rotate(0deg);
+            }
+
+            to {
+                transform: translateX(-50%) rotate(360deg);
+            }
+        }
+
+        /* Bloom glow layer */
+        .bloom-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 8;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(circle at 50% 40%, rgba(212, 175, 55, 0.15) 0%, transparent 60%);
+            filter: blur(40px);
+        }
+
+        /* Mandala decoration */
+        .mandala-bg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150vmax;
+            height: 150vmax;
+            z-index: 2;
+            opacity: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                    transparent 30%, rgba(212, 175, 55, 0.02) 40%,
+                    transparent 50%, rgba(212, 175, 55, 0.01) 60%, transparent 70%);
+            animation: mandalaRotate 120s linear infinite;
+        }
+
+        @keyframes mandalaRotate {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        /* Title container */
+        .title-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            padding: 5vh 5vw;
+            overflow: hidden;
+        }
+
+        .sanskrit-title {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(40px, min(8vw, 14vh), 100px);
+            color: var(--gold);
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.6), 0 0 80px rgba(212, 175, 55, 0.3), 0 0 160px rgba(212, 175, 55, 0.15);
+            letter-spacing: 0.1em;
+            opacity: 0;
+            transform: scale(1.5);
+        }
+
+        .english-title {
+            font-size: clamp(20px, min(4vw, 7vh), 50px);
+            color: var(--text);
+            letter-spacing: 0.35em;
+            margin-top: 15px;
+            opacity: 0;
+            transform: translateY(30px);
+            text-shadow: 0 0 20px rgba(236, 229, 216, 0.3);
+        }
+
+        .subtitle {
+            font-size: clamp(11px, min(1.6vw, 2.5vh), 18px);
+            color: rgba(236, 229, 216, 0.6);
+            letter-spacing: 0.5em;
+            margin-top: 35px;
+            text-transform: uppercase;
+            opacity: 0;
+        }
+
+        /* Narration */
+        .narration-container {
+            position: fixed;
+            bottom: 15%;
+            left: 8%;
+            right: 8%;
+            text-align: center;
+            z-index: 60;
+            pointer-events: none;
+        }
+
+        .narration-text {
+            font-size: clamp(14px, min(2.2vw, 3.5vh), 24px);
+            color: var(--text);
+            line-height: 1.9;
+            text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.9);
+            opacity: 0;
+        }
+
+        .narration-text .highlight {
+            color: var(--gold);
+            font-weight: 600;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+        .narration-sanskrit {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(18px, min(3vw, 4.5vh), 36px);
+            color: var(--gold);
+            margin-bottom: 20px;
+            opacity: 0;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Scene title */
+        .scene-title {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 70;
+            text-align: center;
+            opacity: 0;
+        }
+
+        .scene-title h2 {
+            font-size: clamp(28px, min(5vw, 8vh), 68px);
+            color: var(--gold);
+            letter-spacing: 0.25em;
+            text-shadow: 0 0 50px rgba(212, 175, 55, 0.7);
+        }
+
+        .scene-title p {
+            font-size: clamp(14px, 2vw, 24px);
+            color: var(--text);
+            letter-spacing: 0.5em;
+            margin-top: 18px;
+            text-transform: uppercase;
+        }
+
+        /* Deity reveal */
+        .deity-reveal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 80;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .deity-silhouette {
+            width: min(250px, 40vh);
+            height: min(420px, 65vh);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .deity-inner {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top,
+                    rgba(255, 140, 50, 0.5) 0%, rgba(212, 175, 55, 0.3) 30%,
+                    rgba(212, 175, 55, 0.15) 60%, transparent 100%);
+            clip-path: polygon(50% 0%, 82% 8%, 92% 38%, 96% 58%, 92% 78%, 72% 100%, 28% 100%, 8% 78%, 4% 58%, 8% 38%, 18% 8%);
+            animation: deityPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes deityPulse {
+
+            0%,
+            100% {
+                filter: brightness(1) blur(0px);
+                opacity: 0.9;
+            }
+
+            50% {
+                filter: brightness(1.4) blur(3px);
+                opacity: 1;
+            }
+        }
+
+        .deity-energy-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.1), inset 0 0 40px rgba(212, 175, 55, 0.05);
+            animation: ringPulse 3s ease-in-out infinite;
+        }
+
+        .deity-energy-ring:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            animation-delay: 0.5s;
+            opacity: 0.6;
+        }
+
+        .deity-energy-ring:nth-child(3) {
+            width: 600px;
+            height: 600px;
+            animation-delay: 1s;
+            opacity: 0.3;
+        }
+
+        @keyframes ringPulse {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.1) rotate(5deg);
+                opacity: 0.8;
+            }
+        }
+
+        .deity-name {
+            position: absolute;
+            bottom: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(36px, 5vw, 76px);
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            text-shadow: 0 0 60px rgba(212, 175, 55, 0.8), 0 0 120px rgba(212, 175, 55, 0.4);
+            white-space: nowrap;
+        }
+
+        /* Character sprites */
+        .character-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 55;
+            pointer-events: none;
+        }
+
+        .character-sprite {
+            position: absolute;
+            bottom: -100%;
+            height: 80vh;
+            opacity: 0;
+            filter: brightness(0.85) drop-shadow(0 0 20px rgba(0, 0, 0, 0.5));
+        }
+
+        .character-sprite.apsara {
+            left: 28%;
+            transform: translateX(-50%);
+        }
+
+        .character-sprite.gandharva {
+            right: 8%;
+        }
+
+        /* Flash & Fade */
+        .flash-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 220, 150, 0.95), white);
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .fade-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 150;
+            opacity: 1;
+        }
+
+        /* Controls */
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 300;
+            display: flex;
+            gap: 12px;
+        }
+
+        .control-btn {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: var(--gold-light);
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            transition: all 0.3s;
+            pointer-events: auto;
+            backdrop-filter: blur(4px);
+        }
+
+        .control-btn:hover {
+            background: rgba(212, 175, 55, 0.15);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Progress bar */
+        .progress-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            z-index: 300;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Sound button */
+        .sound-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 300;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold-light);
+            padding: 10px 18px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .sound-btn:hover {
+            background: rgba(212, 175, 55, 0.15);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="fade-overlay" id="fadeOverlay"></div>
+    <div class="flash-overlay" id="flashOverlay"></div>
+    <div class="letterbox letterbox-top" id="letterboxTop"></div>
+    <div class="letterbox letterbox-bottom" id="letterboxBottom"></div>
+    <div id="canvas-container"></div>
+    <div class="mandala-bg" id="mandalaBg"></div>
+    <div class="god-rays" id="godRays"></div>
+    <div class="bloom-layer" id="bloomLayer"></div>
+    <canvas id="particle-canvas"></canvas>
+    <canvas id="fire-canvas"></canvas>
+    <div class="chromatic-overlay" id="chromaticOverlay"></div>
+    <div class="vignette"></div>
+    <div class="film-grain"></div>
+
+    <!-- Title -->
+    <div class="title-container" id="titleContainer">
+        <div class="sanskrit-title" id="sanskritTitle">ऋग्वेद</div>
+        <div class="english-title" id="englishTitle">RIGVEDA</div>
+        <div class="subtitle" id="subtitle">The Book of Hymns</div>
+    </div>
+
+    <!-- Scene Title -->
+    <div class="scene-title" id="sceneTitle">
+        <h2 id="sceneTitleText">MANDALA I</h2>
+        <p id="sceneSubtitleText">Hymns to Agni</p>
+    </div>
+
+    <!-- Characters -->
+    <div class="character-container">
+        <img class="character-sprite apsara" id="apsaraSprite" src="sprite/apa/apsara_guiding_glow.png" alt="Apsara">
+        <img class="character-sprite gandharva" id="gandharvaSprite" src="sprite/gan/gandharva_Explaining Pose.png"
+            alt="Gandharva">
+    </div>
+
+    <!-- Narration -->
+    <div class="narration-container" id="narrationContainer">
+        <div class="narration-sanskrit" id="narrationSanskrit"></div>
+        <div class="narration-text" id="narrationText"></div>
+    </div>
+
+    <!-- Deity Reveal -->
+    <div class="deity-reveal" id="deityReveal">
+        <div class="deity-silhouette">
+            <div class="deity-inner"></div>
+        </div>
+        <div class="deity-energy-ring"></div>
+        <div class="deity-energy-ring"></div>
+        <div class="deity-energy-ring"></div>
+        <div class="deity-name" id="deityName">AGNI</div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <button class="control-btn" id="playBtn" onclick="playTrailer()">▶ PLAY</button>
+        <button class="control-btn" id="skipBtn" onclick="skipToEnd()">⏭ SKIP</button>
+        <button class="control-btn" id="replayBtn" onclick="replayTrailer()" style="display: none;">↺ REPLAY</button>
+    </div>
+    <button class="sound-btn" id="soundBtn" onclick="toggleSound()">🔇</button>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <script>
+        // ========================================
+        // WEB AUDIO ENGINE
+        // ========================================
+        let audioCtx, audioEnabled = false, masterGain;
+
+        function initAudio() {
+            if (audioCtx) return;
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = 0.25;
+            masterGain.connect(audioCtx.destination);
+        }
+
+        function playDrone() {
+            if (!audioCtx || !audioEnabled) return;
+            const droneGain = audioCtx.createGain();
+            droneGain.gain.setValueAtTime(0, audioCtx.currentTime);
+            droneGain.gain.linearRampToValueAtTime(0.12, audioCtx.currentTime + 4);
+            droneGain.connect(masterGain);
+
+            [65.41, 130.81, 196.0, 261.63].forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                osc.type = i === 0 ? 'triangle' : 'sine';
+                osc.frequency.value = freq;
+                const g = audioCtx.createGain();
+                g.gain.value = i === 0 ? 0.25 : 0.08;
+                osc.connect(g); g.connect(droneGain);
+                osc.start(); osc.stop(audioCtx.currentTime + 50);
+            });
+        }
+
+        function playChime(freq = 880, delay = 0) {
+            if (!audioCtx || !audioEnabled) return;
+            setTimeout(() => {
+                const osc = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                g.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 2.5);
+                osc.connect(g); g.connect(masterGain);
+                osc.start(); osc.stop(audioCtx.currentTime + 3);
+            }, delay);
+        }
+
+        function playImpact() {
+            if (!audioCtx || !audioEnabled) return;
+            // Sub bass
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(80, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(20, audioCtx.currentTime + 0.5);
+            g.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+            osc.connect(g); g.connect(masterGain);
+            osc.start(); osc.stop(audioCtx.currentTime + 1);
+            // White noise burst
+            const bufferSize = audioCtx.sampleRate * 0.3;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.05));
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+            const ng = audioCtx.createGain();
+            ng.gain.value = 0.1;
+            noise.connect(ng); ng.connect(masterGain);
+            noise.start();
+        }
+
+        function toggleSound() {
+            initAudio();
+            audioEnabled = !audioEnabled;
+            document.getElementById('soundBtn').textContent = audioEnabled ? '🔊' : '🔇';
+            if (audioEnabled) { audioCtx.resume(); playDrone(); }
+        }
+
+        // ========================================
+        // THREE.JS — Enhanced Scene
+        // ========================================
+        let scene3d, camera, renderer;
+        let starfield, nebulaeArr = [];
+        let masterTimeline;
+        let isPlaying = false;
+
+        const particleCanvas = document.getElementById('particle-canvas');
+        const pCtx = particleCanvas.getContext('2d');
+        const fireCanvas = document.getElementById('fire-canvas');
+        const fCtx = fireCanvas.getContext('2d');
+        let floatingParticles = [];
+        let fireParticles = [];
+        let fireActive = false;
+
+        function init() {
+            particleCanvas.width = fireCanvas.width = window.innerWidth;
+            particleCanvas.height = fireCanvas.height = window.innerHeight;
+            initThreeJS();
+            initFloatingParticles();
+            initCursor();
+            animateParticles();
+            createMasterTimeline();
+        }
+
+        function initThreeJS() {
+            scene3d = new THREE.Scene();
+            scene3d.fog = new THREE.FogExp2(0x050510, 0.0006);
+
+            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 15000);
+            camera.position.set(0, 0, 500);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.2;
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+            createStarfield();
+            createNebulae();
+            createDustBands();
+            animateThreeJS();
+        }
+
+        function createStarfield() {
+            const geo = new THREE.BufferGeometry();
+            const count = 8000;
+            const pos = new Float32Array(count * 3);
+            const colors = new Float32Array(count * 3);
+
+            for (let i = 0; i < count; i++) {
+                const i3 = i * 3;
+                pos[i3] = (Math.random() - 0.5) * 6000;
+                pos[i3 + 1] = (Math.random() - 0.5) * 6000;
+                pos[i3 + 2] = (Math.random() - 0.5) * 6000;
+
+                const brightness = 0.5 + Math.random() * 0.5;
+                const warmth = Math.random();
+                colors[i3] = brightness * (0.9 + warmth * 0.1);
+                colors[i3 + 1] = brightness * (0.85 + warmth * 0.1);
+                colors[i3 + 2] = brightness * (0.8 + warmth * 0.15);
+            }
+
+            geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+            geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            starfield = new THREE.Points(geo, new THREE.PointsMaterial({
+                size: 2, vertexColors: true, transparent: true, opacity: 0.85, sizeAttenuation: true
+            }));
+            scene3d.add(starfield);
+        }
+
+        function createNebulae() {
+            const nebulaConfigs = [
+                { color: 0x6633aa, opacity: 0.08, size: 350 },
+                { color: 0x3366aa, opacity: 0.06, size: 280 },
+                { color: 0xaa3366, opacity: 0.07, size: 300 },
+                { color: 0xd4af37, opacity: 0.09, size: 250 },
+                { color: 0x553388, opacity: 0.05, size: 400 },
+                { color: 0xff8c42, opacity: 0.04, size: 320 }
+            ];
+
+            nebulaConfigs.forEach((conf, i) => {
+                const geo = new THREE.SphereGeometry(conf.size, 32, 32);
+                const mat = new THREE.MeshBasicMaterial({
+                    color: conf.color, transparent: true,
+                    opacity: conf.opacity, side: THREE.DoubleSide
+                });
+                const nebula = new THREE.Mesh(geo, mat);
+                nebula.position.set(
+                    (Math.random() - 0.5) * 2000,
+                    (Math.random() - 0.5) * 1200,
+                    -800 - Math.random() * 1500
+                );
+                nebula.userData = {
+                    rotSpeed: (Math.random() - 0.5) * 0.0008,
+                    floatSpeed: 0.0003 + Math.random() * 0.0004,
+                    phase: Math.random() * Math.PI * 2
+                };
+                scene3d.add(nebula);
+                nebulaeArr.push(nebula);
+            });
+        }
+
+        function createDustBands() {
+            for (let i = 0; i < 3; i++) {
+                const geo = new THREE.PlaneGeometry(4000, 200, 1, 1);
+                const mat = new THREE.MeshBasicMaterial({
+                    color: 0xd4af37, transparent: true, opacity: 0.015,
+                    side: THREE.DoubleSide
+                });
+                const band = new THREE.Mesh(geo, mat);
+                band.position.set(0, -200 + i * 200, -1500);
+                band.rotation.x = Math.PI * 0.4;
+                band.rotation.z = (i - 1) * 0.2;
+                scene3d.add(band);
+            }
+        }
+
+        function animateThreeJS() {
+            requestAnimationFrame(animateThreeJS);
+            const t = Date.now() * 0.001;
+
+            if (starfield) {
+                starfield.rotation.y += 0.00008;
+                starfield.rotation.x += 0.00003;
+            }
+
+            nebulaeArr.forEach(n => {
+                n.rotation.y += n.userData.rotSpeed;
+                n.position.y += Math.sin(t * n.userData.floatSpeed * 100 + n.userData.phase) * 0.08;
+            });
+
+            renderer.render(scene3d, camera);
+        }
+
+        // ========================================
+        // 2D PARTICLES
+        // ========================================
+        function initFloatingParticles() {
+            for (let i = 0; i < 120; i++) {
+                floatingParticles.push({
+                    x: Math.random() * particleCanvas.width,
+                    y: Math.random() * particleCanvas.height,
+                    size: 0.8 + Math.random() * 2.5,
+                    speedX: (Math.random() - 0.5) * 0.4,
+                    speedY: -0.3 - Math.random() * 0.8,
+                    opacity: 0.2 + Math.random() * 0.5,
+                    hue: 35 + Math.random() * 20,
+                    life: Math.random() * 400
+                });
+            }
+        }
+
+        function animateParticles() {
+            pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+
+            floatingParticles.forEach(p => {
+                p.x += p.speedX + Math.sin(p.life * 0.015) * 0.2;
+                p.y += p.speedY;
+                p.life++;
+                const osc = Math.sin(p.life * 0.02) * 0.3 + 0.5;
+
+                if (p.y < -10) {
+                    p.y = particleCanvas.height + 10;
+                    p.x = Math.random() * particleCanvas.width;
+                }
+
+                const grad = pCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 2.5);
+                grad.addColorStop(0, `hsla(${p.hue}, 80%, 65%, ${p.opacity * osc})`);
+                grad.addColorStop(1, `hsla(${p.hue}, 80%, 65%, 0)`);
+                pCtx.beginPath();
+                pCtx.arc(p.x, p.y, p.size * 2.5, 0, Math.PI * 2);
+                pCtx.fillStyle = grad;
+                pCtx.fill();
+            });
+
+            // Fire particles (for Agni reveal)
+            if (fireActive) {
+                fCtx.clearRect(0, 0, fireCanvas.width, fireCanvas.height);
+
+                // Spawn new fire particles
+                for (let i = 0; i < 5; i++) {
+                    fireParticles.push({
+                        x: fireCanvas.width / 2 + (Math.random() - 0.5) * 200,
+                        y: fireCanvas.height * 0.6 + Math.random() * 100,
+                        size: 2 + Math.random() * 6,
+                        speedX: (Math.random() - 0.5) * 2,
+                        speedY: -2 - Math.random() * 4,
+                        life: 0, maxLife: 40 + Math.random() * 40,
+                        hue: 15 + Math.random() * 30 // orange to yellow
+                    });
+                }
+
+                fireParticles = fireParticles.filter(p => p.life < p.maxLife);
+                fireParticles.forEach(p => {
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    p.speedY *= 0.97;
+                    p.life++;
+                    const alpha = (1 - p.life / p.maxLife) * 0.8;
+                    const sz = p.size * (1 - p.life / p.maxLife * 0.5);
+
+                    const grad = fCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, sz * 2);
+                    grad.addColorStop(0, `hsla(${p.hue}, 100%, 60%, ${alpha})`);
+                    grad.addColorStop(0.5, `hsla(${p.hue - 10}, 90%, 45%, ${alpha * 0.5})`);
+                    grad.addColorStop(1, `hsla(${p.hue - 20}, 80%, 30%, 0)`);
+                    fCtx.beginPath();
+                    fCtx.arc(p.x, p.y, sz * 2, 0, Math.PI * 2);
+                    fCtx.fillStyle = grad;
+                    fCtx.fill();
+                });
+            }
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        // ========================================
+        // CUSTOM CURSOR
+        // ========================================
+        function initCursor() {
+            const cursor = document.getElementById('cursor');
+            document.addEventListener('mousemove', e => {
+                gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.08 });
+            });
+        }
+
+        // ========================================
+        // CHROMATIC ABERRATION EFFECT
+        // ========================================
+        function chromaticFlash(duration = 500) {
+            const overlay = document.getElementById('chromaticOverlay');
+            overlay.style.backdropFilter = 'none';
+            gsap.timeline()
+                .to(overlay, { opacity: 0.4, duration: 0.05 })
+                .to(overlay, { opacity: 0, duration: duration / 1000, ease: 'power2.out' });
+
+            // Apply CSS filter to body briefly
+            document.body.style.filter = 'hue-rotate(5deg) saturate(1.3)';
+            setTimeout(() => { document.body.style.filter = 'none'; }, duration);
+        }
+
+        // ========================================
+        // CAMERA SHAKE
+        // ========================================
+        function shakeCamera(duration) {
+            const intensity = 15;
+            gsap.to(camera.position, {
+                x: `+=${(Math.random() - 0.5) * intensity}`,
+                y: `+=${(Math.random() - 0.5) * intensity}`,
+                duration: 0.04,
+                repeat: Math.floor(duration / 40),
+                yoyo: true,
+                ease: 'none',
+                onComplete: () => { gsap.to(camera.position, { x: 0, y: 0, duration: 0.3 }); }
+            });
+        }
+
+        // ========================================
+        // MASTER TIMELINE
+        // ========================================
+        function createMasterTimeline() {
+            masterTimeline = gsap.timeline({
+                paused: true,
+                onUpdate: updateProgress,
+                onComplete: onTrailerComplete
+            });
+
+            const FADE_IN = 0;
+            const TITLE_START = 2;
+            const TITLE_END = 11;
+            const NARRATION_1 = 12;
+            const SCENE_1 = 20;
+            const DEITY_REVEAL = 26;
+            const NARRATION_2 = 35;
+            const CHARACTER_REVEAL = 43;
+            const FINAL_TITLE = 52;
+            const END = 62;
+
+            // === Opening ===
+            masterTimeline
+                .to('#fadeOverlay', { opacity: 0, duration: 2.5, ease: 'power2.inOut' }, FADE_IN)
+                .to('#letterboxTop', { y: '100%', duration: 1.5, ease: 'power2.out' }, FADE_IN + 0.5)
+                .to('#letterboxBottom', { y: '-100%', duration: 1.5, ease: 'power2.out' }, FADE_IN + 0.5)
+                .to('#mandalaBg', { opacity: 0.3, duration: 3 }, FADE_IN + 1)
+                .to('#godRays', { opacity: 0.6, duration: 3 }, FADE_IN + 1.5)
+                .to('#bloomLayer', { opacity: 0.5, duration: 3 }, FADE_IN + 2)
+
+            // === Title Reveal ===
+            masterTimeline
+                .to('#titleContainer', { opacity: 1, duration: 0.5 }, TITLE_START)
+                .call(() => { playChime(523.25, 0); playChime(659.25, 300); }, [], TITLE_START)
+                .to('#sanskritTitle', {
+                    opacity: 1, scale: 1, duration: 2.5, ease: 'power3.out'
+                }, TITLE_START)
+                .to('#englishTitle', {
+                    opacity: 1, y: 0, duration: 1.5, ease: 'power2.out'
+                }, TITLE_START + 1.5)
+                .to('#subtitle', { opacity: 1, duration: 1 }, TITLE_START + 3)
+                .to('#titleContainer', { opacity: 0, duration: 1.2 }, TITLE_END)
+
+            // === First Narration ===
+            masterTimeline
+                .call(() => {
+                    document.getElementById('narrationSanskrit').textContent = 'अग्निमीळे पुरोहितं';
+                    document.getElementById('narrationText').innerHTML =
+                        'I praise <span class="highlight">Agni</span>, the chosen priest, god of the sacrifice...';
+                }, [], NARRATION_1)
+                .call(() => playChime(440, 0), [], NARRATION_1)
+                .to('#narrationSanskrit', { opacity: 1, duration: 1.2 }, NARRATION_1)
+                .to('#narrationText', { opacity: 1, duration: 1.2 }, NARRATION_1 + 0.8)
+                .to('#narrationSanskrit, #narrationText', { opacity: 0, duration: 0.8 }, NARRATION_1 + 7)
+
+            // === Scene Title ===
+            masterTimeline
+                .to('#sceneTitle', { opacity: 1, duration: 0.6 }, SCENE_1)
+                .from('#sceneTitleText', { letterSpacing: '1.2em', opacity: 0, duration: 1.8, ease: 'power2.out' }, SCENE_1)
+                .from('#sceneSubtitleText', { y: 25, opacity: 0, duration: 1.2 }, SCENE_1 + 0.8)
+                .to('#sceneTitle', { opacity: 0, duration: 0.6 }, SCENE_1 + 5)
+
+            // === Deity Reveal — Agni with Fire ===
+            masterTimeline
+                .to('#flashOverlay', { opacity: 0.9, duration: 0.08 }, DEITY_REVEAL)
+                .to('#flashOverlay', { opacity: 0, duration: 0.4 }, DEITY_REVEAL + 0.08)
+                .call(() => {
+                    shakeCamera(800);
+                    chromaticFlash(600);
+                    playImpact();
+                    fireActive = true;
+                }, [], DEITY_REVEAL)
+                .to('#deityReveal', { opacity: 1, duration: 0.6 }, DEITY_REVEAL + 0.15)
+                .from('.deity-inner', { scale: 0.3, opacity: 0, duration: 1.2, ease: 'back.out(1.8)' }, DEITY_REVEAL + 0.2)
+                .from('.deity-energy-ring', {
+                    scale: 0.3, opacity: 0, duration: 1, stagger: 0.2, ease: 'power2.out'
+                }, DEITY_REVEAL + 0.4)
+                .from('#deityName', { y: 60, opacity: 0, duration: 1.2, ease: 'power2.out' }, DEITY_REVEAL + 1)
+                .call(() => playChime(1046.5, 0), [], DEITY_REVEAL + 0.5)
+                .to('#deityReveal', { opacity: 0, duration: 0.8 }, DEITY_REVEAL + 8)
+                .call(() => { fireActive = false; fCtx.clearRect(0, 0, fireCanvas.width, fireCanvas.height); }, [], DEITY_REVEAL + 8.5)
+
+            // === Second Narration ===
+            masterTimeline
+                .call(() => {
+                    document.getElementById('narrationSanskrit').textContent = 'यज्ञस्य देवमृत्विजम्';
+                    document.getElementById('narrationText').innerHTML =
+                        'The divine minister of the sacrifice, who bestows <span class="highlight">treasures</span>...';
+                }, [], NARRATION_2)
+                .to('#narrationSanskrit', { opacity: 1, duration: 1 }, NARRATION_2)
+                .to('#narrationText', { opacity: 1, duration: 1 }, NARRATION_2 + 0.5)
+                .to('#narrationSanskrit, #narrationText', { opacity: 0, duration: 0.6 }, NARRATION_2 + 7)
+
+            // === Character Reveal ===
+            masterTimeline
+                .to('#apsaraSprite', { bottom: 0, opacity: 1, duration: 1.8, ease: 'power2.out' }, CHARACTER_REVEAL)
+                .to('#gandharvaSprite', { bottom: 0, opacity: 1, duration: 1.8, ease: 'power2.out' }, CHARACTER_REVEAL + 0.6)
+                .call(() => {
+                    document.getElementById('narrationText').innerHTML =
+                        'Your guides through the <span class="highlight">ancient hymns</span>...<br>A celestial journey awaits.';
+                }, [], CHARACTER_REVEAL + 2.5)
+                .to('#narrationText', { opacity: 1, duration: 1 }, CHARACTER_REVEAL + 2.5)
+                .to('#narrationText', { opacity: 0, duration: 0.6 }, CHARACTER_REVEAL + 8)
+
+            // === Final Title ===
+            masterTimeline
+                .to('#flashOverlay', { opacity: 1, duration: 0.25 }, FINAL_TITLE)
+                .set('#apsaraSprite, #gandharvaSprite', { opacity: 0 })
+                .call(() => {
+                    document.getElementById('sanskritTitle').textContent = 'ऋग्वेद';
+                    document.getElementById('englishTitle').textContent = 'RIGVEDA';
+                    document.getElementById('subtitle').textContent = 'Experience the Divine';
+                    gsap.set('#sanskritTitle', { opacity: 0, scale: 1.3 });
+                    gsap.set('#englishTitle', { opacity: 0, y: 25 });
+                    gsap.set('#subtitle', { opacity: 0 });
+                    playChime(523.25, 0);
+                    playChime(783.99, 200);
+                    playChime(1046.5, 400);
+                }, [], FINAL_TITLE + 0.3)
+                .to('#flashOverlay', { opacity: 0, duration: 0.6 }, FINAL_TITLE + 0.3)
+                .to('#titleContainer', { opacity: 1, duration: 0.5 }, FINAL_TITLE + 0.5)
+                .to('#sanskritTitle', { opacity: 1, scale: 1, duration: 2 }, FINAL_TITLE + 0.8)
+                .to('#englishTitle', { opacity: 1, y: 0, duration: 1.2 }, FINAL_TITLE + 2)
+                .to('#subtitle', { opacity: 1, duration: 1 }, FINAL_TITLE + 3.5)
+
+            // === End ===
+            masterTimeline
+                .to('#fadeOverlay', { opacity: 1, duration: 2.5 }, END);
+        }
+
+        // ========================================
+        // CONTROLS
+        // ========================================
+        function updateProgress() {
+            const p = (masterTimeline.time() / masterTimeline.duration()) * 100;
+            document.getElementById('progressBar').style.width = p + '%';
+        }
+
+        function onTrailerComplete() {
+            document.getElementById('playBtn').style.display = 'none';
+            document.getElementById('skipBtn').style.display = 'none';
+            document.getElementById('replayBtn').style.display = 'block';
+            isPlaying = false;
+        }
+
+        function playTrailer() {
+            if (!audioCtx) { initAudio(); audioEnabled = true; document.getElementById('soundBtn').textContent = '🔊'; playDrone(); }
+            if (!isPlaying) {
+                isPlaying = true;
+                document.getElementById('playBtn').textContent = '⏸ PAUSE';
+                masterTimeline.play();
+            } else {
+                isPlaying = false;
+                document.getElementById('playBtn').textContent = '▶ PLAY';
+                masterTimeline.pause();
+            }
+        }
+
+        function skipToEnd() { masterTimeline.progress(1); }
+
+        function replayTrailer() {
+            document.getElementById('replayBtn').style.display = 'none';
+            document.getElementById('playBtn').style.display = 'block';
+            document.getElementById('skipBtn').style.display = 'block';
+            document.getElementById('playBtn').textContent = '▶ PLAY';
+            masterTimeline.restart();
+            masterTimeline.pause();
+            isPlaying = false;
+            fireActive = false;
+        }
+
+        // ========================================
+        // RESIZE & KEYBOARD
+        // ========================================
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            particleCanvas.width = fireCanvas.width = window.innerWidth;
+            particleCanvas.height = fireCanvas.height = window.innerHeight;
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.code === 'Space') { e.preventDefault(); playTrailer(); }
+            else if (e.code === 'Escape') skipToEnd();
+        });
+
+        // Initialize
+        init();
+    </script>
+</body>
+
+</html>

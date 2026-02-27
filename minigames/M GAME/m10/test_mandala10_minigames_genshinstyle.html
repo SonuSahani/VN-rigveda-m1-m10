@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandala 10: Philosophical Cosmos</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="all_minigames.css">
+    <style>
+        body {
+            background: #050510;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #9fa8da;
+            font-size: 2.5rem;
+            text-shadow: 0 0 20px rgba(159, 168, 218, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            color: #bdbdbd;
+            margin-bottom: 40px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .card.purusha {
+            border-color: #5c6bc0;
+        }
+
+        .card.nasadiya {
+            border-color: #9e9e9e;
+        }
+
+        .card.rivers {
+            border-color: #00bcd4;
+        }
+
+        .card.wedding {
+            border-color: #d81b60;
+        }
+
+        .card.yama {
+            border-color: #78909c;
+        }
+
+        .card h3 {
+            font-family: 'Cinzel', serif;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🌌 Mandala 10: Cosmos Unveiled</h1>
+    <p class="subtitle">Genshin-Style Elemental Trials</p>
+    <div class="game-grid">
+        <div class="card purusha" onclick="Mandala10Games.purushaSacrifice.start()">
+            <h3>🌌 Purusha Sacrifice</h3>
+            <p>Essence Assembly</p>
+            <span class="tag">Puzzle</span>
+        </div>
+        <div class="card nasadiya" onclick="Mandala10Games.nasadiyaVoid.start()">
+            <h3>🌑 Nasadiya Void</h3>
+            <p>Existential Choice</p>
+            <span class="tag">Story</span>
+        </div>
+        <div class="card rivers" onclick="Mandala10Games.nadistutiSymphony.start()">
+            <h3>🌊 River Symphony</h3>
+            <p>Melodic Sequence</p>
+            <span class="tag">Memory</span>
+        </div>
+        <div class="card wedding" onclick="Mandala10Games.celestialVeil.start()">
+            <h3>💍 Celestial Veil</h3>
+            <p>Star Matching</p>
+            <span class="tag">Memory</span>
+        </div>
+        <div class="card yama" onclick="Mandala10Games.yamaFerry.start()">
+            <h3>🛶 Yama's Ferry</h3>
+            <p>Rhythm Row</p>
+            <span class="tag">Timing</span>
+        </div>
+    </div>
+    <script src="all_minigames.js"></script>
+    <script>
+        var MandalaHUD = {
+            fitToScreen: function () {
+                const hud = document.querySelector('.vn-game-hud');
+                if (!hud) return;
+                const scale = Math.min(window.innerWidth / 960, window.innerHeight / 600) * 0.9;
+                hud.style.transform = `scale(${scale})`;
+            }
+        };
+        window.onresize = MandalaHUD.fitToScreen;
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VN Rigveda - Void Mode Test</title>
+    <!-- Use Actual Game CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Load Rigveda Data -->
+    <script src="rigveda_data.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&family=Noto+Serif+Devanagari:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            overflow: hidden;
+            background: #000;
+            margin: 0;
+        }
+
+        .stage-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- VOID LAYER (ENHANCED COSMIC) --- */
+        .void-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Rich Nebula Gradient */
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(80, 0, 120, 0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 50, 100, 0.5) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(20, 0, 40, 0.8) 0%, transparent 70%),
+                linear-gradient(to bottom, #030014 0%, #0a0020 40%, #050510 100%);
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            overflow: hidden;
+        }
+
+        .void-layer.active {
+            opacity: 1;
+            z-index: 15;
+        }
+
+        /* Multi-Layer Starfield */
+        .stars-layer-1,
+        .stars-layer-2,
+        .stars-layer-3 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 200%;
+            background-repeat: repeat;
+            pointer-events: none;
+        }
+
+        .stars-layer-1 {
+            background-image:
+                radial-gradient(1px 1px at 10% 20%, white, transparent),
+                radial-gradient(1px 1px at 25% 45%, white, transparent),
+                radial-gradient(1px 1px at 40% 10%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 55% 70%, white, transparent),
+                radial-gradient(1px 1px at 70% 35%, rgba(200, 220, 255, 0.9), transparent),
+                radial-gradient(1px 1px at 85% 85%, white, transparent),
+                radial-gradient(1px 1px at 15% 90%, rgba(255, 200, 150, 0.8), transparent),
+                radial-gradient(1px 1px at 95% 15%, white, transparent);
+            background-size: 200px 200px;
+            animation: scrollStars 80s linear infinite;
+        }
+
+        .stars-layer-2 {
+            background-image:
+                radial-gradient(2px 2px at 5% 30%, rgba(255, 255, 200, 0.9), transparent),
+                radial-gradient(2px 2px at 30% 60%, rgba(200, 200, 255, 0.8), transparent),
+                radial-gradient(2px 2px at 60% 25%, white, transparent),
+                radial-gradient(2px 2px at 80% 75%, rgba(255, 220, 180, 0.9), transparent),
+                radial-gradient(1.5px 1.5px at 45% 90%, white, transparent);
+            background-size: 300px 300px;
+            animation: scrollStars 60s linear infinite;
+        }
+
+        .stars-layer-3 {
+            background-image:
+                radial-gradient(3px 3px at 20% 50%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(2.5px 2.5px at 70% 40%, rgba(180, 200, 255, 0.9), transparent),
+                radial-gradient(3px 3px at 50% 80%, rgba(255, 240, 200, 0.85), transparent);
+            background-size: 400px 400px;
+            animation: scrollStars 40s linear infinite;
+            filter: blur(0.5px);
+        }
+
+        @keyframes scrollStars {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-50%);
+            }
+        }
+
+        /* Glowing Cosmic Dust */
+        .cosmic-dust {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 30% 70%, rgba(100, 50, 150, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 70% 30%, rgba(50, 100, 150, 0.1) 0%, transparent 35%);
+            animation: pulseDust 8s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes pulseDust {
+            0% {
+                opacity: 0.5;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Cosmic Mandala Spinning */
+        .cosmic-mandala {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70vh;
+            height: 70vh;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 50%;
+            box-shadow:
+                0 0 30px rgba(255, 215, 0, 0.1),
+                inset 0 0 40px rgba(100, 150, 255, 0.05);
+            animation: spinMandala 120s linear infinite;
+            pointer-events: none;
+        }
+
+        .cosmic-mandala::before {
+            content: '';
+            position: absolute;
+            top: 15%;
+            bottom: 15%;
+            left: 15%;
+            right: 15%;
+            border: 1px dashed rgba(100, 200, 255, 0.25);
+            border-radius: 50%;
+            animation: spinMandala 80s linear infinite reverse;
+        }
+
+        .cosmic-mandala::after {
+            content: '';
+            position: absolute;
+            top: 30%;
+            bottom: 30%;
+            left: 30%;
+            right: 30%;
+            border: 1px dotted rgba(255, 150, 100, 0.2);
+            border-radius: 50%;
+            animation: spinMandala 50s linear infinite;
+        }
+
+        @keyframes spinMandala {
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        /* Floating Glyphs */
+        .void-glyph {
+            position: absolute;
+            font-size: 3rem;
+            color: rgba(255, 215, 0, 0.15);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            animation: floatGlyph 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .void-glyph:nth-child(1) {
+            top: 20%;
+            left: 15%;
+            animation-delay: 0s;
+        }
+
+        .void-glyph:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: -5s;
+            font-size: 2rem;
+        }
+
+        .void-glyph:nth-child(3) {
+            bottom: 25%;
+            left: 25%;
+            animation-delay: -10s;
+            font-size: 2.5rem;
+        }
+
+        @keyframes floatGlyph {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.15;
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+                opacity: 0.3;
+            }
+        }
+
+
+        /* --- LAYER 1: SCENE (Backgrounds + Sprites) --- */
+        .scene-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: center center;
+            z-index: 10;
+        }
+
+        .scene-layer.zoom-apsara {
+            transform: scale(1.15) translate(10%, 5%);
+        }
+
+        .scene-layer.zoom-gandharva {
+            transform: scale(1.15) translate(-10%, 5%);
+        }
+
+        .scene-layer.zoom-center {
+            transform: scale(1.05);
+        }
+
+        /* --- LAYER 2: ATMOSPHERE --- */
+        .atmosphere-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20;
+            mix-blend-mode: overlay;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .atmosphere-overlay.fire {
+            background: radial-gradient(circle, rgba(255, 100, 0, 0.2) 0%, rgba(255, 215, 0, 0.1) 60%, transparent 100%);
+            animation: pulseAtmos 4s infinite alternate;
+            opacity: 1;
+        }
+
+        .atmosphere-overlay.ether {
+            background: radial-gradient(circle, rgba(0, 200, 255, 0.2) 0%, rgba(100, 50, 255, 0.1) 60%, transparent 100%);
+            animation: pulseAtmos 4s infinite alternate;
+            opacity: 1;
+        }
+
+        @keyframes pulseAtmos {
+            from {
+                opacity: 0.6;
+            }
+
+            to {
+                opacity: 0.9;
+            }
+        }
+
+        /* --- LAYER 3: UI (Static) --- */
+        .ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .ui-layer>* {
+            pointer-events: auto;
+        }
+
+        /* UI Styles... (Standard) */
+        .interaction-prompt {
+            position: absolute;
+            left: 50%;
+            top: 40%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(4px);
+            cursor: pointer;
+            transition: all 0.2s;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .interaction-prompt:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: rgba(0, 0, 0, 0.6);
+            border-color: var(--accent);
+        }
+
+        .key-hint {
+            background: #fff;
+            color: #333;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .interaction-text {
+            color: #fff;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%);
+            }
+
+            50% {
+                transform: translate(-50%, -55%);
+            }
+        }
+
+        .genshin-choice-menu {
+            position: absolute;
+            right: 8%;
+            bottom: 30%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(30px);
+            transition: all 0.25s cubic-bezier(0.0, 0.0, 0.2, 1);
+        }
+
+        .genshin-choice-menu.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0);
+        }
+
+        .menu-title-crumb {
+            text-align: right;
+            color: var(--accent);
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+        }
+
+        .genshin-option {
+            background: rgba(30, 34, 45, 0.85);
+            width: 340px;
+            padding: 12px 16px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            transition: all 0.2s;
+        }
+
+        .genshin-option:hover {
+            background: rgba(45, 50, 65, 0.95);
+            transform: translateX(-5px);
+        }
+
+        .genshin-text {
+            color: #E5E5E5;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        .genshin-option:hover .genshin-text {
+            color: #FFF;
+        }
+
+        .stanza-docked-display {
+            position: absolute;
+            bottom: 300px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            background: linear-gradient(to right, rgba(12, 12, 24, 0), rgba(12, 12, 24, 0.9) 15%, rgba(12, 12, 24, 0.9) 85%, rgba(12, 12, 24, 0));
+            border-top: 2px solid rgba(255, 215, 0, 0.2);
+            border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+            padding: 15px 40px;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s ease;
+        }
+
+        .stanza-docked-display.active {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .docked-label {
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            color: var(--accent);
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .docked-content {
+            color: #fff;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+        }
+
+        .docked-sanskrit {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 1.5rem;
+            color: #FFD700;
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .tooltip-word {
+            border-bottom: 1px dashed var(--accent);
+            cursor: help;
+            position: relative;
+            color: #FFF;
+        }
+
+        .tooltip-word:hover {
+            color: var(--accent);
+        }
+
+        .tooltip-word::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            border: 1px solid #555;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+            z-index: 200;
+        }
+
+        .tooltip-word:hover::after {
+            opacity: 1;
+        }
+
+        .quest-popup {
+            position: fixed;
+            top: 25%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 500px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 179, 0, 0.6) 20%, rgba(255, 179, 0, 0.6) 80%, transparent 100%);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 2000;
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+        }
+
+        .quest-popup.active {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .quest-content {
+            text-align: center;
+            color: #FFF;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.5s 0.3s ease-out;
+        }
+
+        .quest-popup.active .quest-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .quest-title {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: #FFD700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .quest-subtitle {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: #FFF;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .quest-icon {
+            font-size: 2rem;
+            color: #FFD700;
+            margin-right: 15px;
+            filter: drop-shadow(0 0 5px gold);
+        }
+
+        .affinity-floater {
+            position: absolute;
+            color: #FF66CC;
+            font-family: var(--font-heading);
+            font-weight: bold;
+            font-size: 1.2rem;
+            pointer-events: none;
+            text-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
+            animation: floatUpFade 2s forwards;
+            z-index: 300;
+        }
+
+        .affinity-floater.blue {
+            color: #66CCFF;
+        }
+
+        @keyframes floatUpFade {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.8);
+            }
+
+            20% {
+                opacity: 1;
+                transform: translateY(-20px) scale(1.1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-60px) scale(1);
+            }
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 2rem;
+            pointer-events: none;
+            opacity: 0;
+            animation: particleFloat 4s ease-out forwards;
+            z-index: 50;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes particleFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5) rotate(0deg);
+            }
+
+            10% {
+                opacity: 1;
+                transform: translateY(-50px) scale(1.2) rotate(45deg);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-300px) scale(0.8) rotate(360deg);
+            }
+        }
+
+        .archive-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #777;
+            padding: 8px 12px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            z-index: 900;
+        }
+
+        .archive-btn:hover {
+            background: rgba(0, 0, 0, 0.8);
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .archive-menu {
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            width: 300px;
+            background: rgba(20, 20, 30, 0.95);
+            border: 1px solid #555;
+            border-radius: 8px;
+            padding: 15px;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 900;
+            color: #eee;
+        }
+
+        .archive-menu.show {
+            display: flex;
+        }
+
+        .archive-item {
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        .archive-item.locked {
+            opacity: 0.5;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stage-container">
+
+        <!-- VOID LAYER (ENHANCED COSMIC) -->
+        <div id="voidLayer" class="void-layer">
+            <div class="stars-layer-1"></div>
+            <div class="stars-layer-2"></div>
+            <div class="stars-layer-3"></div>
+            <div class="cosmic-dust"></div>
+            <div class="cosmic-mandala"></div>
+            <!-- Floating Sanskrit Glyphs -->
+            <div class="void-glyph">ॐ</div>
+            <div class="void-glyph">ऋ</div>
+            <div class="void-glyph">अ</div>
+        </div>
+
+        <!-- LAYER 1: SCENE (ZOOMABLE) -->
+        <div id="sceneLayer" class="scene-layer">
+            <img id="bgAgni" class="bg show" src="bg/Realm_Agni.jpg" alt="Agni Realm">
+            <img id="apsara" class="sprite apsara show" src="sprite/apa/apsara_Reverent_Pose.png" alt="Apsara"
+                style="left: 20%;">
+            <img id="gandharva" class="sprite gandharva show" src="sprite/gan/gandharva_Explaining Pose.png"
+                alt="Gandharva" style="right: 20%;">
+        </div>
+
+        <!-- LAYER 2: ATMOSPHERE -->
+        <div id="atmosphere" class="atmosphere-overlay"></div>
+
+        <!-- LAYER 3: UI (STATIC) -->
+        <div id="uiLayer" class="ui-layer">
+
+            <!-- HUD -->
+            <div class="hud" id="hud" style="opacity:1;">
+                <div class="line">Heart: <span id="statHeart">15</span> &nbsp;•&nbsp; Mind: <span
+                        id="statMind">20</span> &nbsp;•&nbsp; Synth: 10</div>
+                <div style="font-size:0.85rem;margin-top:6px">Mandala: <span>Mandala II</span></div>
+            </div>
+
+            <!-- ARCHIVE UI -->
+            <div class="archive-btn" onclick="toggleArchive()" title="Veda Log">📜</div>
+            <div id="archiveMenu" class="archive-menu">
+                <h4 style="margin:0 0 10px 0; border-bottom:1px solid #555; padding-bottom:5px;">Veda Log</h4>
+                <div id="archiveList"></div>
+            </div>
+
+            <div id="interactionPrompt" class="interaction-prompt" onclick="openMainMenu()">
+                <div class="key-hint">?</div>
+                <div class="interaction-text">Ask about Verse</div>
+            </div>
+
+            <div id="genshinMenu" class="genshin-choice-menu">
+                <div id="menuTitle" class="menu-title-crumb"></div>
+                <div id="menuOptions"></div>
+            </div>
+
+            <div id="stanzaDisplay" class="stanza-docked-display">
+                <div id="stanzaLabel" class="docked-label">Active Verse</div>
+                <div id="stanzaText" class="docked-content"></div>
+            </div>
+
+            <div id="questPopup" class="quest-popup">
+                <div class="quest-icon">✦</div>
+                <div class="quest-content">
+                    <div class="quest-title">Insight Gained</div>
+                    <div class="quest-subtitle">Verse Unlocked</div>
+                </div>
+            </div>
+
+            <div class="dialogue" id="dialogue" style="opacity:1; display:flex;">
+                <div class="speaker" id="speaker">System</div>
+                <div class="text" id="dialogueText">"Void Mode Prototype. Click to begin reality shift."</div>
+                <div class="controls">
+                    <button class="btn" id="nextBtn" onclick="nextRecitationStep()">Next ▶</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // --- Data Mock ---
+        const MOCK_HYMN = {
+            id: "2.1",
+            stanzas: [
+                {
+                    id: 1,
+                    sans: "त्वमग्ने द्युभिस्त्वराशुशुक्षणि...",
+                    eng: "Thou, <span class='tooltip-word' data-tip='God of Fire'>Agni</span>, shining in thy glory through the <span class='tooltip-word' data-tip='Day Cycle'>days</span>..."
+                },
+                {
+                    id: 2,
+                    sans: "तवा श्रिया सुदृशो देव...",
+                    eng: "Through the fair look of thee the <span class='tooltip-word' data-tip='Refers to Illuminating Force'>Goddess</span> brings wealth..."
+                }
+            ]
+        };
+
+        let queue = [];
+        let qIndex = 0;
+        let selectedChar = "";
+
+        let affinity = { apsara: 0, gandharva: 0 };
+        let unlockedStanzas = new Set();
+
+        function playSFX(type) { console.log(`[AUDIO] Playing SFX: ${type}`); }
+
+        function toggleArchive() {
+            playSFX('ui_click');
+            const menu = document.getElementById('archiveMenu');
+            const list = document.getElementById('archiveList');
+            if (menu.classList.contains('show')) { menu.classList.remove('show'); return; }
+
+            let html = '';
+            MOCK_HYMN.stanzas.forEach(s => {
+                const isUnlocked = unlockedStanzas.has(s.id);
+                html += `<div class="archive-item ${isUnlocked ? '' : 'locked'}"><span>Stanza ${s.id}</span><span>${isUnlocked ? '✅' : '🔒'}</span></div>`;
+            });
+            list.innerHTML = html;
+            menu.classList.add('show');
+        }
+
+        function openMainMenu() {
+            playSFX('menu_open');
+            const menu = document.getElementById('genshinMenu');
+            const cont = document.getElementById('menuOptions');
+            const title = document.getElementById('menuTitle');
+            document.getElementById('interactionPrompt').style.opacity = "0";
+            document.getElementById('interactionPrompt').style.pointerEvents = "none";
+
+            title.innerText = "Select Companion";
+            cont.innerHTML = `
+            <div class="genshin-option" onclick="openStanzaMenu('Apsara')">
+                <span class="icon-bubble">🌸</span><span class="genshin-text">Ask Apsara (Meaning)</span>
+            </div>
+             <div class="genshin-option" onclick="openStanzaMenu('Gandharva')">
+                <span class="icon-bubble">🎼</span><span class="genshin-text">Ask Gandharva (Meter)</span>
+            </div>
+             <div class="genshin-option" onclick="closeMenu()">
+                <span class="icon-bubble">✖</span><span class="genshin-text">Cancel</span>
+            </div>
+        `;
+            menu.classList.add('active');
+        }
+
+        function openStanzaMenu(charName) {
+            playSFX('ui_select');
+            selectedChar = charName;
+            const cont = document.getElementById('menuOptions');
+            const title = document.getElementById('menuTitle');
+            title.innerText = `Asking ${charName}...`;
+
+            let html = `<div class="genshin-option" onclick="prepareQueue('ALL')"><span class="genshin-text">Listen to All Stanzas</span></div>`;
+            MOCK_HYMN.stanzas.forEach(s => {
+                html += `<div class="genshin-option" onclick="prepareQueue(${s.id})"><span class="genshin-text">Stanza ${s.id} Only</span></div>`;
+            });
+            html += `<div class="genshin-option" onclick="openMainMenu()"><span class="genshin-text">Back</span></div>`;
+            cont.innerHTML = html;
+        }
+
+        function closeMenu() {
+            playSFX('ui_back');
+            document.getElementById('genshinMenu').classList.remove('active');
+            document.getElementById('interactionPrompt').style.opacity = "1";
+            document.getElementById('interactionPrompt').style.pointerEvents = "auto";
+        }
+
+        function spawnParticles(type) {
+            const count = 12;
+            const layer = document.getElementById('sceneLayer');
+            let originX = (type === 'pink') ? '25%' : '75%';
+            let originY = '40%';
+
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                if (type === 'pink') {
+                    const flowers = ['🌸', '✨', '🌺', '🍃'];
+                    p.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+                } else {
+                    const notes = ['🎵', '🎶', '🎼', '🔹'];
+                    p.innerText = notes[Math.floor(Math.random() * notes.length)];
+                }
+                const size = Math.random() * 0.5 + 1;
+                p.style.fontSize = size + 'rem';
+                p.style.left = originX;
+                p.style.bottom = originY;
+                const spreadX = (Math.random() - 0.5) * 200;
+                p.style.marginLeft = spreadX + 'px';
+                p.style.animationDelay = (Math.random() * 1) + 's';
+                layer.appendChild(p);
+                setTimeout(() => p.remove(), 4000);
+            }
+        }
+
+        function floatAffinity(charName, isBonus = false) {
+            const layer = document.getElementById('uiLayer');
+            const el = document.createElement('div');
+            el.className = 'affinity-floater';
+            el.style.pointerEvents = 'none';
+
+            if (charName === 'Apsara') {
+                el.innerText = isBonus ? "Grace ++" : "Grace +1";
+                el.style.left = "25%"; el.style.bottom = "500px";
+                affinity.apsara += isBonus ? 2 : 1;
+                document.getElementById('statHeart').innerText = 15 + affinity.apsara;
+            } else {
+                el.className += " blue";
+                el.innerText = isBonus ? "Wisdom ++" : "Wisdom +1";
+                el.style.right = "25%"; el.style.bottom = "500px";
+                affinity.gandharva += isBonus ? 2 : 1;
+                document.getElementById('statMind').innerText = 20 + affinity.gandharva;
+            }
+            layer.appendChild(el);
+            setTimeout(() => el.remove(), 2000);
+        }
+
+        // --- Cinematic Camera & Void ---
+        function setCamera(mode) {
+            const layer = document.getElementById('sceneLayer');
+            layer.classList.remove('zoom-apsara', 'zoom-gandharva', 'zoom-center');
+            if (mode === 'apsara') layer.classList.add('zoom-apsara');
+            if (mode === 'gandharva') layer.classList.add('zoom-gandharva');
+            if (mode === 'center') layer.classList.add('zoom-center');
+        }
+
+        function setVoidMode(isActive) {
+            const voidL = document.getElementById('voidLayer');
+            const scene = document.getElementById('sceneLayer');
+            if (isActive) {
+                voidL.classList.add('active'); // Shows stars
+                // Fade out the forest BG but keep Sprites? 
+                // The scene-layer has sprites inside. We can set z-index of void higher than BG but lower than sprites?
+                // Current CSS: Void (z:15) covers Scene (z:10). So it covers sprites.
+                // Let's make the sprites jump to z:16? 
+                // Or easier: fade out the BG image specifically.
+                document.getElementById('bgAgni').style.opacity = '0';
+            } else {
+                voidL.classList.remove('active');
+                document.getElementById('bgAgni').style.opacity = '1';
+            }
+        }
+
+        function prepareQueue(scope) {
+            document.getElementById('genshinMenu').classList.remove('active');
+            queue = [];
+            qIndex = 0;
+
+            let stanzasToPlay = [];
+            if (scope === 'ALL') stanzasToPlay = MOCK_HYMN.stanzas;
+            else stanzasToPlay = MOCK_HYMN.stanzas.filter(s => s.id === scope);
+
+            queue.push({ sp: selectedChar, dial: "Let us transcend.", cam: 'center', void: true });
+
+            stanzasToPlay.forEach(s => {
+                unlockedStanzas.add(s.id);
+                let engText = s.eng; // Simplification for test
+
+                if (selectedChar === "Apsara") {
+                    queue.push({
+                        sp: "Apsara",
+                        dial: `(Reciting Stanza ${s.id})...`,
+                        disp: { label: `Verse ${s.id}`, html: engText },
+                        fx: 'pink', cam: 'apsara'
+                    });
+                } else {
+                    queue.push({
+                        sp: "Gandharva",
+                        dial: `(Chanting Stanza ${s.id})...`,
+                        disp: { label: `Verse ${s.id}`, html: `<div class='docked-sanskrit'>${s.sans}</div>` },
+                        fx: 'blue', cam: 'gandharva'
+                    });
+                }
+            });
+            queue.push({ sp: "System", dial: null, cam: null, end: true });
+
+            nextRecitationStep();
+        }
+
+        function nextRecitationStep() {
+            if (qIndex < queue.length) {
+                const item = queue[qIndex];
+                if (item.end) { finishRecitation(); return; }
+
+                document.getElementById('speaker').innerText = item.sp;
+                document.getElementById('dialogueText').innerText = item.dial;
+
+                const display = document.getElementById('stanzaDisplay');
+                if (item.disp) {
+                    playSFX('page_turn');
+                    document.getElementById('stanzaLabel').innerText = item.disp.label;
+                    document.getElementById('stanzaText').innerHTML = item.disp.html;
+                    display.classList.add('active');
+                } else {
+                    display.classList.remove('active');
+                }
+
+                if (item.fx) spawnParticles(item.fx);
+                if (item.cam) setCamera(item.cam); else setCamera('');
+                if (item.void) setVoidMode(true);
+
+                document.querySelectorAll('.sprite').forEach(el => el.style.filter = "brightness(0.7)");
+                const sprite = document.getElementById(item.sp.toLowerCase());
+                if (sprite) {
+                    sprite.style.filter = "brightness(1.1) drop-shadow(0 0 15px rgba(255,215,0,0.5))";
+                    // Ensure sprite is visible in Void Mode (z-index hack)
+                    sprite.style.zIndex = "20";
+                }
+
+                qIndex++;
+            }
+        }
+
+        function finishRecitation() {
+            playSFX('quest_complete');
+            setCamera('');
+            setVoidMode(false); // Return to reality
+
+            document.getElementById('stanzaDisplay').classList.remove('active');
+            document.getElementById('speaker').innerText = "System";
+            document.getElementById('dialogueText').innerText = "Recitation concluded.";
+            document.querySelectorAll('.sprite').forEach(el => {
+                el.style.filter = "";
+                el.style.zIndex = "";
+            });
+
+            document.getElementById('interactionPrompt').style.opacity = "1";
+            document.getElementById('interactionPrompt').style.pointerEvents = "auto";
+
+            const popup = document.getElementById('questPopup');
+            popup.classList.add('active');
+            setTimeout(() => popup.classList.remove('active'), 4000);
+        }
+
+    </script>
+</body>
+
+</html>

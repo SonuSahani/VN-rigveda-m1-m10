@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandala 8: Kaṇva-Āṅgirasa Valor</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="all_minigames.css">
+    <style>
+        body {
+            background: #b71c1c;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #ffcdd2;
+            font-size: 2.5rem;
+            text-shadow: 0 0 20px rgba(255, 205, 210, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            color: #ef9a9a;
+            margin-bottom: 40px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .card.valor {
+            border-color: #ffcdd2;
+        }
+
+        .card.music {
+            border-color: #e1bee7;
+        }
+
+        .card.riddle {
+            border-color: #80cbc4;
+        }
+
+        .card h3 {
+            font-family: 'Cinzel', serif;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>⚔️ Mandala 8: Heroic Valor</h1>
+    <p class="subtitle">Kaṇva-Āṅgirasa Genshin-Style Trials</p>
+    <div class="game-grid">
+        <div class="card music" onclick="Mandala8Games.prosodySymphony.start()">
+            <h3>🎼 Kaṇva's Prosody Symphony</h3>
+            <p>Rhythm Meter Match</p>
+            <span class="tag">Rhythm</span>
+        </div>
+        <div class="card valor" onclick="Mandala8Games.heroicClash.start()">
+            <h3>⚔️ Āṅgirasa's Heroic Clash</h3>
+            <p>Trio God Swap Combat</p>
+            <span class="tag">Combat</span>
+        </div>
+        <div class="card riddle" onclick="Mandala8Games.enigmaticFlight.start()">
+            <h3>🦅 Valkhilya's Enigmatic Flight</h3>
+            <p>Riddle Answer Fly</p>
+            <span class="tag">Puzzle</span>
+        </div>
+        <div class="card music" onclick="Mandala8Games.victoryParade.start()">
+            <h3>🎺 Pantheon Victory Parade</h3>
+            <p>March Rhythm Sequence</p>
+            <span class="tag">Rhythm</span>
+        </div>
+        <div class="card valor" onclick="Mandala8Games.valorRelay.start()">
+            <h3>📢 Echoing Valor Relay</h3>
+            <p>QTE Timing Ring</p>
+            <span class="tag">Timing</span>
+        </div>
+    </div>
+    <script src="all_minigames.js"></script>
+    <script>
+        var MandalaHUD = {
+            fitToScreen: function () {
+                const hud = document.querySelector('.vn-game-hud');
+                if (!hud) return;
+                const scale = Math.min(window.innerWidth / 960, window.innerHeight / 600) * 0.9;
+                hud.style.transform = `scale(${scale})`;
+            }
+        };
+        window.onresize = MandalaHUD.fitToScreen;
+    </script>
+</body>
+
+</html>

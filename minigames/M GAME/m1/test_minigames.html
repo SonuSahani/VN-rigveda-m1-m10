@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VN Mini-Games: Fixed HUD</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- New Clean CSS -->
+    <link rel="stylesheet" href="mandala_minigames.css">
+
+    <style>
+        body {
+            background: #111;
+            color: #eee;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #000 100%);
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #D3BC8E;
+            font-family: 'Cinzel', serif;
+            text-shadow: 0 0 10px #D3BC8E;
+        }
+
+        .launcher-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 800px;
+            z-index: 10;
+        }
+
+        .launcher-card {
+            background: rgba(30, 30, 40, 0.8);
+            border: 1px solid #444;
+            padding: 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .launcher-card:hover {
+            background: rgba(50, 50, 60, 0.9);
+            border-color: #D3BC8E;
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(211, 188, 142, 0.3);
+        }
+
+        .icon {
+            font-size: 3.5rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        strong {
+            display: block;
+            color: #D3BC8E;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        p {
+            margin: 0;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🕉️ VN Mini-Games (Fixed HUD)</h1>
+
+    <div class="launcher-grid">
+        <div class="launcher-card" onclick="window.startFireKindling()">
+            <span class="icon">🔥</span>
+            <strong>Fire Kindling</strong>
+            <p>Rhythm Tap</p>
+        </div>
+        <div class="launcher-card" onclick="window.startSomaPressing()">
+            <span class="icon">🌿</span>
+            <strong>Soma Pressing</strong>
+            <p>Memory Sequence</p>
+        </div>
+        <div class="launcher-card" onclick="window.startGayatriPuzzle()">
+            <span class="icon">�</span>
+            <strong>Gāyatrī Mantra</strong>
+            <p>Word Ordering</p>
+        </div>
+    </div>
+
+    <!-- MOCK dependencies -->
+    <script>
+        window.state = { unity: 0, heart: 0, mind: 0 };
+        window.playSound = (s) => console.log('🔊 ' + s);
+    </script>
+
+    <!-- New Script -->
+    <script src="mandala_minigames.js"></script>
+
+</body>
+
+</html>

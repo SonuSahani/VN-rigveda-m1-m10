@@ -1,0 +1,2352 @@
+{
+  "id": 1,
+  "name": "Mandala 1",
+  "number_of_hymns": 38,
+  "no_of_stanzas": 379,
+  "part_label": "Mandala 1 - Chapter 1 Part 2",
+  "partPresentation": {
+    "label": "Mandala 1 - Chapter 1 Part 2",
+    "defaultBgId": "bgLibraryOfHymns",
+    "defaultAtmosphere": "ether",
+    "defaultApsaraSprite": "apsaraListeningSerene",
+    "defaultGandharvaSprite": "gandharvaContemplativeCalm",
+    "openingTrailer": {
+      "id": "m1p2_trailer",
+      "title": "Storm of Hymns",
+      "sourceHint": "EPIC BG",
+      "beats": [
+        "Brahmanaspati invocation in ritual halls",
+        "Asvin dawn-race across celestial horizon",
+        "Indra thunder war and flood release",
+        "Agni purification and inner-fire return"
+      ]
+    },
+    "introCutscene": {
+      "id": "m1p2_entry_cutscene",
+      "bgId": "bgTransition",
+      "lines": [
+        {
+          "who": "Narrator",
+          "text": "The second movement of Mandala One opens: prayer, battle, dawn, and fire cross through one path."
+        },
+        {
+          "who": "Apsara",
+          "text": "\"This part asks for both courage and clarity.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"Choose as you proceed. The hymns will answer in different ways.\""
+        }
+      ]
+    },
+    "miniGamePool": [
+      "startAgniFlame",
+      "startIndraStrike",
+      "startSomaPress",
+      "startAshvinRace",
+      "startSarasvatiBlossom"
+    ],
+    "completion": {
+      "bgId": "bgUniversalBalanceRoom",
+      "atmosphere": "ether",
+      "lines": [
+        {
+          "who": "Narrator",
+          "text": "Mandala 1 Part 2 is complete. Thunder, dawn, and fire now move as one memory."
+        },
+        {
+          "who": "Apsara",
+          "text": "\"You carried both devotion and discernment through difficult verses.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"Continue onward when ready. The path is now brighter than before.\""
+        }
+      ]
+    },
+    "sceneEngine": {
+      "version": 1,
+      "deityRules": [],
+      "closingPromptRules": []
+    },
+    "codexEntries": {}
+  },
+  "hymns": [
+    {
+      "id": 40,
+      "dev": "Brahmanaspati",
+      "hymn_gp": "Hymns of Kanva",
+      "no_of_stanzas": 8,
+      "bgId": "bgRitualAndOrder",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "choiceMode": "hymn",
+      "miniGame": "startSarasvatiBlossom",
+      "cutsceneTag": "council_of_prayer",
+      "branchChoices": [
+        "Invoke Wisdom",
+        "Invoke Strength",
+        "Invoke Harmony"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "O BRAMANASPATI, stand up: God-serving men we pray to thee. May they who give good gifts, the Maruts, come to us. Indra, most swift, be thou with them."
+        },
+        {
+          "id": 2,
+          "text": "O Son of Strength, each mortal calls to thee for aid when spoil of battle waits for him. O Maruts, may this man who loves you well obtain wealth of good steeds and hero might."
+        },
+        {
+          "id": 3,
+          "text": "May Brahmaṇaspati draw nigh, may Sunrta the Goddess come, And Gods bring to this rite which gives the five-fold gift the Hero, lover of mankind."
+        },
+        {
+          "id": 4,
+          "text": "He who bestows a noble guerdon on the priest wins fame that never shall decay. For him we offer sacred hero-giving food, peerless and conquering easily."
+        },
+        {
+          "id": 5,
+          "text": "Now Brahmaṇaspati speaks forth aloud the solemn hymn of praise, Wherein Indra and Varuṇa, Mitra, Aryaman, the Gods, have made their dwelling place."
+        },
+        {
+          "id": 6,
+          "text": "May we in holy synods, Gods! recite that hymn, peerless, that brings felicity. If you, O Heroes, graciously accept this word, may it obtain all bliss from you."
+        },
+        {
+          "id": 7,
+          "text": "Who shall approach the pious? who the man whose sacred grass is trimmed? The offerer with his folk advances more and more: he fills his house with precious things."
+        },
+        {
+          "id": 8,
+          "text": "He amplifies his lordly might, with kings he slays: e'en mid alarms he dwells secure In great or lesser fight none checks him, none subdues,– the wielder of the thunderbolt."
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "dev": "Adityas",
+      "hymn_gp": "Hymns of Kanva",
+      "no_of_stanzas": 9,
+      "bgId": "bgPaleGoldAuraRoom",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraBlessingPeace",
+      "gandharvaSprite": "gandharvaGuiding",
+      "choiceMode": "hymn",
+      "miniGame": "startSarasvatiBlossom",
+      "cutsceneTag": "law_of_light",
+      "branchChoices": [
+        "Path of Law",
+        "Path of Mercy",
+        "Path of Balance"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "NE'ER is he injured whom the Gods Varuṇa, Mitra, Aryaman, The excellently wise, protect."
+        },
+        {
+          "id": 2,
+          "text": "He prospers ever, free from scathe, whom they, as with full hands, enrich, Whom they preserve from every foe."
+        },
+        {
+          "id": 3,
+          "text": "The Kings drive far away from him his troubles and his enemies, And lead him safely o'er distress."
+        },
+        {
+          "id": 4,
+          "text": "Thornless, Âdityas, is the path, easy for him who seeks the Law: With him is naught to anger you."
+        },
+        {
+          "id": 5,
+          "text": "What sacrifice, Âdityas, ye Heroes guide by the path direct,– May that come nigh unto your thought."
+        },
+        {
+          "id": 6,
+          "text": "That mortal, ever unsubdued, gains wealth and every precious thing, And children also of his own."
+        },
+        {
+          "id": 7,
+          "text": "How, my friends, shall we prepare Aryaman's and Mitra's laud, Glorious food of Varuṇa?"
+        },
+        {
+          "id": 8,
+          "text": "I point not out to you a man who strikes the pious, or reviles: Only with hymns I call you nigh."
+        },
+        {
+          "id": 9,
+          "text": "Let him not love to speak ill words: but fear the One who holds all four Within his hand, until they fall."
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "dev": "Pusan",
+      "hymn_gp": "Hymns of Kanva",
+      "no_of_stanzas": 10,
+      "bgId": "bgSkyOfWinds",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraGuidingGlow",
+      "gandharvaSprite": "gandharvaGuiding",
+      "choiceMode": "hymn",
+      "miniGame": "startAshvinRace",
+      "cutsceneTag": "road_guardian",
+      "branchChoices": [
+        "Guard the Road",
+        "Seek Hidden Path",
+        "Guide the Lost"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "SHORTEN our ways, O Pûshan, move aside obstruction in the path: Go close before us, cloud-born God."
+        },
+        {
+          "id": 2,
+          "text": "Drive, Pûshan, from our road the wolf, the wicked inauspicious wolf, Who lies in Wait to injure us."
+        },
+        {
+          "id": 3,
+          "text": "Who lurks about the path we take, the robber with a guileful heart: Far from the road chase him away."
+        },
+        {
+          "id": 4,
+          "text": "Tread with thy foot and trample out the firebrand of the wicked one, The double-tongued, whoe'er he be."
+        },
+        {
+          "id": 5,
+          "text": "Wise Pûshan, Wonder-Worker, we claim of thee now the aid wherewith Thou furtheredst our sires of old."
+        },
+        {
+          "id": 6,
+          "text": "So, Lord of all prosperity, best wielder of the golden sword, Make riches easy to be won."
+        },
+        {
+          "id": 7,
+          "text": "Past all pursuers lead us, make pleasant our path and fair to tread: O Pûshan, find thou power for this."
+        },
+        {
+          "id": 8,
+          "text": "Lead us to meadows rich in grass: send on our way no early heat: O Pûshan, find thou power for this."
+        },
+        {
+          "id": 9,
+          "text": "Be gracious to us, fill us full, give, feed us, and invigorate: O Pûshan, find thou power for this."
+        },
+        {
+          "id": 10,
+          "text": "No blame have we for Pûshan; him we magnify with songs of praise: We seek the Mighty One for wealth."
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "dev": "Rudra and Soma",
+      "hymn_gp": "Hymns of Kanva",
+      "no_of_stanzas": 9,
+      "bgId": "bgSomaDreamRealm",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraProtectiveAura",
+      "gandharvaSprite": "gandharvaResonanceAura",
+      "choiceMode": "hymn",
+      "miniGame": "startSomaPress",
+      "cutsceneTag": "healing_and_fury",
+      "branchChoices": [
+        "Healing",
+        "Protection",
+        "Cleansing"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "WHAT shall we sing to Rudra, strong, most bounteous, excellently wise, That shall be dearest to his heart?"
+        },
+        {
+          "id": 2,
+          "text": "That Aditi may grant the grace of Rudra to our folk, our kine, Our cattle and our progeny;"
+        },
+        {
+          "id": 3,
+          "text": "That Mitra and that Varuṇa, that Rudra may remember us, Yea, all the Gods with one accord."
+        },
+        {
+          "id": 4,
+          "text": "To Rudra Lord of sacrifice, of hymns and balmy medicines, We pray for joy and health and strength."
+        },
+        {
+          "id": 5,
+          "text": "He shines in splendour like the Sun, refulgent as bright gold is he, The good, the best among the Gods."
+        },
+        {
+          "id": 6,
+          "text": "May he grant health into our steeds, wellbeing to our rams and ewes, To men, to women, and to kine."
+        },
+        {
+          "id": 7,
+          "text": "O Soma, set thou upon us the glory of a hundred men, The great renown of mighty chiefs."
+        },
+        {
+          "id": 8,
+          "text": "Let not malignities, nor those who trouble Soma, hinder us. Indu, give us a share of strength."
+        },
+        {
+          "id": 9,
+          "text": "Soma! head, central point, love these; Soma! know these as serving thee, Children of thee Immortal, at the highest place of holy law."
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "dev": "Agni",
+      "hymn_gp": "Hymns of Praskanva",
+      "no_of_stanzas": 14,
+      "bgId": "bgAgni",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "choiceMode": "agni",
+      "miniGame": "startAgniFlame",
+      "cutsceneTag": "dawn_fire_awakening",
+      "branchChoices": [
+        "Kindle",
+        "Offer",
+        "Consecrate"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "IMMORTAL Jâtavedas, thou many-hued fulgent gift of Dawn, Agni, this day to him who pays oblations bring the Gods who waken with the morn."
+        },
+        {
+          "id": 2,
+          "text": "For thou art offering-bearer and loved messenger, the charioteer of sacrifice: Accordant with the Aṣvins and with Dawn grant us heroic strength and lofty fame."
+        },
+        {
+          "id": 3,
+          "text": "As messenger we choose to-day Agni the good whom many love, Smoke-bannered spreader of the light, at break of day glory of sacrificial rites."
+        },
+        {
+          "id": 4,
+          "text": "Him noblest and most youthful, richly worshipped guest, dear to the men who offer gifts, Him, Agni Jâtavedas, I beseech at dawn that he may bring the Gods to us."
+        },
+        {
+          "id": 5,
+          "text": "Thee, Agni, will I glorify, deathless nourisher of the world, Immortal, offering-bearer, meet for sacred food, preserver, best at sacrifice."
+        },
+        {
+          "id": 6,
+          "text": "Tell good things to thy praiser, O most youthful God, as richly worshipped, honey-tongued, And, granting to Praskaṇva lengthened days of life, show honour to the Heavenly Host."
+        },
+        {
+          "id": 7,
+          "text": "For the men, Agni, kindle thee as all possessor and as Priest; So Agni, much-invoked, bring hither with all speed the Gods, the excellently wise,"
+        },
+        {
+          "id": 8,
+          "text": "At dawn of day, at night, Ushas and Savitar, the Aṣvins, Bhaga, Agni's self: Skilled in fair rites, with Soma poured, the Kaṇvas light thee, the oblation-wafting God."
+        },
+        {
+          "id": 9,
+          "text": "For, Agni, Lord of sacrifice and messenger of men art thou: Bring thou the Gods who wake at dawn who see the light, this day to drink the Soma juice."
+        },
+        {
+          "id": 10,
+          "text": "Thou shonest forth, O Agni, after former dawns, all visible, O rich in light. Thou art our help in battle-strife, the Friend of inan, the great high priest in sacrifice."
+        },
+        {
+          "id": 11,
+          "text": "Like Manu, we will stablish thee, Agni, performer of the rite, Invoker, ministering Priest, exceeding wise, the swift immortal messenger."
+        },
+        {
+          "id": 12,
+          "text": "When as the Gods' High Priest, by many loved, thou dost their mission as their nearest Friend, Then, like the far-resounding billows of the flood, thy flames, O Agni, roar aloud."
+        },
+        {
+          "id": 13,
+          "text": "Heat-, Agni, who hast ears to hear, with all thy train of escort Gods; Let Mitra, Aryaman,– seeking betimes our rite, seat them upon the sacred grass."
+        },
+        {
+          "id": 14,
+          "text": "Let those who strengthen Law, who bountifully give, the life-tongued Maruts, hear our praise. May Law-supporting Varuṇa with the Aṣvins twain and Ushas, drink the Soma juice."
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "dev": "Agni",
+      "hymn_gp": "Hymns of Praskanva",
+      "no_of_stanzas": 10,
+      "bgId": "bgAgniBirth",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraReverentPose",
+      "gandharvaSprite": "gandharvaTeachingGesture",
+      "choiceMode": "agni",
+      "miniGame": "startAgniFlame",
+      "cutsceneTag": "thirty_three_arrival",
+      "branchChoices": [
+        "Call Vasus",
+        "Call Rudras",
+        "Call Adityas"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "WORSHIP the Vasus, Agni! here, the Rudras, the Âdityas, all Who spring from Manu, those who know fair rites, who pour their blessings down."
+        },
+        {
+          "id": 2,
+          "text": "Agni, the Gods who understand give ear unto the worshipper: Lord of Red Steeds, who lovest song, bring thou those Three-and-Thirty Gods."
+        },
+        {
+          "id": 3,
+          "text": "O Jâtavedas, great in act, hearken thou to Praskaṇva's call, As Priyamedha erst was heard, Atri, Virûpa, Angiras."
+        },
+        {
+          "id": 4,
+          "text": "The sons of Priyamedha skilled in lofty praise have called for help On Agni who with fulgent flame is Ruler of all holy rites."
+        },
+        {
+          "id": 5,
+          "text": "Hear thou, invoked withholy oil, bountiful giver of rewards, These eulogies, whereby the sons of Kaṇva call thee to their aid."
+        },
+        {
+          "id": 6,
+          "text": "O Agni, loved by many, thou of fame most wondrous, in their homes Men call on thee whose hair is flame, to be the bearer of their gifts."
+        },
+        {
+          "id": 7,
+          "text": "Thee, Agni, best to find out wealth, most widely famous, quick to hear, Singers have stablished in their rites Herald and ministering Priest."
+        },
+        {
+          "id": 8,
+          "text": "Singers with Soma pressed have made thee, Agni, hasten to the feast, Great light to mortal worshipper, what time they bring the sacred gift."
+        },
+        {
+          "id": 9,
+          "text": "Good, bounteous, Son of Strength, this day seat here on sacred grass the Gods Who come at early morn, the host of heaven, to drink the Soma juice"
+        },
+        {
+          "id": 10,
+          "text": "Bring with joint invocations thou, O Agni, the celestial host: Here stands the Soma, bounteous Gods drink this expressed ere yesterday."
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "dev": "Asvins",
+      "hymn_gp": "Hymns of Praskanva",
+      "no_of_stanzas": 15,
+      "bgId": "bgGoldenHorizonHalo",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraListeningSerene",
+      "gandharvaSprite": "gandharvaListeningPose",
+      "choiceMode": "asvins",
+      "miniGame": "startAshvinRace",
+      "cutsceneTag": "dawn_chariot_run",
+      "branchChoices": [
+        "Speed",
+        "Grace",
+        "Rescue"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "Now Morning with her earliest light shines forth, dear Daughter of the Sky: High, Aṣvins, I extol your praise,"
+        },
+        {
+          "id": 2,
+          "text": "Sons of the Sea, mighty to save discoverers of riches, ye Gods with deep thought who find out wealth."
+        },
+        {
+          "id": 3,
+          "text": "Your giant coursers hasten on over the region all in flames, – When your car flies with winged steeds."
+        },
+        {
+          "id": 4,
+          "text": "He, liberal, lover of the flood, Lord of the House, the vigilant, Chiefs! with oblations feeds you full."
+        },
+        {
+          "id": 5,
+          "text": "Ye have regard unto our hymns, Nâsatyas, thinking of our words: Drink boldly of the Soma juice."
+        },
+        {
+          "id": 6,
+          "text": "Vouchsafe to us, O Aṣvin Pair, such strength as, with attendant light, May through the darkness carry us."
+        },
+        {
+          "id": 7,
+          "text": "Come in the ship of these our hymns to bear you to the hither shore O Aṣvins, harness ye the car."
+        },
+        {
+          "id": 8,
+          "text": "The heaven's wide vessel is your own on the flood's shore your chariot waits Drops, with the hymn, have been prepared."
+        },
+        {
+          "id": 9,
+          "text": "Kaṇvas, the drops are in the heaven; the wealth is at the waters' place: Where will ye manifest your form?"
+        },
+        {
+          "id": 10,
+          "text": "Light came to lighten up the branch, the Sun appeared as it were gold: And with its-tongue shone forth the dark."
+        },
+        {
+          "id": 11,
+          "text": "The path of sacrifice was made to travel to the farther goal: The road of heaven was manifest."
+        },
+        {
+          "id": 12,
+          "text": "The singer of their praise awaits whatever grace the Aṣvins give, who save when Soma gladdens them."
+        },
+        {
+          "id": 13,
+          "text": "Ye dwellers with Vivasvan come, auspicious, as to Manu erst; come to the Soma and our praise."
+        },
+        {
+          "id": 14,
+          "text": "O circumambient Aṣvins, Dawn follows the brightness of your way: Approve with beams our solemn rites."
+        },
+        {
+          "id": 15,
+          "text": "Drink ye of our libations, grant protection, O ye Aṣvins Twain, With aids which none may interrupt."
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "dev": "Asvins",
+      "hymn_gp": "Hymns of Praskanva",
+      "no_of_stanzas": 10,
+      "bgId": "bgRiverOfDeities",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraBlessingPeace",
+      "gandharvaSprite": "gandharvaContemplativeCalm",
+      "choiceMode": "asvins",
+      "miniGame": "startAshvinRace",
+      "cutsceneTag": "soma_chariot_feast",
+      "branchChoices": [
+        "Fortune",
+        "Vitality",
+        "Companionship"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "ASVINS, for you who strengthen Law this sweetest Soma hath been shed. Drink this expressed ere yesterday and give riches to him who offers it."
+        },
+        {
+          "id": 2,
+          "text": "Come, O ye Aṣvins, mounted on your triple car three-seated, beautiful of form To you at sacrifice the Kaṇvas send the prayer: graciously listen to their call."
+        },
+        {
+          "id": 3,
+          "text": "O Aṣvins, ye who strengthen Law, drink ye this sweetest Soma juice. Borne on your wealth-fraught car come ye this day to him who offers, ye of wondrous deeds."
+        },
+        {
+          "id": 4,
+          "text": "Omniscient Aṣvins, on the thrice-heaped grass bedew with the sweet juice the sacrifice. The sons of Kaṇva, striving heavenward, call on you with draughts of Soma juice out-poured."
+        },
+        {
+          "id": 5,
+          "text": "O Aṣvins, with those aids wherewith ye guarded Kaṇva carefully, Keep us, O hords of Splendour: drink the Soma juice, ye strengtheners of holy law."
+        },
+        {
+          "id": 6,
+          "text": "O Mighty Ones, ye gave Sudâs abundant food, brought on your treasure-laden car; So now vouchsafe to us the wealth which many crave, either from heaven or from the sea."
+        },
+        {
+          "id": 7,
+          "text": "Nâsatyas, whether ye be far away or close to Turvaṣa, Borne on your lightly-rolling chariot come to us, together with the sunbeams come."
+        },
+        {
+          "id": 8,
+          "text": "So let your coursers, ornaments of sacrifice, bring you to our libations here. Bestowing food on him who acts and gives aright, sit, Chiefs, upon the sacred grass."
+        },
+        {
+          "id": 9,
+          "text": "Come, O Nâsatyas, on your car decked with a sunbright canopy, Whereon ye ever bring wealth to the worshipper, to drink the Soma's pleasant juice."
+        },
+        {
+          "id": 10,
+          "text": "With lauds and songs of praise we call them down to us, that they, most rich, may succour us; For ye have ever in the Kaṇvas' well-loved house, O Aṣvins, drunk the Soma juice."
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "dev": "Usas",
+      "hymn_gp": "Hymns of Praskanva",
+      "no_of_stanzas": 16,
+      "bgId": "bgGoldenHorizonHalo",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraRevelationLight",
+      "gandharvaSprite": "gandharvaBlessingLight",
+      "choiceMode": "hymn",
+      "miniGame": "startSarasvatiBlossom",
+      "cutsceneTag": "hundred_chariots_dawn",
+      "branchChoices": [
+        "Rise Early",
+        "Serve Others",
+        "Seek Splendor"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "DAWN on us with prosperity, O Ushas, Daughter of the Sky, Dawn with great glory, Goddess, Lady of the Light, dawn thou with riches, Bounteous One."
+        },
+        {
+          "id": 2,
+          "text": "They, bringing steeds and kine, boon-givers of all wealth, have oft sped forth to lighten us. O Ushas, waken up for me the sounds of joy: send us the riches of the great."
+        },
+        {
+          "id": 3,
+          "text": "Ushas hath dawned, and now shall dawn, the Goddess, driver forth of cars Which, as she cometh nigh, have fixed their thought on her, like glory-seekers on the flood."
+        },
+        {
+          "id": 4,
+          "text": "Here Kaṇva, chief of Kaṇva's race, sings forth aloud the glories of the heroes' names,– The. princes who, O Ushas, as thou comest near, direct their thoughts to liberal gifts."
+        },
+        {
+          "id": 5,
+          "text": "Like a good matron Ushas comes carefully tending everything: Rousing all life she stirs all creatures that have feet, and makes the birds of air fly up."
+        },
+        {
+          "id": 6,
+          "text": "She sends the busy forth, each man to his pursuit: delay she knows not as she springs. O rich in opulence, after thy dawning birds that have flown forth no longer rest."
+        },
+        {
+          "id": 7,
+          "text": "This Dawn hath yoked her steeds afar, beyond the rising of the Sun: Borne on a hundred chariots she, auspicious Dawn, advances on her way to Men."
+        },
+        {
+          "id": 8,
+          "text": "To meet her glance all living creatures bend them down: Excellent One, she makes the light. Ushas, the Daughter of the Sky, the opulent, shines foes and enmities away."
+        },
+        {
+          "id": 9,
+          "text": "Shine on us with thy radiant light, O Ushas, Daughter of the Sky, Bringing to us great store of high felicity, and bearning on our solemn rites."
+        },
+        {
+          "id": 10,
+          "text": "For in thee is each living creature's breath and life, when, Excellent! thou dawnest forth. Borne on thy lofty car, O Lady of the Light, hear, thou of wondrous wealth, our call."
+        },
+        {
+          "id": 11,
+          "text": "O Ushas, win thyself the strength which among men is wonderful. Bring thou thereby the pious unto holy rites, those who as priests sing praise to thee."
+        },
+        {
+          "id": 12,
+          "text": "Bring from the firmament, O Ushas, all the Gods, that they may drink our Soma juice, And, being what thou art, vouchsafe us kine and steeds, strength meet for praist and hero might."
+        },
+        {
+          "id": 13,
+          "text": "May Ushas whose auspicious rays are seen resplendent round about, Grant us great riches, fair in form, of all good things, wealth which light labour may attain."
+        },
+        {
+          "id": 14,
+          "text": "Mighty One, whom the R̥ishis of old time invoked for their protection and their help, O Ushas, graciously answer our songs of praise with bounty and with brilliant light."
+        },
+        {
+          "id": 15,
+          "text": "Ushas, as thou with light to day hast opened the twin doors of heaven, So grant thou us a dwelling wide and free from foes. O Goddess, give us food with kine."
+        },
+        {
+          "id": 16,
+          "text": "Bring us to wealth abundant, sent in every shape, to plentiful refreshing food, To all-subduing splendour, Ushas, Mighty One, to strength, thou rich in spoil and wealth."
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "dev": "Usas",
+      "hymn_gp": "Hymns of Praskanva",
+      "no_of_stanzas": 4,
+      "bgId": "bgGoldenHorizonHalo",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraGuidingGlow",
+      "gandharvaSprite": "gandharvaGuiding",
+      "choiceMode": "hymn",
+      "miniGame": "startAshvinRace",
+      "cutsceneTag": "red_steeds_entry",
+      "branchChoices": [
+        "Welcome Dawn",
+        "Protect Dawn",
+        "Meditate at Dawn"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "E'EN from above the sky's bright realm come, Ushas, by auspicious ways: Let red steeds bear thee to the house of him who pours the Soma, juice."
+        },
+        {
+          "id": 2,
+          "text": "The chariot which thou mountest, fair of shape, O Ushas light to move,– Therewith, O Daughter of the Sky, aid men of noble fame today."
+        },
+        {
+          "id": 3,
+          "text": "Bright Ushas, when thy times return, all quadrupeds and bipeds stir, And round about flock winged birds from all theboundaries of heaven."
+        },
+        {
+          "id": 4,
+          "text": "Thou dawning with thy beams of light illumest all the radiant realm. Thee, as thou art, the Kaṇvas, fain for wealth, have called with sacred songs."
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "dev": "Surya",
+      "hymn_gp": "Hymns of Praskanva",
+      "no_of_stanzas": 13,
+      "bgId": "bgWhiteLightChamber",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraRevelationLight",
+      "gandharvaSprite": "gandharvaResonanceAura",
+      "choiceMode": "hymn",
+      "miniGame": "startSarasvatiBlossom",
+      "cutsceneTag": "solar_ascension",
+      "branchChoices": [
+        "Cure",
+        "Clarity",
+        "Victory"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "HIS bright rays bear him up aloft, the God who knoweth all that lives, Sûrya, that all may look on him."
+        },
+        {
+          "id": 2,
+          "text": "The constellations pass away, like thieves, together with their beams, Before the all-beholding Sun'"
+        },
+        {
+          "id": 3,
+          "text": "His herald rays are seen afar refulgent o'er the world of men, Like flames of fire that burn and blaze."
+        },
+        {
+          "id": 4,
+          "text": "Swift and all beautiful art thou, O Sûrya, maker of the light, Illuming all the radiant realm."
+        },
+        {
+          "id": 5,
+          "text": "Thou goest to the hosts of Gods, thou comest hither to mankind, Hither all light to be belield."
+        },
+        {
+          "id": 6,
+          "text": "With that same eye of thine wherewith thou lookest brilliant Varuṇa, Upon the busy race of men,"
+        },
+        {
+          "id": 7,
+          "text": "traversing sky and wide mid-air, thou metest with thy beams our days, Sun, seeing all things that have birth."
+        },
+        {
+          "id": 8,
+          "text": "Seven Bay Steeds harnessed to thy car bear thee, O thou farseeing One, God, Sûrya, with the radiant hair."
+        },
+        {
+          "id": 9,
+          "text": "Sûrya hath yoked the pure bright Seven, the daughters of the car; with these, His own dear team, he goeth forth."
+        },
+        {
+          "id": 10,
+          "text": "Looking upon the loftier light above the darkness we have come To Sûrya, God among the Gods, the light that is most excellent."
+        },
+        {
+          "id": 11,
+          "text": "Rising this day, O rich in friends, ascending to the loftier heaven, Sûrya remove my heart's disease, take from me this my yellow hue."
+        },
+        {
+          "id": 12,
+          "text": "To parrots and to starlings let us give away my yellowness, Or this my yellowness let us transfer to Haritâla trees."
+        },
+        {
+          "id": 13,
+          "text": "With all his conquering vigour this Âditya hath gone up on high, Giving my foe into mine hand: let me not be my foeman's prey."
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "dev": "Indra",
+      "hymn_gp": "Hymns of Savya",
+      "no_of_stanzas": 15,
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraProtectiveAura",
+      "gandharvaSprite": "gandharvaTeachingGesture",
+      "choiceMode": "indra",
+      "miniGame": "startIndraStrike",
+      "cutsceneTag": "vritra_break_1",
+      "branchChoices": [
+        "Strike First",
+        "Defend Allies",
+        "Hold Thunder"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "MAKE glad with songs that Ram whom many men invoke, worthy of songs of praise, Indra, the sea of wealth; Whose gracious deeds for men spread like the heavens abroad: sing praise to him the Sage, most liberal for our good."
+        },
+        {
+          "id": 2,
+          "text": "As aids the skilful R̥ibhus yearned to Indra strong to save, who fills mid-air, encompassed round with might, Rushing in rapture; and -o'er Ṣatakratu came the gladdening shout that urged him on to victory."
+        },
+        {
+          "id": 3,
+          "text": "Thou hast disclosed the kine's stall for the Angirases, and made a way for Atri by a hundred doors. On Vimada thou hast bestowed both food and wealth, making thy bolt dance in the sacrificer's fight."
+        },
+        {
+          "id": 4,
+          "text": "Thou hast unclosed the prisons of the waters; thou hast in the mountain seized the treasure rich in gifts. When thou hadst slain with might the dragon Vr̥itra, thou, Indra, didst raise the Sun in heaven for all to see."
+        },
+        {
+          "id": 5,
+          "text": "With wondrous might thou blewest enchanter fiends away, with powers celestial those who called on thee in jest. Thou, hero-hearted, hast broken down Pipru's forts, and helped R̥ijiṣvan when the Dasyus were struck dead."
+        },
+        {
+          "id": 6,
+          "text": "Thou savedst Kutsa when Ṣushṇa was smitten down; to Âtithigva gavest Ṣambara for a prey. E'en mighty Arbuda thou troddest under foot: thou from of old wast born to strike the Dasyus dead."
+        },
+        {
+          "id": 7,
+          "text": "All power and might is closely gathered up in thee; thy bounteous spirit joys in drinking Soma juice. Known is the thunderbolt that lies within thine arms: rend off therewith all manly prowess of our foe."
+        },
+        {
+          "id": 8,
+          "text": "Discern thou well Aryas and Dasyus; punishing the lawless give them up to him whose grass is strewn. Be thou the sacrificer's strong encourager all these thy deeds are my delight at festivals."
+        },
+        {
+          "id": 9,
+          "text": "Indra gives up the lawless to the pious man, destroying by the Strong Ones those who have no strength. Vamra when glorified destroyed the gathered piles of the still waxing great one who would reach the heaven."
+        },
+        {
+          "id": 10,
+          "text": "The might which Uṣanâ hath formed for thee with might rends in its greatness and with strength both worlds apart. O Hero-souled, the steeds of Vâta, yoked by thought, have carried thee to fame while thou art filled with power."
+        },
+        {
+          "id": 11,
+          "text": "When Indra hath rejoiced with Kâvya Uṣanâ, he mounts his steeds who swerve wider and wider yet. The Strong hath loosed his bolt with the swift rush of rain, and he hath rent in pieces Ṣushṇa's firmbuilt forts."
+        },
+        {
+          "id": 12,
+          "text": "Thou mountest on thy car amid strong Soma draughts: Ṣâryâta brought thee those in which thou hast delight. Indra, when thou art pleased with men whose Soma flows thou risest to unchallenged glory in the sky."
+        },
+        {
+          "id": 13,
+          "text": "To old Kaksivin, Soma-presser, skilled in song, O Indra, thou didst give the youthful Vr̥ichayâ. Thou, very wise, wast Menâ, Vrishaṇaṣva's child: those deeds of thine must all be told at Soma feasts."
+        },
+        {
+          "id": 14,
+          "text": "The good man's refuge in his need is Indra, firm as a doorpost, praised among the Pajras. Indra alone is Lord of wealth, the Giver, lover of riches, chariots, kine, and horses."
+        },
+        {
+          "id": 15,
+          "text": "To him the Mighty One, the self-resplendent, verily strong and great, this praise is uttered. May we and all the heroes, with the princes, be, in this fray, O Indra, in thy keeping."
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "dev": "Indra",
+      "hymn_gp": "Hymns of Savya",
+      "no_of_stanzas": 15,
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "choiceMode": "indra",
+      "miniGame": "startIndraStrike",
+      "cutsceneTag": "vritra_break_2",
+      "branchChoices": [
+        "Unseal Waters",
+        "Rally Maruts",
+        "Shatter Fortress"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "I GLORIFY that Ram who finds the light of heaven, whose hundred nobly-natured ones go forth with him. With hymns may I turn hither Indra to mine aid,– the Car which like a strong steed hasteth to the call."
+        },
+        {
+          "id": 2,
+          "text": "Like as a mountain on firm basis, unremoved, he, thousandfold protector, waxed in mighty strength, When Indra, joying in the draughts of Soma juice, forced the clouds, slaying Vr̥itra stayer of their flow."
+        },
+        {
+          "id": 3,
+          "text": "For he stays e'en the stayers, spread o'er laden cloud, rooted in light, strengthened in rapture by the wise. Indra with thought, with skilled activity, I call, most liberal giver, for he sates him with the juice."
+        },
+        {
+          "id": 4,
+          "text": "Whom those that flow in heaven on sacred grass, his own assistants, nobly-natured, fill full like the sea,– Beside that Indra when he smote down Vr̥itra stood his helpers, straight in form, mighty, invincible."
+        },
+        {
+          "id": 5,
+          "text": "To him, as in wild joy he fought with him who stayed the rain, his helpers sped like swift streams down a slope, When Indra, thunder-armed, made bold by Soma draughts, as Trita cleaveth Vala's fences, cleft him through."
+        },
+        {
+          "id": 6,
+          "text": "Splendour encompassed thee, forth shone thy warrior might: the rain-obstructer lay in mid-air's lowest deep, What time, O Indra, thou didst cast thy thunder down upon the jaws of Vritra hard to be restrained."
+        },
+        {
+          "id": 7,
+          "text": "The hymns which magnify thee, Indra, reach to thee even as water-brooks flow down and fill the lake. Tvashṭar gave yet more force to thine appropriate strength, and forged thy thunderbolt of overpowering might."
+        },
+        {
+          "id": 8,
+          "text": "When, Indra, thou whose power is linked with thy Bay Steeds hadst smitten Vr̥itra, causing floods to flow for man, Thou heldst in thine arms the metal thunderbolt, and settest in the heaven the Sun for all to see."
+        },
+        {
+          "id": 9,
+          "text": "In fear they raised the lofty self-resplendent hymn, praise giving and effectual, leading up to heaven, When Indra's helpers fighting for the good of men, the Maruts, faithful to mankind, joyed in the light."
+        },
+        {
+          "id": 10,
+          "text": "Then Heaven himself, the mighty, at that Dragon's roar reeled back in terror when, Indra, thy thunderbolt In the wild joy of Soma had struck off with might the head of Vr̥itra, tyrant of the earth and heaven."
+        },
+        {
+          "id": 11,
+          "text": "O Indra, were this earth extended forth tenfold, and men who dwell therein multiplied day by day, Still here thy conquering might, Maghavan, would be famed: it hath waxed vast as heaven in majesty and power."
+        },
+        {
+          "id": 12,
+          "text": "Thou, bold of heart, in thine own native might, for help, upon the limit of this mid-air and of heaven, Hast made the earth to be the pattern of thy strength: embracing flood and light thou reachest to the sky."
+        },
+        {
+          "id": 13,
+          "text": "Thou art the counterpart of earth, the Master of lofty heaven with all its mighty Heroes: Thou hast filled all the region with thy greatness: yea, of a truth there is none other like thee."
+        },
+        {
+          "id": 14,
+          "text": "Whose amplitude the heaven and earth have not attained, whose bounds the waters of mid-air have never reached,– Not, when in joy he fights the stayer of the rain: thou, and none else, hast made all things in order due."
+        },
+        {
+          "id": 15,
+          "text": "The Maruts sang thy praise in this encounter, and in thee all the Deities delighted, What time thou, Indra, with thy spiky weapon, thy deadly bolt, smotest the face of Vr̥itra."
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "dev": "Indra",
+      "hymn_gp": "Hymns of Savya",
+      "no_of_stanzas": 11,
+      "bgId": "bgHeroicMindBattlefield",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraReverentPose",
+      "gandharvaSprite": "gandharvaTeachingGesture",
+      "choiceMode": "indra",
+      "miniGame": "startIndraStrike",
+      "cutsceneTag": "wealth_and_warfare",
+      "branchChoices": [
+        "Gain Wealth",
+        "Defeat Foes",
+        "Protect Kin"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "WE will present fair praise unto the Mighty One, our hymns to Indra in Vivasvdn's dwelling-place; For he hath ne'er found wealth in those who seem to sleep: those who give wealth to men accept no paltry praise."
+        },
+        {
+          "id": 2,
+          "text": "Giver of horses, Indra, giver, thou, of kine, giver of barley, thou art Lord and guard of wealth: Man's helper from of old, not disappointing hope, Friend of our friends, to thee ,as such we sing this praise."
+        },
+        {
+          "id": 3,
+          "text": "Indra, most splendid, powerful, rich in mighty deeds, this treasure spread around is known to be thine own. Gather therefrom, O Conqueror, and bring to us: fail not the hope of him who loves and sings to thee."
+        },
+        {
+          "id": 4,
+          "text": "Well pleased with these bright flames and with these Soma drops, take thou away our poverty with seeds and kine. With Indra scattering the Dasyu through these drops, freed from their hate may we obtain abundant food."
+        },
+        {
+          "id": 5,
+          "text": "Let us obtain, O Indra, plenteous wealth and food, with strength exceeding glorious, shining to the sky: May we obtain the Goddess Providence, the strength of heroes, special source of cattle, rich in steeds."
+        },
+        {
+          "id": 6,
+          "text": "These our libations strength-inspiring, Soma draughts, gladdened thee in the fight with Vr̥itra, Hero Lord, What time thou slewest for the singer with trimmed grass ten thousand Vr̥itras, thou resistless in thy might."
+        },
+        {
+          "id": 7,
+          "text": "Thou goest on from fight to fight intrepidly, destroying castle after castle here with strength. Thou, Indra, with thy friend who makes the foe bow down, slewest from far away the guileful Namuci."
+        },
+        {
+          "id": 8,
+          "text": "Thou hast struck down in death Karanja, Parṇaya, in Âtithigva's very glorious going forth. Unyielding, when R̥ijiṣvan compassed them with siege, thou hast destroyed the hundred forts of Vangr̥ida."
+        },
+        {
+          "id": 9,
+          "text": "With all-outstripping chariot-wheel, O Indra, thou far-famed, hast overthrown the twice ten Kings of men, With sixty thousand nine-and-ninety followers, who came in arms to fight with friendless Suṣravâs."
+        },
+        {
+          "id": 10,
+          "text": "Thou hast protected Suṣravâs with succour, and Tûrvayâṇa with thine aid, O Indra. Thou madest Kutsa, Âtithigva, Âyu, subject unto this King, the young, the mighty."
+        },
+        {
+          "id": 11,
+          "text": "May we protected by the Gods hereafter remain thy very prosperous friends, O Indra. Thee we extol, enjoying through thy favour life long and joyful and with store of heroes."
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "dev": "Indra",
+      "hymn_gp": "Hymns of Savya",
+      "no_of_stanzas": 11,
+      "bgId": "bgHeroicMindBattlefield",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraProtectiveAura",
+      "gandharvaSprite": "gandharvaContemplativeCalm",
+      "choiceMode": "indra",
+      "miniGame": "startIndraStrike",
+      "cutsceneTag": "roaring_charge",
+      "branchChoices": [
+        "Charge",
+        "Restrain",
+        "Command"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "URGE us not, Maghavan, to this distressful fight, for none may comprehend the limit of thy strength. Thou with fierce shout hast made the woods and rivers roar: did not men run in crowds together in their fear?"
+        },
+        {
+          "id": 2,
+          "text": "Sing hymns of praise to Ṣakra, Lord of power and might; laud thou and magnify Indra who hearcth thee, Who with his daring might, a Bull exceeding strong in strength, maketh him master of the heaven and earth."
+        },
+        {
+          "id": 3,
+          "text": "Sing forth to lofty Dyaus a strength-bestowing song, the Bold, whose resolute mind hath independent sway. High glory hath the Asura, compact of strength, drawn on by two Bay Steeds: a Bull, a Car is he."
+        },
+        {
+          "id": 4,
+          "text": "The ridges of the lofty heaven thou madest shake; thou, daring, of thyself smotest through Ṣambara, When bold with gladdening juice, thou warredst with thy bolt, sharp and twoedged, against the banded sorcerers."
+        },
+        {
+          "id": 5,
+          "text": "When with a roar that fills the woods, thou forcest down on wind's head the stores which 8usga kept confined, Who shall have power to stay thee firm and eager-souled from doing still this day what thou of old hast done?"
+        },
+        {
+          "id": 6,
+          "text": "Thou helpest Narya, Turvaṣa, and Yadu, and Vayya's son Turvîti, Ṣatakratu! Thou helpest horse and car in final battle thou breakest down the nine-and-ninety castles."
+        },
+        {
+          "id": 7,
+          "text": "A hero-lord is he, King of a mighty folk, who offers free oblations and promotes the Law, Who with a bounteous guerdon welcomes hymns of praise: for him flows down the abundant stream below the sky."
+        },
+        {
+          "id": 8,
+          "text": "His power is matchless, matchless is his wisdom; chief, through their work, be some who drink the Soma, Those, Indra, who increase the lordly power, the firm heroic strength of thee the Giver."
+        },
+        {
+          "id": 9,
+          "text": "Therefore for thee are these abundant beakers Indra's drink, stone-pressed juices held in ladles. Quaff them and satisfy therewith thy longing; then fix thy mind upon bestowing treasure."
+        },
+        {
+          "id": 10,
+          "text": "There darkness stood, the vault that stayed the waters' flow: in Vr̥itra's hollow side the rain-cloud lay concealed. But Indra smote the rivers which the obstructer stayed, flood following after flood, down steep declivitics."
+        },
+        {
+          "id": 11,
+          "text": "So give us, Indra, bliss-increasing glory give us great sway and strength that conquers people. Preserve our wealthy patrons, save our princes; vouchsafe us wealth and food with noble offspring."
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "dev": "Indra",
+      "hymn_gp": "Hymns of Savya",
+      "no_of_stanzas": 8,
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "choiceMode": "indra",
+      "miniGame": "startIndraStrike",
+      "cutsceneTag": "might_of_heavens",
+      "branchChoices": [
+        "Power",
+        "Steadiness",
+        "Vision"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "THOUGH e'en this heaven's wide space and earth have spread them out, nor heaven nor earth may be in greatness Indra's match. Awful and very mighty, causing woe to men, he whets his thunderbolt for sharpness, as a bull."
+        },
+        {
+          "id": 2,
+          "text": "Like as the watery ocean, so doth he receive the rivers spread on all sides in their ample width. He bears him like a bull to drink of Soma juice, and will, as Warrior from of old, be praised for might."
+        },
+        {
+          "id": 3,
+          "text": "Thou swayest, Indra, all kinds of great manly power, so as to bend, as't were, even that famed mountain down. Foremost among the Gods is he through hero might, set in the van, the Strong One, for each arduous deed."
+        },
+        {
+          "id": 4,
+          "text": "He only in the wood is praised by worshippers, when he shows forth to men his own fair Indrapower. A friendly Bull is he, a Bull to be desired when Maghavan auspiciously sends forth his voice."
+        },
+        {
+          "id": 5,
+          "text": "Yet verily the Warrior in his vigorous strength stirreth up with his might great battles for mankind; And men have faith in Indra, the respIendent One, what time he hurleth down his bolt, his dart of death."
+        },
+        {
+          "id": 6,
+          "text": "Though, fain for glory, and with strength increased on earth, he with great might destroys the dwellings made with art, He makes the lights of heaven shine forth secure, he bids, exceeding wise, the floods flow for his worshipper."
+        },
+        {
+          "id": 7,
+          "text": "Drinker of Soma, let thy heart incline to give; bring thy Bays hitherward, O thou who hearest praise. Those charioteers of' thine, best skilled to draw the rein, the rapid sunbeams, Indra, lead thee not astray."
+        },
+        {
+          "id": 8,
+          "text": "Thou bearest in both hands treasure that never fails; the famed One in his body holds unvanquished might. O Indra, in thy members many powers abide, like wells surrounded by the ministering priests."
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "dev": "Indra",
+      "hymn_gp": "Hymns of Savya",
+      "no_of_stanzas": 6,
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraListeningPose",
+      "gandharvaSprite": "gandharvaListeningSerene",
+      "choiceMode": "indra",
+      "miniGame": "startIndraStrike",
+      "cutsceneTag": "storm_surge",
+      "branchChoices": [
+        "Advance",
+        "Anchor",
+        "Redirect"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "FOR this man's full libations held in ladles, he hath roused him, eager, as a horse to meet the mare. He stays his golden car, yoked with Bay Horses, swift, and drinks the Soma juice which strengthens for great deeds."
+        },
+        {
+          "id": 2,
+          "text": "To him the guidance-following songs of praise flow full, as those who seek gain go in company to the flood. To him the Lord of power, the holy synod's might, as to a hill, with speed, ascend the loving ones."
+        },
+        {
+          "id": 3,
+          "text": "Victorious, great is he; in manly battle shines, unstained with dust, his might, as shines a mountain peak; Wherewith the iron one, fierce e'en against the strong, in rapture, fettered wily Sushna fast in bonds."
+        },
+        {
+          "id": 4,
+          "text": "When Strength the Goddess, made more strong for help by thee, waits upon Indra as the Sun attends the Dawn, Then. he who with his might unflinching kills the gloom stirs up the dust aloft, with joy and triumphing."
+        },
+        {
+          "id": 5,
+          "text": "When thou with might, upon the framework of the heaven, didst fix, across, air's region firmly, unremoved, In the light-winning war, Indra, in rapturous joy, thou smotest Vr̥itra dead and broughtest floods of rain."
+        },
+        {
+          "id": 6,
+          "text": "Thou with thy might didst grasp,the holder-up of heaven, thou who art mighty also in the seats of earth. Thou, gladdened by the juice, hast set the waters free, and broken Vr̥itra's stony fences through and through."
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "dev": "Indra",
+      "hymn_gp": "Hymns of Savya",
+      "no_of_stanzas": 6,
+      "bgId": "bgCosmicBalance",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraGuidingGlow",
+      "gandharvaSprite": "gandharvaGuiding",
+      "choiceMode": "indra",
+      "miniGame": "startIndraStrike",
+      "cutsceneTag": "thunder_to_balance",
+      "branchChoices": [
+        "Glory",
+        "Duty",
+        "Humility"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "To him most liberal, lofty Lord of lofty wealth, verily powerful and strong, I bring my hymn,– Whose checkless bounty, as of waters down a slope, is spread abroad for all that live, to give them strength."
+        },
+        {
+          "id": 2,
+          "text": "Now all this world, for worship, shall come after thee-the offerer's libations like floods to the depth, When the well-loved one seems to rest upon the hill, the thunderbolt of Indra, shatterer wrought of gold."
+        },
+        {
+          "id": 3,
+          "text": "To him the terrible, most meet for lofty praise, like bright Dawn, now bring gifts with reverence in this rite, Whose being, for renown, yea, Indra-power and light, have been created, like bay steeds, to move with speed."
+        },
+        {
+          "id": 4,
+          "text": "Thine, Indra, praised by many, excellently rich! are we who trusting in thy help draw near to thee. Lover of praise, none else but thou receives our laud: as earth loves all her creatures, love thou this our hymn."
+        },
+        {
+          "id": 5,
+          "text": "Great is thy power, O Indra, we are thine. Fulfil, O Maghavan, the wish of this thy worshipper. After thee lofty heaven hath measured out its strength: to thee and to thy power this earth hath bowed itself."
+        },
+        {
+          "id": 6,
+          "text": "Thou, who hast thunder for thy weapon, with thy bolt hast shattered into pieces this broad massive cloud. Thou hast sent down the obstructed floods that they may flow: thou hast, thine own for ever, all victorious might."
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "dev": "Agni",
+      "hymn_gp": "Hymns of Nodhas, Descendant of Gotama",
+      "no_of_stanzas": 9,
+      "bgId": "bgAgni",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "choiceMode": "agni",
+      "miniGame": "startAgniFlame",
+      "cutsceneTag": "woodfire_awakens",
+      "branchChoices": [
+        "Fan Flame",
+        "Observe Flame",
+        "Offer to Flame"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "NE'ER waxeth faint the Immortal, Son of Strength, since he, the Herald, hath become Vivasvan's messenger."
+        },
+        {
+          "id": 2,
+          "text": "Never decaying, seizing his appropriate food, rapidly, eagerly through the dry wood he spreads. His back, as he is sprinkled, glistens like a horse: loud hath he roared and shouted like the heights of heaven?"
+        },
+        {
+          "id": 3,
+          "text": "Set high in place o'er all that Vasus, Rudras do, immortal, Lord of riches, seated as High Priest; Hastening like a car to men, to those who live, the God without delay gives boons to be desired."
+        },
+        {
+          "id": 4,
+          "text": "Urged by the wind be spreads through dry wood as he lists, armed with his tongues for sickles, with a mighty roar. Black is thy path, Agni, changeless, with glittering waves! when like a bull thou rushest eager to the trees."
+        },
+        {
+          "id": 5,
+          "text": "With teeth of flame, wind-driven, through the wood he speeds, triumphant like a bull among the herd of cows, With bright strength roaming to the everlasting air: things fixed, things moving quake before him as he flies."
+        },
+        {
+          "id": 6,
+          "text": "The Bhr̥igus established thee among mankind for men, like as a treasure, beauteous, easy to invoke; Thee, Agni, as a herald and choice-worthy guest, as an auspicious Friend to the Celestial Race."
+        },
+        {
+          "id": 7,
+          "text": "Agni, the seven tongues' deftest Sacrificer, him whom the priests elect at solemn worship, The Herald, messenger of all the Vasus, I serve with dainty food, I ask for riches."
+        },
+        {
+          "id": 8,
+          "text": "Grant, Son of Strength, thou rich in friends, a refuge without a flaw this day to us thy praisers. O Agni, Son of Strength, with forts of iron preserve thou from distress the man who lauds thee."
+        },
+        {
+          "id": 9,
+          "text": "Be thou a refuge, Bright One, to the singer, a shelter, Bounteous Lord, to those who worship. Preserve the singer from distress, O Agni. May he, enriched with prayer, come soon and early."
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "dev": "Agni Vaisvanara",
+      "hymn_gp": "Hymns of Nodhas, Descendant of Gotama",
+      "no_of_stanzas": 7,
+      "bgId": "bgPrismaticMantraField",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraRevelationLight",
+      "gandharvaSprite": "gandharvaResonanceAura",
+      "choiceMode": "agni",
+      "miniGame": "startAgniFlame",
+      "cutsceneTag": "cosmic_pillar",
+      "branchChoices": [
+        "Center the Self",
+        "Center the Clan",
+        "Center the Rite"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "THE other fires are, verily, thy branches; the Immortals all rejoice in thee, O Agni. Centre art thou, Vaigvdnara, of the people, sustaining men like a deep-founded pillar."
+        },
+        {
+          "id": 2,
+          "text": "The forehead of the sky, earth's centre, Agni became the messenger of earth and heaven. Vaiṣvânara, the Deities produced thee, a God, to be a light unto the Ârya."
+        },
+        {
+          "id": 3,
+          "text": "As in the Sun firm rays are set for ever, treasures are in Vaiṣvânara, in Agni. Of all the riches in the hills, the waters, the herbs, among mankind, thou art the Sovran."
+        },
+        {
+          "id": 4,
+          "text": "As the great World-halves, so are their Son's praises; skilled, as a man, to act, is he the Herald. Vaiṣvânara, celestial, truly mighty, most manly One, hath many a youthful consort."
+        },
+        {
+          "id": 5,
+          "text": "Even the lofty heaven, O Jâtavedas Vaiṣvânara, hath not attained thy greatness. Thou art the King of lands where men are settled, thou hast brought comfort to the Gods in battle."
+        },
+        {
+          "id": 6,
+          "text": "Now will I tell the greatness of the Hero whom Prarti's sons follow as Vr̥itra's slayer: Agni Vaiṣvânara struck down the Dasyu, cleave Ṣambara through and shattered down his fences."
+        },
+        {
+          "id": 7,
+          "text": "Vaiṣvânara, dwelling by his might with all men, far-shining, holy mid the Bharadvâjas, Is lauded, excellent, with hundred praises by Purunîtha, son of Ṣatavani."
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "dev": "Agni",
+      "hymn_gp": "Hymns of Nodhas, Descendant of Gotama",
+      "no_of_stanzas": 5,
+      "bgId": "bgRitualAndOrder",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraReverentPose",
+      "gandharvaSprite": "gandharvaTeachingGesture",
+      "choiceMode": "agni",
+      "miniGame": "startAgniFlame",
+      "cutsceneTag": "household_priest",
+      "branchChoices": [
+        "Guard Home",
+        "Guard Rite",
+        "Guard Speech"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "As 'twere Some goodly treasure Mâtariṣvan brought, as a gift, the glorious Priest to Bhr̥igu, Banner of sacrifice, the good Protector, child of two births, the swiftly moving envoy."
+        },
+        {
+          "id": 2,
+          "text": "Both Gods and men obey this Ruler's order, Gods who are worshipped, men who yearn and worship. As Priest he takes his seat ere break of morning, House-Lord, adorable with men, Ordainer."
+        },
+        {
+          "id": 3,
+          "text": "May our fair praise, heart-born, most recent, reach him whose tongue, e'en at his birth, is sweet as honey; Whom mortal priests, men, with their strong endeavour, supplied with dainty viands, have created."
+        },
+        {
+          "id": 4,
+          "text": "Good to mankind, the yearning Purifier hath among men been placed as Priest choice-worthy. May Agni be our Friend, Lord of the Household, protector of the riches in the dwelling."
+        },
+        {
+          "id": 5,
+          "text": "As such we Gotamas with hymns extol thee, O Agni, as the guardian Lord of riches, Decking thee like a horse, the swift prizewinner. May he, enriched with prayer, come soon and early."
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "dev": "Indra",
+      "hymn_gp": "Hymns of Nodhas, Descendant of Gotama",
+      "no_of_stanzas": 16,
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraProtectiveAura",
+      "gandharvaSprite": "gandharvaTeachingGesture",
+      "choiceMode": "indra",
+      "miniGame": "startIndraStrike",
+      "cutsceneTag": "thunder_forged",
+      "branchChoices": [
+        "Sing Praise",
+        "Seek Aid",
+        "Challenge Darkness"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "EVEN to him, swift, strong and high. exalted, I bring my song of praise as dainty viands, My thought to him resistless, praise-deserving, prayers offered most especially to Indra."
+        },
+        {
+          "id": 2,
+          "text": "Praise, like oblation, I present, and utter aloud my song, my fair hymn to the Victor. For Indra, who is Lord of old, the singers have decked their lauds with heart and mind and spirit."
+        },
+        {
+          "id": 3,
+          "text": "To him then with my lips mine adoration, winning heaven's light, most excellent, I offer, To magnify with songs of invocation and with fair hymns the Lord, most bounteous Giver."
+        },
+        {
+          "id": 4,
+          "text": "Even for him I frame a laud, as fashions the wright a chariot for the man who needs it,– Praises to him who gladly hears our praises, a hymn well-formed, all-moving, to wise Indra."
+        },
+        {
+          "id": 5,
+          "text": "So with my tongue I deck, to please that Indra, my hymn, as 'twere a horse, through love of glory, To reverence the Hero, bounteous Giver, famed far and wide, destroyer of the castles."
+        },
+        {
+          "id": 6,
+          "text": "Even for him hath Tvashṭar forged the thunder, most deftly wrought, celestial, for the battle, Wherewith he reached the vital parts of Vr̥itra, striking-the vast, the mighty with the striker."
+        },
+        {
+          "id": 7,
+          "text": "As soon as, at libations of his mother, great Vishṇu had drunk up the draught, he plundered. The dainty cates, the cooked mess; but One stronger transfixed the wild boar, shooting through the mountain."
+        },
+        {
+          "id": 8,
+          "text": "To him, to Indra, when he slew the Dragon, the Dames, too, Consorts of the Goda, wove praises. The mighty heaven and earth hath he encompassed: thy greatness heaven and earth, combined, exceed not."
+        },
+        {
+          "id": 9,
+          "text": "Yea, of a truth, his magnitude surpasseth the magnitude of earth, mid-air, and heaven. Indra, approved by all men, self-resplendent, waxed in his home, loud-voiced and strong for battle."
+        },
+        {
+          "id": 10,
+          "text": "Through his own strength Indra with bolt of thunder cut piece-meal Vr̥itra, drier up of waters. He let the floods go free, like cows imprisoned, for glory, with a heart inclined to bounty."
+        },
+        {
+          "id": 11,
+          "text": "The rivers played, through his impetuous splendour, since with his bolt he compassed them on all sides. Using his might and favouring him who worshipped, he made a ford, victorious, for Turvîti."
+        },
+        {
+          "id": 12,
+          "text": "Vast, with thine ample power, with eager movement, against this Vr̥itra cast thy bolt of thunder. Rend thou his joints, as of an ox, dissevered, with bolt oblique, that floods of rain may follow."
+        },
+        {
+          "id": 13,
+          "text": "Sing with new lauds his exploits wrought aforetime, the deeds of him, yea, him who moveth swiftly, When, hurling forth his weapons in the battle, he with impetuous wrath lays low the foemen."
+        },
+        {
+          "id": 14,
+          "text": "When he, yea, he, comes forth the firm. Set mountains and the whole heaven and earth, tremble for terror. May Nodhas, ever praising the protection of that dear Friend, gain quickly strength heroic."
+        },
+        {
+          "id": 15,
+          "text": "Now unto him of these things hath been given what he who rules alone o'er much, electeth. Indra hath helped Etaṣa, Soma-presser, contending in the race of steeds with Sarya."
+        },
+        {
+          "id": 16,
+          "text": "Thus to thee, Indra, yoker of Bay Coursers, the Gotamas have brought their prayers to please thee. Bestow upon them thought, decked with all beauty. May he, enriched with prayer, come soon and early."
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "dev": "Indra",
+      "hymn_gp": "Hymns of Nodhas, Descendant of Gotama",
+      "no_of_stanzas": 13,
+      "bgId": "bgHeroicMindBattlefield",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "choiceMode": "indra",
+      "miniGame": "startIndraStrike",
+      "cutsceneTag": "angirasa_breakthrough",
+      "branchChoices": [
+        "Find Light",
+        "Find Cattle",
+        "Find Path"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "LIKE Angiras a gladdening laud we ponder to him who loveth song, exceeding mighty. Let us sing glory to the far-famed Hero who must be praised with fair hymns by the singer."
+        },
+        {
+          "id": 2,
+          "text": "Unto the great bring ye great adoration, a chant with praise to him exceeding mighty, Through whom our sires, Angirases, singing praises and knowing well the places, found the cattle."
+        },
+        {
+          "id": 3,
+          "text": "When Indra and the Angirases desired it, Saramâ found provision for her offspring. Br̥ihaspati cleft the mountain, found the cattle: the heroes shouted with the kine in triumph."
+        },
+        {
+          "id": 4,
+          "text": "Mid shout, loud shout, and roar, with the Navagvas, seven singers, hast thou, heavenly, rent the mountain; Thou hast, with speeders, with Daṣagvas, Indra, Ṣakra, with thunder rent obstructive Vala."
+        },
+        {
+          "id": 5,
+          "text": "Praised by Angirases, thou, foe-destroyer, hast, with the Dawn, Sun, rays, dispellcd the darkness. Thou Indra, hast spread out the earths high ridges, and firmly fixed the region under heaven."
+        },
+        {
+          "id": 6,
+          "text": "This is the deed most worthy of all honour, the fairest marvel of the Wonder-Worker, That, nigh where heaven bends down, he made four rivers flow full with waves that carry down sweet water."
+        },
+        {
+          "id": 7,
+          "text": "Unwearied, won with lauding hymns, he parted of old the ancient Pair, united ever. In highest sky like Bhaga, he the doer of marvels set both Dames and earth and heaven."
+        },
+        {
+          "id": 8,
+          "text": "Still born afresh, young Dames, each in her manner, unlike in hue, the Pair in alternation Round heaven and earth from ancient time have travelled, Night with her dark limbs, Dawn with limbs of splendour."
+        },
+        {
+          "id": 9,
+          "text": "Rich in good actions, skilled in operation, the Son with might maintains his perfect friendship. Thou in the raw cows, black of hue or ruddy, storest the ripe milk glossy white in colour."
+        },
+        {
+          "id": 10,
+          "text": "Their paths, of old connected, rest uninjured; they with great might preserve the immortal statutes. For many thousand holy works the Sisters wait on the haughty Lord like wives and matrons."
+        },
+        {
+          "id": 11,
+          "text": "Thoughts ancient, seeking wealth, with adoration, with newest lauds have sped to thee, O Mighty. As yearning wives cleave to their yearning husband, so cleave our hymns to thee, O Lord most potent."
+        },
+        {
+          "id": 12,
+          "text": "Strong God, the riches which thy hands have holden from days of old have perished not nor wasted. Splendid art thou, O Indra, wise, unbending:strengthen us with might, O Lord of Power."
+        },
+        {
+          "id": 13,
+          "text": "O mighty Indra, Gotama's son Nodhas hath fashioned this new prayer to thee Eternal, Sure leader, yoker of the Tawny Coursers. May he, enriched with prayer, come soon and early."
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "dev": "Indra",
+      "hymn_gp": "Hymns of Nodhas, Descendant of Gotama",
+      "no_of_stanzas": 9,
+      "bgId": "bgHeroicMindBattlefield",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraProtectiveAura",
+      "gandharvaSprite": "gandharvaListeningPose",
+      "choiceMode": "indra",
+      "miniGame": "startIndraStrike",
+      "cutsceneTag": "battlefield_vow",
+      "branchChoices": [
+        "Courage",
+        "Discipline",
+        "Compassion"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "THOU art the Mighty One; when born, O Indra, with power thou tcrrifiedst earth and heaven – When, in their fear of thee, all firm-set mountains and monstrous creatures shook like dust before thee."
+        },
+        {
+          "id": 2,
+          "text": "When thy two wandering Bays thou drawest hither, thy praiser laid within thine arms the thunder, Wherewith, O Much-invoked, in will resistless, thou smitest foemen down and many a castle."
+        },
+        {
+          "id": 3,
+          "text": "Faithful art thou, these thou defiest, Indra; thou art the R̥ibhus' Lord, heroic, victor. Thou, by his side, for young and glorious Kutsa, with steed and car in battle slewest Ṣushṇa,"
+        },
+        {
+          "id": 4,
+          "text": "That, as a friend, thou furtheredst, O Indra, when, Thunderer, strong in act, thou crushedst Vr̥itra; When, Hero, thou, great-souled, with easy conquest didst rend the Dasyus in their distant dwelling."
+        },
+        {
+          "id": 5,
+          "text": "This doest thou, and art not harmed, O Indra, e'en in the anger of the strongest mortal. Lay thou the race-course open for our horses: as with a club, slay, Thunderarmed! our foemen."
+        },
+        {
+          "id": 6,
+          "text": "Hence men invoke thee, Indra, in the tumult of battle, in the light-bestowing conflict. This aid of thine, O Godlike One, was ever to be implored in deeds of might in combat."
+        },
+        {
+          "id": 7,
+          "text": "Warring for Pûrukutsa thou, O Indra, Thunder-armed I breakest down the seven castles; Easily, for Sudis, like grass didst rend them, and out of need, King, broughtest gain to Pûru."
+        },
+        {
+          "id": 8,
+          "text": "O Indra, God who movest round about us, feed us with varied food plenteous as water- Food wherewithal, O Hero, thou bestowest vigour itself to flow to us for ever."
+        },
+        {
+          "id": 9,
+          "text": "Prayers have been made by Gotamas, O Indra, addressed to thee, with laud for thy Bay Horses. Bring us in noble shape abundant riches. May he, enriched with prayer, come soon and early."
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "dev": "The Maruts",
+      "hymn_gp": "Hymns of Nodhas, Descendant of Gotama",
+      "no_of_stanzas": 15,
+      "bgId": "bgSkyOfWinds",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraGuidingGlow",
+      "gandharvaSprite": "gandharvaResonanceAura",
+      "choiceMode": "maruts",
+      "miniGame": "startIndraStrike",
+      "cutsceneTag": "storm_host",
+      "branchChoices": [
+        "Ride Storm",
+        "Call Rain",
+        "Shield Tribe"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "BRING for the manly host, wise and majestical, O Nodhas, for the Maruts bring thou a pure gift. I deck my songs as one deft-handed, wise in mind prepares the water that hath power in solemn rites."
+        },
+        {
+          "id": 2,
+          "text": "They spring to birth, the lofty Ones, the Bulls of Heaven, divine, the youths of Rudra, free from spot and stain; The purifiers, shining brightly even as suns, awful of form like giants, scattering rain-drops down."
+        },
+        {
+          "id": 3,
+          "text": "Young Rudras, demon-slayers, never growing old, they have waxed, even as mountains, irresistible. They make all beings tremble with their mighty strength, even the very strongest, both of earth and heaven."
+        },
+        {
+          "id": 4,
+          "text": "With glittering ornaments they deck them forth for show; for beauty on their breasts they bind their chains of gold. The lances on their shoulders pound to pieces; they were born together, of themselves, the Men of Heaven."
+        },
+        {
+          "id": 5,
+          "text": "Loud roarers, giving strength, devourers of the foe, they make the winds, they make the lightnings with their powers. The restless shakers drain the udders of the sky, and ever wandering round fill the earth full with milk."
+        },
+        {
+          "id": 6,
+          "text": "The bounteous Maruts with the fatness dropping milk fill full the waters which avail in solenm rites. They lead, as 'twere, the Strong Horse forth, that it may rain: they milk the thundering, the neverfailing spring."
+        },
+        {
+          "id": 7,
+          "text": "Mighty, with wondrous power and marvellously bright, selfstrong like mountains, ye glide swiftly on your way. Like the wild elephants ye eat the forests up when ye assume your strength among the bright red flames."
+        },
+        {
+          "id": 8,
+          "text": "Exceeding wise they roar like lions mightily, they, all-possessing, are beauteous as antelopes; Stirring the darkness with lances and spotted deer, combined as priests, with serpents' fury through their might."
+        },
+        {
+          "id": 9,
+          "text": "Heroes who march in companies, befriending man, with serpents' ire through strength, ye greet the earth and heaven. Upon the seats, O Maruts, of your chariots, upon the cars stands lightning visible as light."
+        },
+        {
+          "id": 10,
+          "text": "Lords of all riches, dwelling in the home of wealth, endowed with mighty vigour, singers loud of voice, Heroes, of powers infinite, armed with strong men's rings, the archers, they have laid the arrow on their arms."
+        },
+        {
+          "id": 11,
+          "text": "They who with golden fellies make the rain increase drive forward the big clouds like wanderers on the way. Self-moving, brisk, unwearied, they o'erthrow the firm; the Maruts with bright lances make all things to reel."
+        },
+        {
+          "id": 12,
+          "text": "The progeny of Rudra we invoke with prayer, the brisk, the bright, the worshipful, the active Ones To the strong band of Maruts cleave for happiness, the chasers of the sky, impetuous, vigorous."
+        },
+        {
+          "id": 13,
+          "text": "Maruts, the man whom ye have guarded with your help, he verily in strength surpasseth all mankind. Spoil with his steeds he gaineth, treasure with his men; he winneth honourable strength and prospereth."
+        },
+        {
+          "id": 14,
+          "text": "O Maruts, to the worshippers give glorious strength invincible in battle, brilliant, bringing wealth, Praiseworthy, known to all men. May we foster well, during a hundred winters, son and progeny."
+        },
+        {
+          "id": 15,
+          "text": "Will ye then, O ye Maruts, grant us riches, durable, rich in men, defying onslaught. A hundred, thousandfold, ever increasing? May he, enriched with prayer, come soon and early."
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "dev": "Agni",
+      "hymn_gp": "Hymns of Parasa, the Son of Sakti",
+      "no_of_stanzas": 10,
+      "bgId": "bgCave",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraListeningSerene",
+      "gandharvaSprite": "gandharvaContemplativeCalm",
+      "choiceMode": "agni",
+      "miniGame": "startAgniFlame",
+      "cutsceneTag": "hidden_fire",
+      "branchChoices": [
+        "Track the Spark",
+        "Protect the Spark",
+        "Release the Spark"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "ONE-MINDED, wise, they tracked thee like a thief lurking in dark cave with a stolen cow; Thee claiming worship, bearing it to Gods : there nigh to thee sate all the Holy Ones."
+        },
+        {
+          "id": 2,
+          "text": "ONE-MINDED, wise, they tracked thee like a thief lurking in dark cave with a stolen cow; Thee claiming worship, bearing it to Gods : there nigh to thee sate all the Holy Ones."
+        },
+        {
+          "id": 3,
+          "text": "The Gods approached the ways of holy Law; there was a gathering vast as heaven itself. "
+        },
+        {
+          "id": 4,
+          "text": "The waters feed with praise the growing Babe, born nobly in the womb, the seat of Law."
+        },
+        {
+          "id": 5,
+          "text": "Like grateful food, like some wide dwelling place, like a fruit-bearing hill, a wholesome stream. "
+        },
+        {
+          "id": 6,
+          "text": "Like a steed urged to run in swift career, rushing like Sindhu, who may check his course?"
+        },
+        {
+          "id": 7,
+          "text": "Kin as a brother to his sister floods, he eats the woods as a King eats the rich. "
+        },
+        {
+          "id": 8,
+          "text": "When through the forest, urged by wind, he spreads, verily Agni shears the hair of earth."
+        },
+        {
+          "id": 9,
+          "text": "Like a swan sitting in the floods he pants wisest in mind mid men he wakes at morn. "
+        },
+        {
+          "id": 10,
+          "text": "A Sage like Soma, sprung from Law, he grew like some young creature, mighty, shining far."
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "dev": "Agni",
+      "hymn_gp": "Hymns of Parasa, the Son of Sakti",
+      "no_of_stanzas": 10,
+      "bgId": "bgAgniBirth",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraReverentPose",
+      "gandharvaSprite": "gandharvaTeachingGesture",
+      "choiceMode": "agni",
+      "miniGame": "startAgniFlame",
+      "cutsceneTag": "forms_of_fire",
+      "branchChoices": [
+        "Form",
+        "Function",
+        "Faith"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "LIKE the Sun's glance, like wealth of varied sort, like breath which is the life, like one's own son, "
+        },
+        {
+          "id": 2,
+          "text": "Like a swift bird, a cow who yields her milk, pure and refulgent to the wood he speeds."
+        },
+        {
+          "id": 3,
+          "text": "He offers safety like a pleasant home, like ripened corn, the Conqueror of men. "
+        },
+        {
+          "id": 4,
+          "text": "Like a Seer lauding, famed among the folk; like a steed friendly he vouchsafes us power."
+        },
+        {
+          "id": 5,
+          "text": "With flame insatiate, like eternal might; caring for each one like a dame at home; "
+        },
+        {
+          "id": 6,
+          "text": "Bright when he shines forth, whitish mid the folk, like a car, gold-decked, thundering to the fight."
+        },
+        {
+          "id": 7,
+          "text": "He strikes with terror like a dart shot forth, e'en like an archer's arrow tipped with flame; "
+        },
+        {
+          "id": 8,
+          "text": "Master of present and of future life, the maidens' lover and the matrons' Lord."
+        },
+        {
+          "id": 9,
+          "text": "To him lead all your ways: may we attain the kindled God as cows their home at eve. "
+        },
+        {
+          "id": 10,
+          "text": "He drives the flames below as floods their swell: the rays rise up to the fair place of heaven."
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "dev": "Agni",
+      "hymn_gp": "Hymns of Parasa, the Son of Sakti",
+      "no_of_stanzas": 10,
+      "bgId": "bgEarthyRitualGrayPlain",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "choiceMode": "agni",
+      "miniGame": "startAgniFlame",
+      "cutsceneTag": "victor_in_wood",
+      "branchChoices": [
+        "Roar",
+        "Restrain",
+        "Refine"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "VICTORIOUS in the wood, Friend among men, ever he claims obedience as a King. "
+        },
+        {
+          "id": 2,
+          "text": "Gracious like peace, blessing like mental power, Priest was he, offering-bearer, full of thought."
+        },
+        {
+          "id": 3,
+          "text": "He, bearing in his hand all manly might, crouched in the cavern, struck the Gods with fear. "
+        },
+        {
+          "id": 4,
+          "text": "Men filled with understanding find him there, when they have sting prayers formed within their heart."
+        },
+        {
+          "id": 5,
+          "text": "He, like the Unborn, holds the broad earth up; and with effective utterance fixed the sky. "
+        },
+        {
+          "id": 6,
+          "text": "O Agni, guard the spots which cattle love: thou, life of all, hast gone from lair to lair."
+        },
+        {
+          "id": 7,
+          "text": "Whoso hath known him dwelling in his lair, and hath approached the stream of holy Law,– "
+        },
+        {
+          "id": 8,
+          "text": "They who release him, paying sacred rites, -truly to such doth he announce great wealth."
+        },
+        {
+          "id": 9,
+          "text": "He who grows mightily in herbs, within each fruitful mother and each babe she bears, "
+        },
+        {
+          "id": 10,
+          "text": "Wise, life of all men, in the waters' home,– for him have sages built as 'twere a seat."
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "dev": "Agni",
+      "hymn_gp": "Hymns of Parasa, the Son of Sakti",
+      "no_of_stanzas": 10,
+      "bgId": "bgPrismaticMantraField",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraRevelationLight",
+      "gandharvaSprite": "gandharvaResonanceAura",
+      "choiceMode": "agni",
+      "miniGame": "startAgniFlame",
+      "cutsceneTag": "law_and_stars",
+      "branchChoices": [
+        "Keep Law",
+        "Seek Wealth",
+        "Serve All"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "COMMINGLING, restless, he ascends the sky, unveiling nights and all that stands or moves, "
+        },
+        {
+          "id": 2,
+          "text": "As he the sole God is preeminent in greatness among all these other Gods."
+        },
+        {
+          "id": 3,
+          "text": "All men are joyful in thy power, O God, that living from the dry wood thou art born. "
+        },
+        {
+          "id": 4,
+          "text": "All truly share thy Godhead while they keep, in their accustomed ways, eternal Law."
+        },
+        {
+          "id": 5,
+          "text": "Strong is the thought of Law, the Law's behest; all works have they performed; he quickens all. "
+        },
+        {
+          "id": 6,
+          "text": "Whoso will bring oblation, gifts to thee, to him, bethinking thee, vouchsafe thou wealth."
+        },
+        {
+          "id": 7,
+          "text": "Seated as Priest with Manu's progeny, of all these treasures he alone is Lord. "
+        },
+        {
+          "id": 8,
+          "text": "Men yearn for children to prolong their line, and are not disappointed in their hope."
+        },
+        {
+          "id": 9,
+          "text": "Eagerly they who hear his word fulfil his wish as sons obey their sire's behest. "
+        },
+        {
+          "id": 10,
+          "text": "He, rich in food, unbars his wealth like doors: he, the House-Friend, bath decked heaven's vault with stars."
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "dev": "Agni",
+      "hymn_gp": "Hymns of Parasa, the Son of Sakti",
+      "no_of_stanzas": 10,
+      "bgId": "bgCelestialGrayLotusChamber",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraBlessingPeace",
+      "gandharvaSprite": "gandharvaBlessingLight",
+      "choiceMode": "agni",
+      "miniGame": "startSomaPress",
+      "cutsceneTag": "lighted_house",
+      "branchChoices": [
+        "Hospitality",
+        "Purity",
+        "Prosperity"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "BRIGHT, splendid, like Dawn's lover, he bath filled the two joined worlds as with the light of heaven. "
+        },
+        {
+          "id": 2,
+          "text": "When born, with might thou hast encompassed them: Father of Gods, and yet their Son wast thou."
+        },
+        {
+          "id": 3,
+          "text": "Agni, the Sage, the humble, who discerns like the cow's udder, the sweet taste of food, "
+        },
+        {
+          "id": 4,
+          "text": "Like a bliss-giver to be drawn to men, sits gracious in the middle of the house."
+        },
+        {
+          "id": 5,
+          "text": "Born in the dwelling like a lovely son, pleased, like a strong steed, he bears on the folk. "
+        },
+        {
+          "id": 6,
+          "text": "What time the men and I, with heroes, call, may Agni then gain all through Godlike power."
+        },
+        {
+          "id": 7,
+          "text": "None breaks these holy laws of thine when thou hast granted audience to these chieftains here. "
+        },
+        {
+          "id": 8,
+          "text": "This is thy boast, thou smotest with thy peers, and joined with heroes dravest off disgrace."
+        },
+        {
+          "id": 9,
+          "text": "Like the Dawn's lover, spreading light, well-known as hued like morn, may he remember me. "
+        },
+        {
+          "id": 10,
+          "text": "They, bearing of themselves, unbar the doors: they all ascend to the fair place of heaven."
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "dev": "Agni",
+      "hymn_gp": "Hymns of Parasa, the Son of Sakti",
+      "no_of_stanzas": 11,
+      "bgId": "bgRitualAndOrder",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaTeachingGesture",
+      "choiceMode": "agni",
+      "miniGame": "startAgniFlame",
+      "cutsceneTag": "germ_of_all",
+      "branchChoices": [
+        "Protect Life",
+        "Strengthen Rite",
+        "Defend Dharma"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "MAY we, the pious, win much food by prayer, may Agni with fair light pervade each act,– "
+        },
+        {
+          "id": 2,
+          "text": "He the observer of the heavenly laws of Gods, and of the race of mortal man."
+        },
+        {
+          "id": 3,
+          "text": "He who is germ of waters, germ of woods, germ of all things that move not and that move,– "
+        },
+        {
+          "id": 4,
+          "text": "To him even in the rock and in the house: Immortal One, he cares for all mankind."
+        },
+        {
+          "id": 5,
+          "text": "Agni is Lord of riches for the man who serves him readily with sacred songs. "
+        },
+        {
+          "id": 6,
+          "text": "Protect these beings thou with careful thought, knowing the races both of Gods and men."
+        },
+        {
+          "id": 7,
+          "text": "Whom many dawns and nights, unlike, make strong, whom, born in Law, all things that move and stand,– "
+        },
+        {
+          "id": 8,
+          "text": "He bath been won, Herald who sits in light, making effectual all our holy works."
+        },
+        {
+          "id": 9,
+          "text": "Thou settest value on our cows and woods: all shall bring tribute to us, to the light. "
+        },
+        {
+          "id": 10,
+          "text": "Men have served thee in many and sundry spots, parting, as 'twere, an aged father's wealth."
+        },
+        {
+          "id": 11,
+          "text": "Like a brave archer, like one skilled and bold, a fierce avenger, so he shines in fight."
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "dev": "Agni",
+      "hymn_gp": "Hymns of Parasa, the Son of Sakti",
+      "no_of_stanzas": 10,
+      "bgId": "bgShadowVoidFlashbacks",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraListeningPose",
+      "gandharvaSprite": "gandharvaContemplativeCalm",
+      "choiceMode": "agni",
+      "miniGame": "startSomaPress",
+      "cutsceneTag": "memory_of_ancients",
+      "branchChoices": [
+        "Honor Ancestors",
+        "Heal Divides",
+        "Preserve Friendship"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "LOVING the loving One, as wives their husband, the sisters of one home have urged him forward, Bright-coloured, even, as the cows love morning, dark, breaking forth to view, and redly beaming."
+        },
+        {
+          "id": 2,
+          "text": "Our sires with lauds burst e'en the firmset fortress, yea, the Angirases, with roar, the mountain. They made for us a way to reach high heaven, they found us day, light, day's sign, beams of morning."
+        },
+        {
+          "id": 3,
+          "text": "They stablished order, made his service fruitful; then parting them among the longing faithful, Not thirsting after aught, they come, most active, while with sweet food the race of Gods they strengthen."
+        },
+        {
+          "id": 4,
+          "text": "Since Mâtariṣvan, far-diffused, bath stirred him, and he in every house grown bright and noble, He, Bhr̥igu-like I hath gone as his companion, as on commission to a greater Sovran."
+        },
+        {
+          "id": 5,
+          "text": "When man poured juice to Heaven, the mighty Father, he knew and freed himself from close embracement. The archer boldly shot at him his arrow, and the God threw his splendour on his Daughter."
+        },
+        {
+          "id": 6,
+          "text": "Whoso, bath flames for thee within his dwelling, or brings the worship which thou lovest daily, Do thou of double might increase his substance: may he whom thou incitest meet with riches."
+        },
+        {
+          "id": 7,
+          "text": "All sacrificial viands wait on Agni as the Seven mighty Rivers seek the ocean. Not by our brethren was our food discovered: find with the Gods care for us, thou who knowest."
+        },
+        {
+          "id": 8,
+          "text": "When light bath filled the Lord of men for increase, straight from the heaven descends the limpid moisture. Agni bath brought to light and filled with spirit the youthful host blamless and well providing."
+        },
+        {
+          "id": 9,
+          "text": "He who like thought goes swiftly on his journey, the Sun, alone is ever Lord of riches. The Kings with fair hands, Varuṇa and Mitra, protect the precious nectar in our cattle."
+        },
+        {
+          "id": 10,
+          "text": "O Agni, break not our ancestral friendship, Sage as thou art, endowed with deepest knowledge. Old age, like gathering cloud, impairs the body: before that evil be come nigh protect me."
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "dev": "Agni",
+      "hymn_gp": "Hymns of Parasa, the Son of Sakti",
+      "no_of_stanzas": 10,
+      "bgId": "bgSilverMistSpace",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraRevelationLight",
+      "gandharvaSprite": "gandharvaGuiding",
+      "choiceMode": "agni",
+      "miniGame": "startSomaPress",
+      "cutsceneTag": "search_for_babe",
+      "branchChoices": [
+        "Search",
+        "Recognize",
+        "Consecrate"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "THOUGH holding many gifts for men, he humbleth the higher powers of each wise ordainer. Agni is now the treasure-lord of treasures, for ever granting all immortal bounties."
+        },
+        {
+          "id": 2,
+          "text": "The Gods infallible all searching found not him, the dear Babe who still is round about us. Worn weary, following his track, devoted, they reached the lovely highest home of Agni."
+        },
+        {
+          "id": 3,
+          "text": "Because with holy oil the pure Ones, Agni, served thee the very pure three autumn seasons, Therefore they won them holy names for worship, and nobly born they dignified their bodies."
+        },
+        {
+          "id": 4,
+          "text": "Making them known to spacious earth and heaven, the holy Ones revealed the powers of Rudra. The mortal band, discerning in the distance, found Agni standing in the loftiest station."
+        },
+        {
+          "id": 5,
+          "text": "Nigh they approached, one-minded, with their spouses, kneeling to him adorable paid worship. Friend finding in his own friend's eye protection, they made their own the bodies which they chastened."
+        },
+        {
+          "id": 6,
+          "text": "Soon as the holy beings had discovered the thrice-seven mystic things contained within thee, With these, one-minded., they preserve the Amrit: guard thou the life of all their plants and cattle."
+        },
+        {
+          "id": 7,
+          "text": "Thou, Agni, knower of men's works, hast sent us good food in constant course for our subsistence: Thou deeply skilled in paths of Gods becamest an envoy never wearied, offeringbearer."
+        },
+        {
+          "id": 8,
+          "text": "Knowing the Law, the seven strong floods from heaven, full of good thought, discerned the doors of riches. Saramâ found the cattle's firm-built prison whereby the race of man is still supported."
+        },
+        {
+          "id": 9,
+          "text": "They who approached all noble operations making a path that leads to life immortal, To be the Bird's support, the spacious mother, Aditi, and her great Sons stood in power."
+        },
+        {
+          "id": 10,
+          "text": "When Gods immortal made both eyes of heaven, they gave to him the gift of beauteous glory. Now they flow forth like rivers set in motion: they knew the Red Steeds coming down, O Agni."
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "dev": "Agni",
+      "hymn_gp": "Hymns of Parasa, the Son of Sakti",
+      "no_of_stanzas": 10,
+      "bgId": "bgHumanHarmonyRealm",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraBlessingPeace",
+      "gandharvaSprite": "gandharvaGuiding",
+      "choiceMode": "agni",
+      "miniGame": "startSarasvatiBlossom",
+      "cutsceneTag": "household_wealth",
+      "branchChoices": [
+        "Family",
+        "Community",
+        "Ritual"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "HE who gives food, like patrimonial riches and guides aright like some wise man's instruction, Loved like a guest who lies in pleasant lodging, – may he, as Priest, prosper his servant's dwelling."
+        },
+        {
+          "id": 2,
+          "text": "He who like Savitar the God, true-minded protecteth with his power. all acts of vigour, Truthful, like splendourr, glorified by many, like breath joy-giving,– all must strive to win him."
+        },
+        {
+          "id": 3,
+          "text": "He who on earth dwells like a king surrounded by faithful friends, like a God all-sustaining, Like heroes who preside, who sit in safety: like as a blameless dame dear to her husband."
+        },
+        {
+          "id": 4,
+          "text": "Thee, such, in settlements secure, O Agni, our men serve ever kindled in each dwelling. On him have they laid splendour in abundance: dear to all men, bearer be he of riches."
+        },
+        {
+          "id": 5,
+          "text": "May thy rich worshippers win food, O Agni, and princes gain long life who bring oblation. May we get booty from jur foe in battle, presenting to the Gods their share for glory."
+        },
+        {
+          "id": 6,
+          "text": "The cows of holy law, sent us by Heaven, have swelled with laden udders, loudly lowing; Soliciting his favour, from a distance the rivers to the rock have flowed together."
+        },
+        {
+          "id": 7,
+          "text": "Agni, with thee, soliciting thy favour, the holy Ones have gained glory in heaven. They made the Night and Dawn of different colours, and set the black and purple hues together."
+        },
+        {
+          "id": 8,
+          "text": "May we and those who worship be the mortals whom thou, O Agni, leadest on to riches. Thou hast filled earth and heaven and air's mid-region, and followest the whole world like a shadow."
+        },
+        {
+          "id": 9,
+          "text": "Aided by thee, O Agni, may we conquer steeds with steeds, men with men, heroes with heroes, Lords of the wealth transmitted by our fathers: and may our princes live a hundred winters."
+        },
+        {
+          "id": 10,
+          "text": "May these our hymns of praise, Agni, Ordainer, be pleasant to thee in thy heart and spirit. May we have power to hold thy steeds of riches, laying on thee the God-sent gift of glory."
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "dev": "Agni",
+      "hymn_gp": "Hymns of Gotama, the Son of Rahugana",
+      "no_of_stanzas": 9,
+      "bgId": "bgAgni",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "choiceMode": "agni",
+      "miniGame": "startAgniFlame",
+      "cutsceneTag": "offering_march",
+      "branchChoices": [
+        "Advance",
+        "Stabilize",
+        "Illuminate"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "As forth to sacrifice we go, a hymn to a hymn let us say, Who hears us even when afar;"
+        },
+        {
+          "id": 2,
+          "text": "Who, from of old, in carnage, when the people gathered, hath preserved His household for the worshipper."
+        },
+        {
+          "id": 3,
+          "text": "And let men say, Agni is born, e'en he who slayeth Vr̥itra, he Who winneth wealth in every fight."
+        },
+        {
+          "id": 4,
+          "text": "Him in whose house an envoy thou lovest to taste his offered gifts, And strengthenest his sacrifice,"
+        },
+        {
+          "id": 5,
+          "text": "Him, Angiras, thou Son of Strength, all men call happy in his God, His offerings, and his sacred grass."
+        },
+        {
+          "id": 6,
+          "text": "Hitherward shalt thou bring these Gods to our laudation and to taste. These offered gifts, fair-shining One."
+        },
+        {
+          "id": 7,
+          "text": "When, Agni, on thine embassage thou goest not a sound is heard of steed or straining of thy car."
+        },
+        {
+          "id": 8,
+          "text": "Aided by thee uninjured, strong, one after other, goes he forth: Agni, the ofterer forward steps."
+        },
+        {
+          "id": 9,
+          "text": "And splendid strength, heroic, high, Agni, thou grantest from the Gods, Thou God, to him who offers gifts."
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "dev": "Agni",
+      "hymn_gp": "Hymns of Gotama, the Son of Rahugana",
+      "no_of_stanzas": 5,
+      "bgId": "bgRitualAndOrder",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraListeningSerene",
+      "gandharvaSprite": "gandharvaListeningPose",
+      "choiceMode": "agni",
+      "miniGame": "startSomaPress",
+      "cutsceneTag": "kinship_of_fire",
+      "branchChoices": [
+        "Ask",
+        "Receive",
+        "Serve"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "ACCEPT our loudest-sounding hymn, food most delightful to the Gods, Pouring our offerings in thy mouth."
+        },
+        {
+          "id": 2,
+          "text": "Now, Agni, will we say to thee, O wisest and best Afigiras, Our precious, much-availing prayer."
+        },
+        {
+          "id": 3,
+          "text": "Who, Agni, is thy kin, of men? who is thy worthy worshipper? On whom dependent? who art thou?"
+        },
+        {
+          "id": 4,
+          "text": "The kinsman, Agni, of mankind, their well beloved Friend art thou, A Friend whom friends may supplicate."
+        },
+        {
+          "id": 5,
+          "text": "Bring to us Mitra, Varuṇa, bring the Gods to mighty sacrifice. Bring them, O Agni, to thine home."
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "dev": "Agni",
+      "hymn_gp": "Hymns of Gotama, the Son of Rahugana",
+      "no_of_stanzas": 5,
+      "bgId": "bgMeditationArea",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraListeningSerene",
+      "gandharvaSprite": "gandharvaContemplativeCalm",
+      "choiceMode": "agni",
+      "miniGame": "startSarasvatiBlossom",
+      "cutsceneTag": "question_of_mind",
+      "branchChoices": [
+        "Inquiry",
+        "Devotion",
+        "Synthesis"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "How may the mind draw nigh to please thee, Agni? What hymn of praise shall bring us greatest blessing? Or who hath gained thy power by sacrifices? or with what mind shall we bring thee oblations?"
+        },
+        {
+          "id": 2,
+          "text": "Come hither, Agni; sit thee down as Hotar; be thou who never wast deceived our leader. May Heaven and Earth, the all-pervading, love thee: worship the Gods to win for us their favour."
+        },
+        {
+          "id": 3,
+          "text": "Burn thou up all the Riksasas, O Agni; ward thou off curses from our sacrifices. Bring hither with his Bays the Lord of Soma: here is glad welcome for the Bounteous Giver."
+        },
+        {
+          "id": 4,
+          "text": "Thou Priest with lip and voice that bring us children hast been invoked. Here with the Gods be seated. Thine is the task of Cleanser and Presenter: waken us, Wealth-bestower and Producer."
+        },
+        {
+          "id": 5,
+          "text": "As with oblations of the priestly Manus thou worshippedst the Gods, a Sage with sages, So now, O truthfullest Invoker Agni, worship this day with joy-bestowing ladle."
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "dev": "Agni",
+      "hymn_gp": "Hymns of Gotama, the Son of Rahugana",
+      "no_of_stanzas": 5,
+      "bgId": "bgUniversalBalanceRoom",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraRevelationLight",
+      "gandharvaSprite": "gandharvaBlessingLight",
+      "choiceMode": "agni",
+      "miniGame": "startAgniFlame",
+      "cutsceneTag": "herald_of_order",
+      "branchChoices": [
+        "Heart",
+        "Mind",
+        "Unity"
+      ],
+      "stanzas": [
+        {
+          "id": 1,
+          "text": "How shall we pay oblation unto Agni? What hymn, Godloved, is said to him refulgent? Who, deathless, true to Law, mid men a herald, bringeth the Gods as best of sacrificers?"
+        },
+        {
+          "id": 2,
+          "text": "Bring him with reverence hither, most propitious in sacrifices, true to Law, the herald; For Agni, when he seeks the Gods for mortals, knows them full well and worships them in spirit."
+        },
+        {
+          "id": 3,
+          "text": "For he is mental power, a man, and perfect; he is the bringer, friend-,like, of the wondrous. The pious Aryan tribes at sacrifices address them first to him who doeth marvels."
+        },
+        {
+          "id": 4,
+          "text": "May Agni, foe-destroyer, manliest Hero, accept with love our hymns and our devotion. So may the liberal lords whose strength is strongest, urged by their riches, stir our thoughts with vigour."
+        },
+        {
+          "id": 5,
+          "text": "Thus Agni Jâtavedas, true to Order, hath by the priestly Gotamas been lauded. May he augment in them splendour and vigour: observant, as he lists, he gathers increase."
+        }
+      ]
+    }
+  ]
+}

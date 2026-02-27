@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rigveda - Scenic Views</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #000;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse, transparent 50%, rgba(0, 0, 0, 0.5) 100%);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .scene-info {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 20;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .scene-info h2 {
+            color: var(--gold);
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .scene-info p {
+            font-size: 14px;
+            color: rgba(236, 229, 216, 0.7);
+        }
+
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--gold);
+            color: var(--text);
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .btn.active {
+            background: rgba(212, 175, 55, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="canvas"></canvas>
+    <div class="vignette"></div>
+
+    <div class="scene-info">
+        <h2 id="sceneName">Divine Mountains</h2>
+        <p id="sceneDesc">The sacred peaks where gods reside</p>
+    </div>
+
+    <div class="controls">
+        <button class="btn active" onclick="setScene('mountains')">Mountains</button>
+        <button class="btn" onclick="setScene('temple')">Temple</button>
+        <button class="btn" onclick="setScene('river')">Sacred River</button>
+        <button class="btn" onclick="setScene('night')">Night Sky</button>
+        <button class="btn" onclick="setScene('dawn')">Dawn</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        let scene, camera, renderer;
+        let currentScene = 'mountains';
+
+        const scenes = {
+            mountains: { name: 'Divine Mountains', desc: 'The sacred peaks where gods reside', sky: 0x1a2040, fog: 0x2a3050 },
+            temple: { name: 'Sacred Temple', desc: 'Ancient halls of worship and wisdom', sky: 0x2a1a10, fog: 0x3a2a20 },
+            river: { name: 'Sacred River', desc: 'Waters that cleanse the soul', sky: 0x102030, fog: 0x203040 },
+            night: { name: 'Cosmic Night', desc: 'Stars sing the eternal hymns', sky: 0x050510, fog: 0x0a0a15 },
+            dawn: { name: 'Divine Dawn', desc: 'Ushas awakens the world', sky: 0x3a2020, fog: 0x4a3030 }
+        };
+
+        function init() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 1, 5000);
+            camera.position.set(0, 100, 400);
+            camera.lookAt(0, 50, 0);
+
+            renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('canvas'), antialias: true });
+            renderer.setSize(innerWidth, innerHeight);
+            renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+            createScene();
+            animate();
+        }
+
+        function createScene() {
+            scene.clear();
+            const s = scenes[currentScene];
+            scene.background = new THREE.Color(s.sky);
+            scene.fog = new THREE.FogExp2(s.fog, 0.002);
+
+            // Ground
+            const ground = new THREE.Mesh(
+                new THREE.PlaneGeometry(3000, 3000),
+                new THREE.MeshStandardMaterial({ color: 0x1a1a25, roughness: 0.9 })
+            );
+            ground.rotation.x = -Math.PI / 2;
+            ground.position.y = -20;
+            scene.add(ground);
+
+            // Mountains
+            for (let i = 0; i < 8; i++) {
+                const h = 150 + Math.random() * 200;
+                const mountain = new THREE.Mesh(
+                    new THREE.ConeGeometry(80 + Math.random() * 60, h, 6),
+                    new THREE.MeshStandardMaterial({ color: 0x2a2a40, flatShading: true })
+                );
+                mountain.position.set((Math.random() - 0.5) * 1500, h / 2 - 20, -300 - Math.random() * 800);
+                scene.add(mountain);
+
+                // Snow cap
+                const snow = new THREE.Mesh(
+                    new THREE.ConeGeometry(30, 40, 6),
+                    new THREE.MeshStandardMaterial({ color: 0xeeeeff })
+                );
+                snow.position.y = h / 2 - 20;
+                mountain.add(snow);
+            }
+
+            // Particles
+            const particleGeo = new THREE.BufferGeometry();
+            const count = 2000;
+            const positions = new Float32Array(count * 3);
+            for (let i = 0; i < count * 3; i += 3) {
+                positions[i] = (Math.random() - 0.5) * 2000;
+                positions[i + 1] = Math.random() * 400;
+                positions[i + 2] = (Math.random() - 0.5) * 2000;
+            }
+            particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            const particles = new THREE.Points(particleGeo, new THREE.PointsMaterial({ color: 0xd4af37, size: 2, transparent: true, opacity: 0.6 }));
+            scene.add(particles);
+
+            // Lights
+            scene.add(new THREE.AmbientLight(0x404060, 0.5));
+            const sun = new THREE.DirectionalLight(0xffaa55, 1);
+            sun.position.set(100, 200, -100);
+            scene.add(sun);
+
+            document.getElementById('sceneName').textContent = s.name;
+            document.getElementById('sceneDesc').textContent = s.desc;
+        }
+
+        function setScene(name) {
+            document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+
+            gsap.to(scene, {
+                duration: 0.5, onComplete: () => {
+                    currentScene = name;
+                    createScene();
+                }
+            });
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            camera.position.x = Math.sin(Date.now() * 0.0001) * 50;
+            camera.lookAt(0, 50, 0);
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            camera.aspect = innerWidth / innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(innerWidth, innerHeight);
+        });
+
+        init();
+    </script>
+</body>
+
+</html>

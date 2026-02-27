@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ULTIMATE Divine Fantasy Background - Rigveda VN</title>
+    <!-- Three.js + Postprocessing + GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <!-- PostProcessing Shaders for Bloom -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Inter:wght@400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BA;
+            --gold-dark: #8B7355;
+            --divine-orange: #FF8C42;
+            --celestial-blue: #87CEEB;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #050508;
+            overflow: hidden;
+            color: var(--text);
+            /* Genshin full native app feel */
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Genshin Blur Overlay when Dialog starts */
+        .blur-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 45;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(ellipse at center bottom, rgba(212, 175, 55, 0.05) 0%, rgba(5, 5, 8, 0.4) 60%, rgba(2, 2, 5, 0.9) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: opacity 1s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        .blur-overlay.active {
+            opacity: 1;
+        }
+
+        /* Control Panel using new UI/UX components */
+        .control-panel {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .premium-btn {
+            background: linear-gradient(135deg, rgba(20, 25, 40, 0.8), rgba(10, 15, 25, 0.9));
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold-light);
+            padding: 14px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+            text-transform: uppercase;
+        }
+
+        .premium-btn.gold {
+            background: linear-gradient(180deg, rgba(244, 215, 157, 0.95), rgba(227, 186, 113, 0.95));
+            color: #2a1a08;
+            border: 1px solid rgba(255, 240, 200, 0.6);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4), inset 0 2px 5px rgba(255, 255, 255, 0.4);
+            font-family: 'Cinzel', serif;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .premium-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+            border-color: rgba(212, 175, 55, 0.8);
+        }
+
+        .premium-btn.gold:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 8px 25px rgba(227, 186, 113, 0.5);
+        }
+
+        .premium-btn:active {
+            transform: translateY(2px) scale(0.96);
+        }
+
+        /* Dialogue Box completely revamped */
+        .dialogue-overlay {
+            position: fixed;
+            bottom: 40px;
+            left: 0;
+            right: 0;
+            z-index: 60;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(40px);
+            /* Given life by GSAP */
+        }
+
+        .dialogue-box {
+            width: 90vw;
+            max-width: 1000px;
+            background: linear-gradient(135deg, rgba(15, 18, 30, 0.92), rgba(5, 5, 12, 0.96));
+            border: 2px solid rgba(220, 195, 140, 0.4);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), inset 0 0 30px rgba(211, 188, 142, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            pointer-events: auto;
+            position: relative;
+        }
+
+        .speaker-name {
+            position: absolute;
+            top: -25px;
+            left: 40px;
+            background: linear-gradient(180deg, #F4D79D, #E3BA71);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+        }
+
+        .dialogue-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 20px;
+            line-height: 1.6;
+            color: #ECE5D8;
+            min-height: 80px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .next-arrow {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            color: #E3BA71;
+            font-size: 24px;
+            cursor: pointer;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(5px);
+            }
+        }
+
+        /* Loading */
+        #loading {
+            position: fixed;
+            inset: 0;
+            background: #050508;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1.5s;
+        }
+
+        #loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(212, 175, 55, 0.2);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="loading">
+        <div class="spinner"></div>
+        <div style="margin-top:20px; color:#D4AF37; letter-spacing: 4px;">MATERIALIZING SACRED REALM</div>
+    </div>
+
+    <div id="canvas-container"></div>
+    <div class="blur-overlay" id="blurOverlay"></div>
+
+    <div class="control-panel">
+        <button class="premium-btn" onclick="toggleAutoRotate()">Auto-Rotate</button>
+        <button class="premium-btn gold" onclick="startDialogueSequence()">Initialize Dialogue</button>
+    </div>
+
+    <div class="dialogue-overlay" id="dialogueOverlay">
+        <div class="dialogue-box" onclick="advanceDialogue()">
+            <div class="speaker-name" id="speakerName">Speaker</div>
+            <div class="dialogue-text" id="dialogueText">...</div>
+            <div class="next-arrow">▼</div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // ENHANCED THREE.JS + BLOOM ENGINE
+        // ==========================================
+        let scene, camera, renderer, composer, controls;
+        let particles, corePillars = [];
+        let autoRotate = true;
+
+        function init() {
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x050510, 0.012);
+
+            camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 15, 45);
+
+            renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.5; // Brighter
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+            // POST PROCESSING (Bloom)
+            const renderScene = new THREE.RenderPass(scene, camera);
+            const bloomPass = new THREE.UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.5, 0.4, 0.85);
+            bloomPass.threshold = 0.2;
+            bloomPass.strength = 1.8; // Massive divine glow
+            bloomPass.radius = 0.5;
+
+            composer = new THREE.EffectComposer(renderer);
+            composer.addPass(renderScene);
+            composer.addPass(bloomPass);
+
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.maxPolarAngle = Math.PI / 2 + 0.1; // Restrict plunging below floor
+
+            buildWorld();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                composer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            // Smooth intro
+            setTimeout(() => { document.getElementById('loading').classList.add('hidden'); }, 1000);
+
+            animate();
+        }
+
+        function buildWorld() {
+            // Ground Grid/Reflective Floor
+            const planeGeo = new THREE.PlaneGeometry(200, 200);
+            const planeMat = new THREE.MeshStandardMaterial({
+                color: 0x0A0A15, roughness: 0.1, metalness: 0.8
+            });
+            const plane = new THREE.Mesh(planeGeo, planeMat);
+            plane.rotation.x = -Math.PI / 2;
+            scene.add(plane);
+
+            // Center Lotus / Altar
+            const altarGeo = new THREE.CylinderGeometry(15, 18, 2, 32);
+            const altarMat = new THREE.MeshStandardMaterial({ color: 0x111122, metalness: 1, roughness: 0.2 });
+            const altar = new THREE.Mesh(altarGeo, altarMat);
+            altar.position.y = 1;
+            scene.add(altar);
+
+            // Glowing Pillars (Obelisks)
+            for (let i = 0; i < 8; i++) {
+                const angle = (i / 8) * Math.PI * 2;
+                const pillarGeo = new THREE.BoxGeometry(2, 40, 2);
+                const pillarMat = new THREE.MeshStandardMaterial({
+                    color: 0x111111, metalness: 0.9, roughness: 0.1,
+                    emissive: 0xD4AF37, emissiveIntensity: 0.5 // Bloom targets this
+                });
+                const pillar = new THREE.Mesh(pillarGeo, pillarMat);
+                pillar.position.set(Math.cos(angle) * 35, 20, Math.sin(angle) * 35);
+                scene.add(pillar);
+                corePillars.push(pillar);
+            }
+
+            // Interactive Golden Dust
+            const pGeometry = new THREE.BufferGeometry();
+            const pCount = 5000;
+            const pPositions = new Float32Array(pCount * 3);
+            for (let i = 0; i < pCount * 3; i += 3) {
+                pPositions[i] = (Math.random() - 0.5) * 150;
+                pPositions[i + 1] = Math.random() * 60;
+                pPositions[i + 2] = (Math.random() - 0.5) * 150;
+            }
+            pGeometry.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+
+            const pMaterial = new THREE.PointsMaterial({
+                color: 0xFFD700, size: 0.3, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending
+            });
+            particles = new THREE.Points(pGeometry, pMaterial);
+            scene.add(particles);
+
+            // Lights
+            scene.add(new THREE.AmbientLight(0x222233));
+            const pointLight = new THREE.PointLight(0xFFD700, 3, 100);
+            pointLight.position.set(0, 10, 0);
+            scene.add(pointLight);
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (autoRotate) {
+                scene.rotation.y += 0.001; // Entire world subtly rotates
+            }
+
+            // Wobble pillars
+            const time = Date.now() * 0.001;
+            corePillars.forEach((p, index) => {
+                p.position.y = 20 + Math.sin(time * 0.5 + index) * 2;
+            });
+
+            // Float particles
+            const positions = particles.geometry.attributes.position.array;
+            for (let i = 0; i < positions.length; i += 3) {
+                positions[i + 1] += 0.03;
+                if (positions[i + 1] > 60) positions[i + 1] = 0;
+            }
+            particles.geometry.attributes.position.needsUpdate = true;
+
+            controls.update();
+            composer.render(); // Use composer for Bloom!
+        }
+
+        function toggleAutoRotate() {
+            autoRotate = !autoRotate;
+        }
+
+        // ==========================================
+        // DIALOGUE ENGINE WITH GSAP
+        // ==========================================
+        const script = [
+            { name: "Varuna", text: "You have stepped beyond the mortal Veil." },
+            { name: "Saraswati", text: "Look around you... The code of the universe is etched in golden light." },
+            { name: "Varuna", text: "The Mandalas await. Are you prepared to face the Divine Truths?" }
+        ];
+        let dIndex = -1;
+        let isTyping = false;
+
+        function startDialogueSequence() {
+            dIndex = 0;
+            autoRotate = false;
+
+            // GSAP Camera Sweep
+            gsap.to(camera.position, { x: 0, y: 8, z: 25, duration: 2, ease: "power2.inOut" });
+            gsap.to(controls.target, { x: 0, y: 5, z: 0, duration: 2, ease: "power2.inOut" });
+
+            // Show Blur
+            document.getElementById('blurOverlay').classList.add('active');
+
+            // Enter Dialog Box
+            gsap.to('#dialogueOverlay', { opacity: 1, y: 0, duration: 0.8, ease: "back.out(1.2)", delay: 1 });
+
+            setTimeout(renderLine, 1500);
+        }
+
+        function renderLine() {
+            if (dIndex >= script.length) {
+                // Exit
+                gsap.to('#dialogueOverlay', { opacity: 0, y: 40, duration: 0.5 });
+                document.getElementById('blurOverlay').classList.remove('active');
+                autoRotate = true;
+                return;
+            }
+
+            isTyping = true;
+            document.getElementById('speakerName').innerText = script[dIndex].name;
+            const targetText = script[dIndex].text;
+            const el = document.getElementById('dialogueText');
+            el.innerText = "";
+
+            let charIndex = 0;
+            const typelogic = setInterval(() => {
+                el.innerText += targetText[charIndex];
+                charIndex++;
+                if (charIndex >= targetText.length) {
+                    clearInterval(typelogic);
+                    isTyping = false;
+                }
+            }, 30);
+        }
+
+        function advanceDialogue() {
+            if (isTyping) return; // wait to finish typing
+            dIndex++;
+            renderLine();
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

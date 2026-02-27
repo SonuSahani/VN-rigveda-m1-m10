@@ -1,0 +1,574 @@
+{
+    "nakshatras": [
+        {
+            "id": 1,
+            "name": "Ashwini",
+            "sanskrit": "अश्विनी",
+            "deity": "Ashvini Kumaras",
+            "symbol": "Horse Head",
+            "element": "Fire",
+            "quality": "Swift, Healing",
+            "description": "The star of transport, associated with dawn and new beginnings."
+        },
+        {
+            "id": 2,
+            "name": "Bharani",
+            "sanskrit": "भरणी",
+            "deity": "Yama",
+            "symbol": "Yoni",
+            "element": "Fire",
+            "quality": "Transformation",
+            "description": "The star of restraint, governing life and death cycles."
+        },
+        {
+            "id": 3,
+            "name": "Krittika",
+            "sanskrit": "कृत्तिका",
+            "deity": "Agni",
+            "symbol": "Flame/Razor",
+            "element": "Fire",
+            "quality": "Purification",
+            "description": "The star of fire, associated with Kartikeya and the Pleiades."
+        },
+        {
+            "id": 4,
+            "name": "Rohini",
+            "sanskrit": "रोहिणी",
+            "deity": "Brahma",
+            "symbol": "Chariot",
+            "element": "Earth",
+            "quality": "Growth",
+            "description": "The star of ascent, most beloved nakshatra of the Moon."
+        },
+        {
+            "id": 5,
+            "name": "Mrigashira",
+            "sanskrit": "मृगशीर्षा",
+            "deity": "Soma",
+            "symbol": "Deer Head",
+            "element": "Earth",
+            "quality": "Seeking",
+            "description": "The searching star, associated with curiosity and pursuit."
+        },
+        {
+            "id": 6,
+            "name": "Ardra",
+            "sanskrit": "आर्द्रा",
+            "deity": "Rudra",
+            "symbol": "Teardrop",
+            "element": "Water",
+            "quality": "Destruction/Renewal",
+            "description": "The star of sorrow and transformation through storms."
+        },
+        {
+            "id": 7,
+            "name": "Punarvasu",
+            "sanskrit": "पुनर्वसु",
+            "deity": "Aditi",
+            "symbol": "Bow/Quiver",
+            "element": "Water",
+            "quality": "Return",
+            "description": "The star of renewal, home of Lord Rama."
+        },
+        {
+            "id": 8,
+            "name": "Pushya",
+            "sanskrit": "पुष्य",
+            "deity": "Brihaspati",
+            "symbol": "Lotus/Udder",
+            "element": "Water",
+            "quality": "Nourishment",
+            "description": "The most auspicious nakshatra for all endeavors."
+        },
+        {
+            "id": 9,
+            "name": "Ashlesha",
+            "sanskrit": "आश्लेषा",
+            "deity": "Nagas",
+            "symbol": "Serpent",
+            "element": "Water",
+            "quality": "Clinging",
+            "description": "The embracing star, associated with serpent wisdom."
+        },
+        {
+            "id": 10,
+            "name": "Magha",
+            "sanskrit": "मघा",
+            "deity": "Pitris",
+            "symbol": "Throne",
+            "element": "Fire",
+            "quality": "Royal Authority",
+            "description": "The star of the mighty, honoring ancestors."
+        },
+        {
+            "id": 11,
+            "name": "Purva Phalguni",
+            "sanskrit": "पूर्वाफाल्गुनी",
+            "deity": "Bhaga",
+            "symbol": "Hammock",
+            "element": "Fire",
+            "quality": "Pleasure",
+            "description": "The star of good fortune and romance."
+        },
+        {
+            "id": 12,
+            "name": "Uttara Phalguni",
+            "sanskrit": "उत्तराफाल्गुनी",
+            "deity": "Aryaman",
+            "symbol": "Bed",
+            "element": "Fire",
+            "quality": "Patronage",
+            "description": "The star of contracts and unions."
+        },
+        {
+            "id": 13,
+            "name": "Hasta",
+            "sanskrit": "हस्त",
+            "deity": "Savitar",
+            "symbol": "Hand",
+            "element": "Earth",
+            "quality": "Skill",
+            "description": "The star of dexterity and craftsmanship."
+        },
+        {
+            "id": 14,
+            "name": "Chitra",
+            "sanskrit": "चित्रा",
+            "deity": "Tvashtar",
+            "symbol": "Pearl",
+            "element": "Earth",
+            "quality": "Brilliance",
+            "description": "The star of the celestial architect, Spica."
+        },
+        {
+            "id": 15,
+            "name": "Swati",
+            "sanskrit": "स्वाती",
+            "deity": "Vayu",
+            "symbol": "Coral",
+            "element": "Earth",
+            "quality": "Independence",
+            "description": "The self-going star, associated with Arcturus."
+        },
+        {
+            "id": 16,
+            "name": "Vishakha",
+            "sanskrit": "विशाखा",
+            "deity": "Indra-Agni",
+            "symbol": "Archway",
+            "element": "Fire",
+            "quality": "Triumph",
+            "description": "The star of purpose, forked like a tree branch."
+        },
+        {
+            "id": 17,
+            "name": "Anuradha",
+            "sanskrit": "अनुराधा",
+            "deity": "Mitra",
+            "symbol": "Lotus",
+            "element": "Water",
+            "quality": "Devotion",
+            "description": "The star of friendship and success."
+        },
+        {
+            "id": 18,
+            "name": "Jyeshtha",
+            "sanskrit": "ज्येष्ठा",
+            "deity": "Indra",
+            "symbol": "Umbrella",
+            "element": "Water",
+            "quality": "Seniority",
+            "description": "The eldest star, associated with Antares."
+        },
+        {
+            "id": 19,
+            "name": "Mula",
+            "sanskrit": "मूल",
+            "deity": "Nirriti",
+            "symbol": "Root",
+            "element": "Water",
+            "quality": "Foundation",
+            "description": "The root star near the galactic center."
+        },
+        {
+            "id": 20,
+            "name": "Purva Ashadha",
+            "sanskrit": "पूर्वाषाढ़ा",
+            "deity": "Apas",
+            "symbol": "Fan",
+            "element": "Air",
+            "quality": "Invincibility",
+            "description": "The unconquered star of early victory."
+        },
+        {
+            "id": 21,
+            "name": "Uttara Ashadha",
+            "sanskrit": "उत्तराषाढ़ा",
+            "deity": "Vishvedevas",
+            "symbol": "Tusk",
+            "element": "Air",
+            "quality": "Final Victory",
+            "description": "The universal star, always victorious."
+        },
+        {
+            "id": 22,
+            "name": "Shravana",
+            "sanskrit": "श्रवण",
+            "deity": "Vishnu",
+            "symbol": "Ear/Footprints",
+            "element": "Air",
+            "quality": "Learning",
+            "description": "The star of listening, Vishnu's three strides."
+        },
+        {
+            "id": 23,
+            "name": "Dhanishtha",
+            "sanskrit": "धनिष्ठा",
+            "deity": "Vasus",
+            "symbol": "Drum",
+            "element": "Air",
+            "quality": "Wealth",
+            "description": "The star of wealth and symphony."
+        },
+        {
+            "id": 24,
+            "name": "Shatabhisha",
+            "sanskrit": "शतभिषा",
+            "deity": "Varuna",
+            "symbol": "Circle",
+            "element": "Air",
+            "quality": "Healing",
+            "description": "The hundred physicians, empty circle of space."
+        },
+        {
+            "id": 25,
+            "name": "Purva Bhadrapada",
+            "sanskrit": "पूर्वाभाद्रपदा",
+            "deity": "Aja Ekapad",
+            "symbol": "Sword",
+            "element": "Air",
+            "quality": "Intensity",
+            "description": "The burning pair's first foot."
+        },
+        {
+            "id": 26,
+            "name": "Uttara Bhadrapada",
+            "sanskrit": "उत्तराभाद्रपदा",
+            "deity": "Ahir Budhnya",
+            "symbol": "Twins",
+            "element": "Air",
+            "quality": "Depth",
+            "description": "The serpent of the deep, second foot."
+        },
+        {
+            "id": 27,
+            "name": "Revati",
+            "sanskrit": "रेवती",
+            "deity": "Pushan",
+            "symbol": "Fish",
+            "element": "Air",
+            "quality": "Nourishment",
+            "description": "The wealthy star, final nakshatra of the zodiac."
+        }
+    ],
+    "vedas": [
+        {
+            "id": "rigveda",
+            "name": "Rig Veda",
+            "sanskrit": "ऋग्वेद",
+            "mandalas": 10,
+            "hymns": 1028,
+            "description": "The oldest of the Vedas, containing hymns of praise to the deities."
+        },
+        {
+            "id": "yajurveda",
+            "name": "Yajur Veda",
+            "sanskrit": "यजुर्वेद",
+            "mandalas": 40,
+            "hymns": null,
+            "description": "The Veda of ritual formulas and sacrificial worship."
+        },
+        {
+            "id": "samaveda",
+            "name": "Sama Veda",
+            "sanskrit": "सामवेद",
+            "mandalas": null,
+            "hymns": 1875,
+            "description": "The Veda of melodies and chants."
+        },
+        {
+            "id": "atharvaveda",
+            "name": "Atharva Veda",
+            "sanskrit": "अथर्ववेद",
+            "mandalas": 20,
+            "hymns": 730,
+            "description": "The Veda of magical formulas and practical wisdom."
+        }
+    ],
+    "deities": [
+        {
+            "id": "agni",
+            "name": "Agni",
+            "sanskrit": "अग्नि",
+            "domain": "Fire",
+            "hymns": 200,
+            "description": "The fire god, messenger between humans and gods."
+        },
+        {
+            "id": "indra",
+            "name": "Indra",
+            "sanskrit": "इन्द्र",
+            "domain": "Thunder/War",
+            "hymns": 250,
+            "description": "King of the gods, slayer of Vritra."
+        },
+        {
+            "id": "varuna",
+            "name": "Varuna",
+            "sanskrit": "वरुण",
+            "domain": "Cosmic Order/Water",
+            "hymns": 46,
+            "description": "Guardian of Ṛta, the cosmic order."
+        },
+        {
+            "id": "mitra",
+            "name": "Mitra",
+            "sanskrit": "मित्र",
+            "domain": "Friendship/Contracts",
+            "hymns": 28,
+            "description": "God of oaths and alliances."
+        },
+        {
+            "id": "surya",
+            "name": "Surya",
+            "sanskrit": "सूर्य",
+            "domain": "Sun",
+            "hymns": 10,
+            "description": "The sun god, eye of Mitra-Varuna."
+        },
+        {
+            "id": "ushas",
+            "name": "Ushas",
+            "sanskrit": "उषस्",
+            "domain": "Dawn",
+            "hymns": 20,
+            "description": "Goddess of the dawn, eternally young."
+        },
+        {
+            "id": "soma",
+            "name": "Soma",
+            "sanskrit": "सोम",
+            "domain": "Moon/Sacred Drink",
+            "hymns": 120,
+            "description": "God of the sacred drink and the moon."
+        },
+        {
+            "id": "vayu",
+            "name": "Vayu",
+            "sanskrit": "वायु",
+            "domain": "Wind",
+            "hymns": 12,
+            "description": "God of wind, breath of the gods."
+        },
+        {
+            "id": "saraswati",
+            "name": "Saraswati",
+            "sanskrit": "सरस्वती",
+            "domain": "River/Knowledge",
+            "hymns": 3,
+            "description": "Goddess of the sacred river, later of knowledge."
+        },
+        {
+            "id": "rudra",
+            "name": "Rudra",
+            "sanskrit": "रुद्र",
+            "domain": "Storm/Destruction",
+            "hymns": 4,
+            "description": "The howler, proto-Shiva."
+        },
+        {
+            "id": "vishnu",
+            "name": "Vishnu",
+            "sanskrit": "विष्णु",
+            "domain": "Preservation",
+            "hymns": 6,
+            "description": "The pervader, who took three strides."
+        },
+        {
+            "id": "ashvins",
+            "name": "Ashvins",
+            "sanskrit": "अश्विनौ",
+            "domain": "Healing/Dawn",
+            "hymns": 50,
+            "description": "Divine twin horsemen, physicians of the gods."
+        }
+    ],
+    "characters": [
+        {
+            "id": "agni",
+            "name": "Agni",
+            "title": "The Sacred Flame",
+            "sanskrit": "अग्नि",
+            "element": "Fire",
+            "region": "Realm of Sacred Flames",
+            "affinity": "heart",
+            "voiceLines": [
+                "I am the mouth of the gods, through me offerings ascend.",
+                "Every sacrifice feeds my eternal hunger.",
+                "The dawn and dusk are my domain...",
+                "Speak your prayers into my flames.",
+                "I witness all oaths sworn by mortals."
+            ],
+            "description": "The divine messenger who carries offerings between mortals and gods. Agni is ever-present in every hearth, every ritual fire, and every flash of lightning."
+        },
+        {
+            "id": "indra",
+            "name": "Indra",
+            "title": "King of the Devas",
+            "sanskrit": "इन्द्र",
+            "element": "Thunder",
+            "region": "Svarga (Heaven)",
+            "affinity": "mind",
+            "voiceLines": [
+                "I slew Vritra with my thunderbolt. What demon threatens you?",
+                "The storm answers to my call alone.",
+                "Drink the Soma with me, mortal!",
+                "Victory favors the bold in heart.",
+                "A hundred dragons could not match my fury."
+            ],
+            "description": "The king of gods and lord of storms. Wielder of Vajra, the thunderbolt. His victory over the dragon Vritra released the waters of life."
+        },
+        {
+            "id": "varuna",
+            "name": "Varuna",
+            "title": "Guardian of Cosmic Order",
+            "sanskrit": "वरुण",
+            "element": "Water",
+            "region": "Cosmic Ocean",
+            "affinity": "spirit",
+            "voiceLines": [
+                "Ṛta flows through all things. Do you feel it?",
+                "I see every oath kept and broken.",
+                "The stars move by my design.",
+                "Truth is the foundation of existence.",
+                "Even the gods answer to cosmic law."
+            ],
+            "description": "The all-seeing guardian of Ṛta, the cosmic order. Lord of the celestial waters and keeper of sacred oaths."
+        },
+        {
+            "id": "saraswati",
+            "name": "Saraswati",
+            "title": "River of Wisdom",
+            "sanskrit": "सरस्वती",
+            "element": "Water",
+            "region": "Banks of the Sacred River",
+            "affinity": "mind",
+            "voiceLines": [
+                "Knowledge flows like water—endless, purifying.",
+                "Every mantra carries my blessing.",
+                "The Vedas were revealed upon my banks.",
+                "Speak, and let wisdom guide your words.",
+                "Music and poetry are my children."
+            ],
+            "description": "Goddess of the sacred river, patroness of learning, music, and the arts. The Vedas themselves were first heard upon her banks."
+        },
+        {
+            "id": "apsara",
+            "name": "Menaka",
+            "title": "Celestial Dancer",
+            "sanskrit": "मेनका",
+            "element": "Air",
+            "region": "Indra's Court",
+            "affinity": "heart",
+            "voiceLines": [
+                "Dance with me among the clouds...",
+                "Beauty is a power unto itself.",
+                "Even the sages fall before grace.",
+                "The heavens weep when I dance.",
+                "I am desire made divine."
+            ],
+            "description": "The most beautiful of the Apsaras, celestial nymphs who dance in Indra's court. Sent to distract sages, she found something more."
+        },
+        {
+            "id": "gandharva",
+            "name": "Vishvavasu",
+            "title": "Celestial Musician",
+            "sanskrit": "विश्वावसु",
+            "element": "Air",
+            "region": "Between Worlds",
+            "affinity": "spirit",
+            "voiceLines": [
+                "The music of the spheres plays eternally.",
+                "I guard the Soma from mortal hands.",
+                "My song can heal or destroy.",
+                "Listen... the universe is singing.",
+                "The twilight belongs to my kind."
+            ],
+            "description": "Lord of the Gandharvas, celestial musicians who dwell between heaven and earth. Guardian of Soma and master of cosmic harmonies."
+        },
+        {
+            "id": "ushas",
+            "name": "Ushas",
+            "title": "Goddess of Dawn",
+            "sanskrit": "उषस्",
+            "element": "Light",
+            "region": "Eastern Horizon",
+            "affinity": "heart",
+            "voiceLines": [
+                "I am born anew each morning.",
+                "Hope travels in my footsteps.",
+                "The darkness flees before my light.",
+                "Each dawn is a gift to mortals.",
+                "Wake, dreamer. A new day awaits."
+            ],
+            "description": "The eternally young goddess who heralds each sunrise. She brings hope, awakening, and the promise of new beginnings."
+        },
+        {
+            "id": "soma",
+            "name": "Soma",
+            "title": "Lord of the Sacred Drink",
+            "sanskrit": "सोम",
+            "element": "Water",
+            "region": "Moon/Ritual Grounds",
+            "affinity": "spirit",
+            "voiceLines": [
+                "Drink deep and see beyond the veil.",
+                "I am immortality distilled.",
+                "The poets know my ecstasy.",
+                "Even Indra craves my essence.",
+                "Through me, mortals touch divinity."
+            ],
+            "description": "God of the sacred drink and the moon. His divine nectar grants visions, poetry, and temporary immortality to those who partake."
+        }
+    ],
+    "trials": [
+        {
+            "id": "agni_trial_1",
+            "deity": "agni",
+            "title": "Trial of Sacred Flame",
+            "description": "Prove your devotion through the path of fire.",
+            "reward": "Blessing of Agni"
+        },
+        {
+            "id": "indra_trial_1",
+            "deity": "indra",
+            "title": "Trial of Thunder",
+            "description": "Face the storm and conquer your fears.",
+            "reward": "Blessing of Indra"
+        },
+        {
+            "id": "varuna_trial_1",
+            "deity": "varuna",
+            "title": "Trial of Cosmic Truth",
+            "description": "Speak only truth in the face of temptation.",
+            "reward": "Blessing of Varuna"
+        },
+        {
+            "id": "saraswati_trial_1",
+            "deity": "saraswati",
+            "title": "Trial of Wisdom",
+            "description": "Solve the riddles of the sacred river.",
+            "reward": "Blessing of Saraswati"
+        }
+    ]
+}

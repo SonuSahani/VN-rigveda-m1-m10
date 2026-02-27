@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rigveda - Achievement System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Noto+Serif+Devanagari:wght@400&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: linear-gradient(180deg, #0a0a15 0%, #151020 100%);
+            min-height: 100vh;
+            color: var(--text);
+        }
+
+        /* Achievement Popup */
+        .achievement-popup {
+            position: fixed;
+            top: 30px;
+            right: -400px;
+            width: 350px;
+            background: linear-gradient(135deg, rgba(20, 18, 30, 0.98), rgba(30, 25, 40, 0.95));
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(212, 175, 55, 0.3);
+            transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .achievement-popup.show {
+            right: 30px;
+        }
+
+        .achievement-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.3), rgba(212, 175, 55, 0.1));
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            flex-shrink: 0;
+            animation: iconPulse 1s ease-out;
+        }
+
+        @keyframes iconPulse {
+            0% {
+                transform: scale(0);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .achievement-content {
+            flex: 1;
+        }
+
+        .achievement-label {
+            font-size: 11px;
+            color: rgba(212, 175, 55, 0.7);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .achievement-title {
+            font-size: 18px;
+            color: var(--gold);
+            margin: 5px 0;
+        }
+
+        .achievement-desc {
+            font-size: 12px;
+            color: rgba(236, 229, 216, 0.7);
+        }
+
+        /* Achievement List */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            color: var(--gold);
+        }
+
+        .header p {
+            color: rgba(236, 229, 216, 0.6);
+            margin-top: 10px;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        .achievement-card {
+            background: rgba(20, 20, 35, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            gap: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .achievement-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .achievement-card.locked {
+            opacity: 0.5;
+        }
+
+        .achievement-card.locked .card-icon {
+            filter: grayscale(1);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2), transparent);
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .card-content {
+            flex: 1;
+        }
+
+        .card-title {
+            color: var(--gold);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .card-desc {
+            font-size: 12px;
+            color: rgba(236, 229, 216, 0.6);
+            margin-bottom: 8px;
+        }
+
+        .card-progress {
+            height: 4px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .card-progress-fill {
+            height: 100%;
+            background: var(--gold);
+            transition: width 0.5s;
+        }
+
+        .card-status {
+            font-size: 10px;
+            color: rgba(236, 229, 216, 0.5);
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        .demo-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="achievement-popup" id="popup">
+        <div class="achievement-icon" id="popupIcon">🏆</div>
+        <div class="achievement-content">
+            <div class="achievement-label">Achievement Unlocked</div>
+            <div class="achievement-title" id="popupTitle">First Steps</div>
+            <div class="achievement-desc" id="popupDesc">Begin your journey through the Rigveda</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Achievements</h1>
+            <p>Your Divine Accomplishments</p>
+        </div>
+
+        <div class="achievements-grid" id="grid"></div>
+    </div>
+
+    <button class="demo-btn" onclick="triggerRandomAchievement()">🏆 Trigger Achievement</button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        const achievements = [
+            { id: 1, icon: '🔥', title: 'Fire Keeper', desc: 'Complete Mandala I - Hymns to Agni', progress: 100, unlocked: true },
+            { id: 2, icon: '⚡', title: 'Thunder Lord', desc: 'Witness Indra defeat Vritra', progress: 100, unlocked: true },
+            { id: 3, icon: '🌅', title: 'Dawn Walker', desc: 'Complete all Ushas hymns', progress: 60, unlocked: false },
+            { id: 4, icon: '🌙', title: 'Soma Seeker', desc: 'Unlock the moon deity chapter', progress: 30, unlocked: false },
+            { id: 5, icon: '📜', title: 'Scholar', desc: 'Read 50 hymn translations', progress: 45, unlocked: false },
+            { id: 6, icon: '🎵', title: 'Divine Melody', desc: 'Listen to all mantra recitations', progress: 20, unlocked: false },
+            { id: 7, icon: '⭐', title: 'Perfect Memory', desc: 'Score 100% on all quizzes', progress: 0, unlocked: false },
+            { id: 8, icon: '🏛️', title: 'Temple Builder', desc: 'Complete all 10 Mandalas', progress: 20, unlocked: false }
+        ];
+
+        const grid = document.getElementById('grid');
+        achievements.forEach(a => {
+            const card = document.createElement('div');
+            card.className = 'achievement-card' + (a.unlocked ? '' : ' locked');
+            card.innerHTML = `
+                <div class="card-icon">${a.icon}</div>
+                <div class="card-content">
+                    <div class="card-title">${a.title}</div>
+                    <div class="card-desc">${a.desc}</div>
+                    <div class="card-progress"><div class="card-progress-fill" style="width: ${a.progress}%"></div></div>
+                    <div class="card-status">${a.unlocked ? '✓ Unlocked' : a.progress + '% Complete'}</div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        gsap.from('.achievement-card', { opacity: 0, y: 30, duration: 0.5, stagger: 0.1, ease: 'power2.out' });
+
+        function showAchievementPopup(icon, title, desc) {
+            const popup = document.getElementById('popup');
+            document.getElementById('popupIcon').textContent = icon;
+            document.getElementById('popupTitle').textContent = title;
+            document.getElementById('popupDesc').textContent = desc;
+            popup.classList.add('show');
+            setTimeout(() => popup.classList.remove('show'), 4000);
+        }
+
+        function triggerRandomAchievement() {
+            const a = achievements[Math.floor(Math.random() * achievements.length)];
+            showAchievementPopup(a.icon, a.title, a.desc);
+        }
+    </script>
+</body>
+
+</html>

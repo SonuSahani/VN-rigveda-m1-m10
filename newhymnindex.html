@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ॐ Divine Mantra Viewer | Rigveda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Cinzel:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="hymnstyles.css">
+</head>
+
+<body>
+    <!-- Divine Particles Background -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Dynamic Aura Background -->
+    <div class="aura-background" id="auraBackground"></div>
+
+    <!-- Portal Home Screen -->
+    <section class="portal-home" id="portalHome">
+        <!-- Ornate Corner Decorations -->
+        <div class="ornate-corner top-left"></div>
+        <div class="ornate-corner top-right"></div>
+        <div class="ornate-corner bottom-left"></div>
+        <div class="ornate-corner bottom-right"></div>
+
+        <!-- Back to VN Button -->
+        <a href="index.html" class="back-to-vn-btn" id="backToVNBtn" title="Return to Visual Novel"
+            onclick="localStorage.setItem('rta_resume_flag', 'true');">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+            </svg>
+        </a>
+
+        <!-- Settings Button -->
+        <button class="settings-btn" id="settingsBtn" title="Settings">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+            </svg>
+        </button>
+
+        <!-- Archive/Favorites Button -->
+        <button class="archive-btn" id="archiveBtn" title="Saved Mantras">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span class="archive-count" id="archiveCount">0</span>
+        </button>
+
+        <!-- Graph View Button -->
+        <button class="graph-btn" id="graphBtn" title="Rishi × Deity Graph">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M3 3v18h18v-2H5V3H3zm14 12l3-3-1.41-1.41L16 13.17l-2.59-2.58L12 9.17l-5 5L8.41 15.58 12 12l1.41 1.41L16 10.83l2.59 2.58z" />
+            </svg>
+        </button>
+
+        <!-- Character Archive Button -->
+        <button class="character-btn" id="characterBtn" title="Character Archive">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+            </svg>
+        </button>
+
+        <div class="om-symbol">ॐ</div>
+        <h1 class="title-sanskrit">ऋग्वेद</h1>
+        <p class="title-subtitle">Divine Hymns of the Ancients</p>
+        <div class="portal-grid" id="portalGrid">
+            <!-- 10 Maṇḍala Portals will be generated here -->
+        </div>
+        <div class="swipe-hint">
+            <span class="hint-icon">📊</span>
+            <span>Tap graph icon for Rishi×Deity view</span>
+        </div>
+    </section>
+
+    <!-- Graph View Panel (Rishi × Deity Matrix) -->
+    <div class="graph-panel" id="graphPanel">
+        <div class="graph-overlay" id="graphOverlay"></div>
+        <div class="graph-content">
+            <div class="graph-header">
+                <h2>📊 Rishi × Deity Relations</h2>
+                <div class="graph-controls">
+                    <select id="mandalaFilter" class="mandala-filter">
+                        <option value="all">All Maṇḍalas</option>
+                    </select>
+                    <button class="close-btn" id="closeGraphBtn">✕</button>
+                </div>
+            </div>
+            <div class="graph-body">
+                <div class="graph-legend">
+                    <span class="legend-item"><span class="legend-dot low"></span> 1-5 hymns</span>
+                    <span class="legend-item"><span class="legend-dot medium"></span> 6-20 hymns</span>
+                    <span class="legend-item"><span class="legend-dot high"></span> 20+ hymns</span>
+                </div>
+                <div class="graph-matrix-container">
+                    <div class="graph-matrix" id="graphMatrix">
+                        <!-- Matrix will be generated by JS -->
+                    </div>
+                </div>
+            </div>
+            <div class="graph-info" id="graphInfo">
+                <span class="info-text">Tap a cell to view hymns</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Character Archive Panel (Genshin Style) -->
+    <div class="character-panel" id="characterPanel">
+        <div class="character-overlay" id="characterOverlay"></div>
+        <div class="character-content">
+            <!-- Left: Character List -->
+            <div class="character-list-section">
+                <div class="character-tabs">
+                    <button class="char-tab active" data-type="rishi">🙏 Rishis</button>
+                    <button class="char-tab" data-type="deity">✨ Deities</button>
+                </div>
+                <div class="character-grid" id="characterGrid">
+                    <!-- Character cards will be generated by JS -->
+                </div>
+            </div>
+
+            <!-- Right: Character Info Panel -->
+            <div class="character-info-section" id="characterInfoSection">
+                <button class="close-btn" id="closeCharacterBtn">✕</button>
+
+                <div class="char-portrait-area">
+                    <div class="char-element-bg" id="charElementBg"></div>
+                    <div class="char-portrait" id="charPortrait">
+                        <span class="char-icon" id="charIcon">🙏</span>
+                    </div>
+                    <div class="char-stars" id="charStars">★★★★★</div>
+                </div>
+
+                <div class="char-details">
+                    <h2 class="char-name" id="charName">Select a Character</h2>
+                    <div class="char-title" id="charTitle">Sage of the Rigveda</div>
+
+                    <div class="char-stats" id="charStats">
+                        <div class="stat-item">
+                            <span class="stat-label">Hymns</span>
+                            <span class="stat-value" id="statHymns">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Stanzas</span>
+                            <span class="stat-value" id="statStanzas">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Maṇḍalas</span>
+                            <span class="stat-value" id="statMandalas">0</span>
+                        </div>
+                    </div>
+
+                    <div class="char-description" id="charDescription">
+                        <p>Select a Rishi or Deity to view their information and associated hymns.</p>
+                    </div>
+
+                    <!-- Character Quote -->
+                    <div class="char-quote" id="charQuote">
+                        <span class="quote-icon">💬</span>
+                        <p class="quote-text" id="quoteText">"Select a character to hear their words..."</p>
+                    </div>
+
+                    <!-- Character Dialogue -->
+                    <div class="char-dialogue" id="charDialogue">
+                        <h4>📢 Voice</h4>
+                        <p class="dialogue-text" id="dialogueText">Their voice echoes through the ages...</p>
+                    </div>
+
+                    <!-- Character Story -->
+                    <div class="char-story" id="charStory">
+                        <h4>📖 Story</h4>
+                        <p class="story-text" id="storyText">Their legend awaits...</p>
+                    </div>
+
+                    <div class="char-cheatsheet" id="charCheatsheet">
+                        <h3>📜 Quick Reference</h3>
+                        <div class="cheatsheet-content" id="cheatsheetContent">
+                            <!-- Cheatsheet items will be generated -->
+                        </div>
+                    </div>
+
+                    <button class="char-action-btn" id="viewHymnsBtn">
+                        <span>📖 View Hymns</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Settings Panel (Genshin Style) -->
+    <div class="settings-panel" id="settingsPanel">
+        <div class="settings-overlay" id="settingsOverlay"></div>
+        <div class="settings-content">
+            <div class="settings-header">
+                <h2>⚙️ Settings</h2>
+                <button class="close-btn" id="closeSettingsBtn">✕</button>
+            </div>
+            <div class="settings-body">
+                <!-- Text Size -->
+                <div class="setting-item">
+                    <label>Text Size</label>
+                    <div class="setting-control">
+                        <button class="size-btn" data-size="small">A</button>
+                        <button class="size-btn active" data-size="medium">A</button>
+                        <button class="size-btn" data-size="large">A</button>
+                    </div>
+                </div>
+
+                <!-- Auto-play -->
+                <div class="setting-item">
+                    <label>Auto-Advance</label>
+                    <div class="setting-control">
+                        <label class="toggle">
+                            <input type="checkbox" id="autoPlayToggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span class="toggle-label">Off</span>
+                    </div>
+                </div>
+
+                <!-- Auto-play Speed -->
+                <div class="setting-item" id="autoSpeedSetting" style="display: none;">
+                    <label>Speed (seconds)</label>
+                    <div class="setting-control">
+                        <input type="range" id="autoSpeedSlider" min="3" max="15" value="5">
+                        <span class="speed-value" id="speedValue">5s</span>
+                    </div>
+                </div>
+
+                <!-- Particles -->
+                <div class="setting-item">
+                    <label>Particle Effects</label>
+                    <div class="setting-control">
+                        <label class="toggle">
+                            <input type="checkbox" id="particlesToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span class="toggle-label">On</span>
+                    </div>
+                </div>
+
+                <!-- Theme Mode -->
+                <div class="setting-item">
+                    <label>Element Theme</label>
+                    <div class="setting-control element-selector">
+                        <button class="element-btn active" data-element="auto" title="Auto">🔮</button>
+                        <button class="element-btn" data-element="pyro" title="Pyro">🔥</button>
+                        <button class="element-btn" data-element="hydro" title="Hydro">💧</button>
+                        <button class="element-btn" data-element="anemo" title="Anemo">💨</button>
+                        <button class="element-btn" data-element="electro" title="Electro">⚡</button>
+                        <button class="element-btn" data-element="dendro" title="Dendro">🌿</button>
+                        <button class="element-btn" data-element="geo" title="Geo">🪨</button>
+                    </div>
+                </div>
+            </div>
+            <div class="settings-footer">
+                <span class="version-text">v1.0 • Divine Mantra Viewer</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Maṇḍala Viewer Section -->
+    <section class="mandala-viewer" id="mandalaViewer">
+        <!-- Back Button (Home Icon) -->
+        <button class="back-btn" id="backBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+            </svg>
+        </button>
+
+        <!-- Ṛṣi Portrait Section -->
+        <div class="rishi-section">
+            <div class="rishi-glow"></div>
+            <div class="rishi-portrait" id="rishiPortrait">
+                <div class="rishi-icon">🙏</div>
+            </div>
+            <div class="rishi-name" id="rishiName"></div>
+        </div>
+
+        <!-- String & Node Navigation (Mala Style) -->
+        <div class="mala-container" id="malaContainer">
+            <div class="mala-string"></div>
+            <div class="mala-nodes" id="malaNodes">
+                <!-- Nodes will be generated by JS -->
+            </div>
+            <div class="mala-info" id="malaInfo">
+                <span class="mala-hymn">Hymn 1</span>
+                <span class="mala-deity">Agni</span>
+            </div>
+        </div>
+
+        <!-- Deity Cards Carousel -->
+        <div class="deity-carousel-container">
+            <div class="deity-carousel" id="deityCarousel">
+                <!-- Deity cards will be generated here -->
+            </div>
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+
+        <!-- Mantra Display Section -->
+        <div class="mantra-section" id="mantraSection">
+            <div class="mantra-card">
+                <div class="stanza-indicator" id="stanzaIndicator">
+                    <span class="current-stanza">1</span>
+                    <span class="stanza-separator">/</span>
+                    <span class="total-stanzas">9</span>
+                </div>
+                <div class="mantra-text-container" id="mantraContainer">
+                    <div class="mantra-text sanskrit" id="mantraSanskrit"></div>
+                    <div class="mantra-text romanized" id="mantraRoman"></div>
+                    <div class="mantra-text english" id="mantraEnglish"></div>
+                </div>
+                <!-- Language Selector -->
+                <div class="language-selector" id="languageSelector">
+                    <button class="lang-btn active" data-mode="sanskrit">
+                        <span class="lang-icon">ॐ</span>
+                        <span class="lang-label">संस्कृत</span>
+                    </button>
+                    <button class="lang-btn" data-mode="roman">
+                        <span class="lang-icon">Ā</span>
+                        <span class="lang-label">IAST</span>
+                    </button>
+                    <button class="lang-btn" data-mode="english">
+                        <span class="lang-icon">En</span>
+                        <span class="lang-label">English</span>
+                    </button>
+                </div>
+            </div>
+            <div class="swipe-arrows">
+                <span class="arrow left">◀</span>
+                <span class="arrow right">▶</span>
+            </div>
+        </div>
+    </section>
+
+    <script src="rigveda_data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

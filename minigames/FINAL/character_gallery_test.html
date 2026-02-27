@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rigveda - Character Gallery</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BA;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: linear-gradient(135deg, #0a0a15 0%, #151020 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--text);
+        }
+
+        .gallery-container {
+            padding: 40px;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .gallery-header h1 {
+            font-size: 48px;
+            color: var(--gold);
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .gallery-header p {
+            color: rgba(236, 229, 216, 0.6);
+            margin-top: 10px;
+            letter-spacing: 0.2em;
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .character-card {
+            background: linear-gradient(135deg, rgba(30, 30, 45, 0.8), rgba(20, 20, 35, 0.9));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .character-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 60%, rgba(212, 175, 55, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .character-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .character-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-image {
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.5s;
+            filter: brightness(0.9);
+        }
+
+        .character-card:hover .card-image img {
+            transform: scale(1.1);
+            filter: brightness(1);
+        }
+
+        .card-glow {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, rgba(212, 175, 55, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .character-card:hover .card-glow {
+            opacity: 1;
+        }
+
+        .card-info {
+            padding: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-name {
+            font-size: 24px;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        .card-sanskrit {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 18px;
+            color: rgba(212, 175, 55, 0.7);
+            margin-bottom: 10px;
+        }
+
+        .card-role {
+            font-size: 13px;
+            color: rgba(236, 229, 216, 0.6);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: rgba(236, 229, 216, 0.5);
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            display: flex;
+            max-width: 1000px;
+            width: 90%;
+            gap: 40px;
+            animation: modalIn 0.5s;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-image {
+            flex: 1;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: auto;
+            max-height: 80vh;
+            object-fit: contain;
+            filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.3));
+        }
+
+        .modal-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-info h2 {
+            font-size: 48px;
+            color: var(--gold);
+        }
+
+        .modal-info .sanskrit {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 28px;
+            color: rgba(212, 175, 55, 0.7);
+            margin: 10px 0 20px;
+        }
+
+        .modal-info .role {
+            font-size: 14px;
+            color: rgba(236, 229, 216, 0.6);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .modal-info .bio {
+            margin-top: 30px;
+            line-height: 1.8;
+            color: rgba(236, 229, 216, 0.8);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: none;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s;
+            z-index: 50;
+        }
+
+        .back-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <button class="back-btn" onclick="history.back()">← Back</button>
+
+    <div class="gallery-container">
+        <div class="gallery-header">
+            <h1>Character Gallery</h1>
+            <p>Meet the Divine Guides</p>
+        </div>
+
+        <div class="character-grid" id="grid"></div>
+    </div>
+
+    <div class="modal" id="modal">
+        <button class="close-modal" onclick="closeModal()">×</button>
+        <div class="modal-content">
+            <div class="modal-image"><img id="modalImg" src="" alt=""></div>
+            <div class="modal-info">
+                <h2 id="modalName"></h2>
+                <div class="sanskrit" id="modalSanskrit"></div>
+                <div class="role" id="modalRole"></div>
+                <div class="bio" id="modalBio"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        const characters = [
+            { name: 'Apsara', sanskrit: 'अप्सरा', role: 'Celestial Guide', img: 'sprite/apa/apsara_guiding_glow.png', bio: 'A celestial dancer and guide who leads seekers through the divine hymns. She embodies grace, wisdom, and the beauty of the heavens.' },
+            { name: 'Gandharva', sanskrit: 'गन्धर्व', role: 'Divine Musician', img: 'sprite/gan/gandharva_Explaining Pose.png', bio: 'A celestial musician who guards the secrets of Soma. His melodies carry the essence of divine knowledge across the realms.' },
+            { name: 'Agni', sanskrit: 'अग्नि', role: 'God of Fire', img: 'sprite/apa/apsara_sad.png', bio: 'The messenger between mortals and gods. Agni transforms offerings into divine nourishment and carries prayers to the heavens.' },
+            { name: 'Indra', sanskrit: 'इन्द्र', role: 'King of Gods', img: 'sprite/gan/gandharva_Reassuring Pose.png', bio: 'The mighty king of the Devas, wielder of the thunderbolt Vajra. He slew the dragon Vritra and released the cosmic waters.' },
+            { name: 'Varuna', sanskrit: 'वरुण', role: 'Lord of Waters', img: 'sprite/apa/apsara_teaching.png', bio: 'Guardian of cosmic order (Rita) and ruler of the celestial ocean. He sees all and upholds the moral law of the universe.' },
+            { name: 'Surya', sanskrit: 'सूर्य', role: 'The Sun God', img: 'sprite/gan/gandharva_Talking Pose.png', bio: 'The radiant sun deity who rides across the sky in a golden chariot drawn by seven horses, illuminating all worlds.' }
+        ];
+
+        const grid = document.getElementById('grid');
+        characters.forEach((char, i) => {
+            const card = document.createElement('div');
+            card.className = 'character-card';
+            card.innerHTML = `
+                <div class="card-image">
+                    <img src="${char.img}" alt="${char.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%231a1a2a%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2255%22 text-anchor=%22middle%22 fill=%22%23D4AF37%22 font-size=%2240%22>${char.sanskrit.charAt(0)}</text></svg>'">
+                    <div class="card-glow"></div>
+                </div>
+                <div class="card-info">
+                    <div class="card-name">${char.name}</div>
+                    <div class="card-sanskrit">${char.sanskrit}</div>
+                    <div class="card-role">${char.role}</div>
+                </div>
+            `;
+            card.onclick = () => openModal(i);
+            grid.appendChild(card);
+        });
+
+        gsap.from('.character-card', { opacity: 0, y: 50, duration: 0.6, stagger: 0.1, ease: 'power2.out' });
+
+        function openModal(index) {
+            const char = characters[index];
+            document.getElementById('modalImg').src = char.img;
+            document.getElementById('modalName').textContent = char.name;
+            document.getElementById('modalSanskrit').textContent = char.sanskrit;
+            document.getElementById('modalRole').textContent = char.role;
+            document.getElementById('modalBio').textContent = char.bio;
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() { document.getElementById('modal').classList.remove('active'); }
+        document.getElementById('modal').onclick = (e) => { if (e.target.id === 'modal') closeModal(); };
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+    </script>
+</body>
+
+</html>

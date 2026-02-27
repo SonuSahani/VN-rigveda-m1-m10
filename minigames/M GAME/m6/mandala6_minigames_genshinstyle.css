@@ -1,0 +1,222 @@
+/**
+ * Mandala 6 Genshin-Style Mini-Games CSS
+ * Theme: Bharadvaja's Path of Prosperity
+ */
+
+/* ===== HUD OVERRIDES ===== */
+.vn-game-hud.pusan-theme {
+    background: linear-gradient(135deg, #2e2e2e 0%, #1a1a1a 100%);
+    border: 2px solid #ffd700;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+}
+
+.vn-game-hud.ashvin-rescue-theme {
+    background: linear-gradient(135deg, #4a148c 0%, #311b92 100%);
+    border: 4px double #ff69b4;
+    box-shadow: 0 0 50px rgba(255, 105, 180, 0.3);
+}
+
+.vn-game-hud.hearth-theme {
+    background: linear-gradient(135deg, #3e2723 0%, #210b00 100%);
+    border: 2px solid #ff5722;
+    box-shadow: 0 0 50px rgba(255, 87, 34, 0.4);
+}
+
+.vn-game-hud.usas-pursuit-theme {
+    background: linear-gradient(135deg, #ff9800 0%, #e65100 100%);
+    border: 2px solid #fff;
+    box-shadow: 0 0 50px rgba(255, 255, 255, 0.4);
+}
+
+.vn-game-hud.indra-herd-theme {
+    background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+    border: 2px solid #a5d6a7;
+    box-shadow: 0 0 50px rgba(165, 214, 167, 0.3);
+}
+
+/* ===== SHARED ===== */
+.no-padding {
+    padding: 0 !important;
+}
+
+/* ===== GAME 1: PUSAN TRAILS ===== */
+.maze-grid {
+    display: grid;
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+    gap: 2px;
+    background: #000;
+    padding: 5px;
+    border: 2px solid #555;
+}
+
+.maze-cell {
+    background: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.maze-cell.hint {
+    box-shadow: inset 0 0 10px #ffd700;
+    border: 1px solid #ffd700;
+}
+
+.maze-cell.player {
+    background: #ffd700;
+}
+
+/* ===== GAME 2: SWIFT RESCUE ===== */
+.rescue-field {
+    width: 80%;
+    height: 250px;
+    margin: 0 auto;
+    background: rgba(0, 0, 0, 0.3);
+    position: relative;
+    border: 1px solid #ff69b4;
+    border-radius: 10px;
+}
+
+.trapped-soul {
+    position: absolute;
+    font-size: 2rem;
+    cursor: pointer;
+    animation: pulseHelp 1s infinite;
+}
+
+@keyframes pulseHelp {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.trapped-soul.healed {
+    animation: flyUp 0.5s forwards;
+}
+
+@keyframes flyUp {
+    to {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+}
+
+.rescue-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+    font-size: 1.2rem;
+    color: #ff69b4;
+}
+
+/* ===== GAME 3: HEARTH FORGE ===== */
+.forge-meter-container {
+    width: 50px;
+    height: 250px;
+    background: #000;
+    border: 2px solid #795548;
+    margin: 0 auto;
+    position: relative;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.forge-fill {
+    width: 100%;
+    height: 50%;
+    background: #ff5722;
+    position: absolute;
+    bottom: 0;
+    transition: height 0.1s;
+}
+
+.forge-zone-marker {
+    position: absolute;
+    bottom: 40%;
+    height: 20%;
+    width: 100%;
+    background: rgba(0, 255, 0, 0.3);
+    border-top: 2px dashed #0f0;
+    border-bottom: 2px dashed #0f0;
+    z-index: 10;
+}
+
+.hammer-btn {
+    font-size: 3rem;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.hammer-btn:active {
+    transform: scale(0.9);
+}
+
+.forge-time {
+    margin-top: 10px;
+    color: #ff5722;
+    font-family: 'Cinzel', serif;
+}
+
+/* ===== GAME 4: USAS PURSUIT ===== */
+.chase-track {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(90deg, #333 0%, #000 100%);
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.dawn-ray {
+    position: absolute;
+    width: 40px;
+    height: 10px;
+    background: #fff;
+    border-radius: 5px;
+    box-shadow: 0 0 10px #fff;
+    cursor: pointer;
+}
+
+.chase-score {
+    font-size: 1.5rem;
+    margin-top: 20px;
+    color: #fff;
+}
+
+/* ===== GAME 5: INDRA HERDS ===== */
+.pasture {
+    width: 100%;
+    height: 300px;
+    background: #2e7d32;
+    position: relative;
+    overflow: hidden;
+}
+
+.sacred-cow {
+    position: absolute;
+    font-size: 2.5rem;
+    transition: opacity 0.3s;
+}
+
+.panis-demon {
+    position: absolute;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: top 0.1s linear;
+}
+
+.panis-demon.smited {
+    transform: scale(1.5);
+    filter: brightness(2);
+}

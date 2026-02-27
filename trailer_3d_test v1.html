@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rigveda - 3D Cinematic Trailer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #000;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.5) 100%);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .fade-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 100;
+            opacity: 1;
+            pointer-events: none;
+        }
+
+        .flash-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 220, 150, 0.8);
+            z-index: 101;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Text centered in viewport */
+        .text-center {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .studio-text {
+            font-size: 28px;
+            color: var(--gold);
+            letter-spacing: 0.5em;
+            opacity: 0;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .verse-box {
+            opacity: 0;
+        }
+
+        .verse-sanskrit {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(28px, 5vw, 56px);
+            color: var(--gold);
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.6);
+            line-height: 1.6;
+        }
+
+        .verse-english {
+            font-size: clamp(14px, 2vw, 22px);
+            color: var(--text);
+            margin-top: 25px;
+            font-style: italic;
+            opacity: 0.85;
+        }
+
+        .title-om {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(80px, 18vw, 200px);
+            color: var(--gold);
+            text-shadow: 0 0 80px rgba(212, 175, 55, 0.7);
+            opacity: 0;
+        }
+
+        .title-box {
+            opacity: 0;
+        }
+
+        .title-sanskrit {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(40px, 9vw, 100px);
+            color: var(--gold);
+            text-shadow: 0 0 50px rgba(212, 175, 55, 0.5);
+        }
+
+        .title-english {
+            font-size: clamp(20px, 4vw, 50px);
+            color: var(--text);
+            letter-spacing: 0.3em;
+            margin-top: 10px;
+        }
+
+        .title-tagline {
+            font-size: clamp(11px, 1.5vw, 16px);
+            color: rgba(236, 229, 216, 0.6);
+            letter-spacing: 0.4em;
+            margin-top: 25px;
+            text-transform: uppercase;
+        }
+
+        .final-cta {
+            font-size: clamp(13px, 1.8vw, 22px);
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            opacity: 0;
+            margin-top: 35px;
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold), #F4E4BA);
+            z-index: 200;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 200;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+    <div class="vignette"></div>
+    <div class="fade-overlay" id="fadeOverlay"></div>
+    <div class="flash-overlay" id="flashOverlay"></div>
+
+    <div class="text-center">
+        <div class="studio-text" id="studioText">Divine Games Presents</div>
+
+        <div class="verse-box" id="verseBox">
+            <div class="verse-sanskrit" id="verseSanskrit"></div>
+            <div class="verse-english" id="verseEnglish"></div>
+        </div>
+
+        <div class="title-om" id="titleOm">ॐ</div>
+
+        <div class="title-box" id="titleBox">
+            <div class="title-sanskrit">ऋग्वेद</div>
+            <div class="title-english">RIGVEDA</div>
+            <div class="title-tagline">The Book of Divine Hymns</div>
+            <div class="final-cta" id="finalCta">Experience the Divine</div>
+        </div>
+    </div>
+
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="controls">
+        <button class="btn" id="playBtn" onclick="togglePlay()">▶ PLAY</button>
+        <button class="btn" onclick="skipTrailer()">⏭ SKIP</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        let scene, camera, renderer, clock;
+        let stars, nebulae = [], mountainRanges = [], temples = [], clouds = [];
+        let masterTimeline;
+        let isPlaying = false;
+
+        function init() {
+            clock = new THREE.Clock();
+
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x0a0818, 0.00015);
+
+            camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 1, 50000);
+            camera.position.set(0, 200, 500);
+            camera.lookAt(0, 150, -5000);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setClearColor(0x050510);
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+            createEnvironment();
+            createTimeline();
+            animate();
+
+            window.addEventListener('resize', onResize);
+        }
+
+        function createEnvironment() {
+            // === GRADIENT SKY ===
+            const skyGeo = new THREE.SphereGeometry(20000, 32, 32);
+            const skyMat = new THREE.ShaderMaterial({
+                side: THREE.BackSide,
+                uniforms: {},
+                vertexShader: `
+                    varying vec3 vWorldPosition;
+                    void main() {
+                        vec4 worldPosition = modelMatrix * vec4(position, 1.0);
+                        vWorldPosition = worldPosition.xyz;
+                        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                    }
+                `,
+                fragmentShader: `
+                    varying vec3 vWorldPosition;
+                    void main() {
+                        float h = normalize(vWorldPosition).y;
+                        vec3 bottomColor = vec3(0.02, 0.02, 0.06);
+                        vec3 topColor = vec3(0.05, 0.03, 0.12);
+                        vec3 horizonColor = vec3(0.15, 0.08, 0.2);
+                        vec3 color = mix(horizonColor, topColor, smoothstep(0.0, 0.5, h));
+                        color = mix(bottomColor, color, smoothstep(-0.3, 0.1, h));
+                        gl_FragColor = vec4(color, 1.0);
+                    }
+                `
+            });
+            scene.add(new THREE.Mesh(skyGeo, skyMat));
+
+            // === STARFIELD (very far) ===
+            const starGeo = new THREE.BufferGeometry();
+            const starCount = 15000;
+            const starPos = new Float32Array(starCount * 3);
+            const starSizes = new Float32Array(starCount);
+
+            for (let i = 0; i < starCount; i++) {
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(Math.random() * 2 - 1);
+                const r = 15000 + Math.random() * 5000;
+                starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+                starPos[i * 3 + 1] = Math.abs(r * Math.cos(phi)) * 0.5 + 500;
+                starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta) - 5000;
+                starSizes[i] = Math.random() * 2 + 0.5;
+            }
+
+            starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+            starGeo.setAttribute('size', new THREE.BufferAttribute(starSizes, 1));
+            stars = new THREE.Points(starGeo, new THREE.PointsMaterial({
+                color: 0xffffff, size: 2, transparent: true, opacity: 0.8, sizeAttenuation: true
+            }));
+            scene.add(stars);
+
+            // === NEBULAE (very far background) ===
+            const nebulaColors = [0x6633aa, 0xaa3366, 0x3366aa, 0xd4af37, 0x553388];
+            for (let i = 0; i < 8; i++) {
+                const geo = new THREE.SphereGeometry(800 + Math.random() * 600, 16, 16);
+                const mat = new THREE.MeshBasicMaterial({
+                    color: nebulaColors[i % nebulaColors.length],
+                    transparent: true,
+                    opacity: 0.06,
+                    side: THREE.BackSide
+                });
+                const nebula = new THREE.Mesh(geo, mat);
+                nebula.position.set(
+                    (Math.random() - 0.5) * 8000,
+                    500 + Math.random() * 1500,
+                    -8000 - Math.random() * 6000
+                );
+                scene.add(nebula);
+                nebulae.push(nebula);
+            }
+
+            // === REALISTIC MOUNTAIN RANGES (very far, layered) ===
+            createMountainRange(-15000, 0x0a0a18, 1.0, 50);    // Furthest
+            createMountainRange(-10000, 0x12121f, 0.9, 40);    // Far
+            createMountainRange(-6000, 0x1a1a28, 0.85, 30);    // Mid
+            createMountainRange(-4000, 0x222230, 0.8, 25);     // Closer
+
+            // === FLOATING TEMPLES (silhouettes) ===
+            for (let i = 0; i < 4; i++) {
+                const temple = createTemple();
+                temple.position.set(
+                    (Math.random() - 0.5) * 3000,
+                    600 + Math.random() * 400,
+                    -5000 - Math.random() * 3000
+                );
+                temple.scale.setScalar(3 + Math.random() * 2);
+                temple.userData.floatOffset = Math.random() * Math.PI * 2;
+                scene.add(temple);
+                temples.push(temple);
+            }
+
+            // === VOLUMETRIC CLOUDS ===
+            for (let i = 0; i < 15; i++) {
+                const cloud = createCloud();
+                cloud.position.set(
+                    (Math.random() - 0.5) * 6000,
+                    300 + Math.random() * 400,
+                    -2000 - Math.random() * 5000
+                );
+                cloud.userData.speed = 0.5 + Math.random() * 0.5;
+                scene.add(cloud);
+                clouds.push(cloud);
+            }
+
+            // === GOLDEN PARTICLES ===
+            const particleGeo = new THREE.BufferGeometry();
+            const particleCount = 300;
+            const particlePos = new Float32Array(particleCount * 3);
+
+            for (let i = 0; i < particleCount * 3; i += 3) {
+                particlePos[i] = (Math.random() - 0.5) * 2000;
+                particlePos[i + 1] = Math.random() * 800 + 100;
+                particlePos[i + 2] = (Math.random() - 0.5) * 2000 - 1000;
+            }
+
+            particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePos, 3));
+            const particles = new THREE.Points(particleGeo, new THREE.PointsMaterial({
+                color: 0xd4af37, size: 4, transparent: true, opacity: 0.5
+            }));
+            scene.add(particles);
+
+            // === DIVINE LIGHT BEAMS ===
+            for (let i = 0; i < 3; i++) {
+                const beamGeo = new THREE.CylinderGeometry(3, 80, 2000, 16, 1, true);
+                const beamMat = new THREE.MeshBasicMaterial({
+                    color: 0xd4af37,
+                    transparent: true,
+                    opacity: 0.04,
+                    side: THREE.DoubleSide
+                });
+                const beam = new THREE.Mesh(beamGeo, beamMat);
+                beam.position.set((i - 1) * 800, 800, -8000);
+                scene.add(beam);
+            }
+        }
+
+        function createMountainRange(zPos, color, opacity, count) {
+            for (let i = 0; i < count; i++) {
+                const mountain = createRealisticMountain(color, opacity);
+                mountain.position.set(
+                    (Math.random() - 0.5) * 15000,
+                    0,
+                    zPos + (Math.random() - 0.5) * 2000
+                );
+                scene.add(mountain);
+                mountainRanges.push(mountain);
+            }
+        }
+
+        function createRealisticMountain(color, opacity) {
+            const group = new THREE.Group();
+
+            // Main peak with irregular shape
+            const segments = 8;
+            const height = 800 + Math.random() * 1500;
+            const baseRadius = 300 + Math.random() * 400;
+
+            const geo = new THREE.ConeGeometry(baseRadius, height, segments, 4);
+            const positions = geo.attributes.position.array;
+
+            // Add irregularity
+            for (let i = 0; i < positions.length; i += 3) {
+                if (positions[i + 1] > 0) {
+                    const noise = (Math.random() - 0.5) * baseRadius * 0.3;
+                    positions[i] += noise;
+                    positions[i + 2] += noise;
+                }
+            }
+            geo.computeVertexNormals();
+
+            const mat = new THREE.MeshBasicMaterial({
+                color: color,
+                transparent: true,
+                opacity: opacity
+            });
+            const peak = new THREE.Mesh(geo, mat);
+            peak.position.y = height / 2;
+            group.add(peak);
+
+            // Snow cap
+            if (height > 1200) {
+                const snowGeo = new THREE.ConeGeometry(baseRadius * 0.25, height * 0.2, segments);
+                const snowMat = new THREE.MeshBasicMaterial({
+                    color: 0xddeeff,
+                    transparent: true,
+                    opacity: opacity * 0.7
+                });
+                const snow = new THREE.Mesh(snowGeo, snowMat);
+                snow.position.y = height * 0.85;
+                group.add(snow);
+            }
+
+            // Secondary peaks
+            for (let j = 0; j < 2; j++) {
+                const h2 = height * (0.4 + Math.random() * 0.3);
+                const r2 = baseRadius * (0.4 + Math.random() * 0.3);
+                const geo2 = new THREE.ConeGeometry(r2, h2, 6, 2);
+                const peak2 = new THREE.Mesh(geo2, mat);
+                peak2.position.set(
+                    (Math.random() - 0.5) * baseRadius,
+                    h2 / 2,
+                    (Math.random() - 0.5) * baseRadius
+                );
+                group.add(peak2);
+            }
+
+            return group;
+        }
+
+        function createTemple() {
+            const group = new THREE.Group();
+            const mat = new THREE.MeshBasicMaterial({ color: 0x1a1a2a, transparent: true, opacity: 0.9 });
+
+            // Base platform
+            group.add(new THREE.Mesh(new THREE.BoxGeometry(100, 20, 80), mat).translateY(10));
+
+            // Main hall
+            group.add(new THREE.Mesh(new THREE.BoxGeometry(70, 50, 55), mat).translateY(45));
+
+            // Main spire
+            const spire = new THREE.Mesh(new THREE.ConeGeometry(30, 100, 8), mat);
+            spire.position.y = 120;
+            group.add(spire);
+
+            // Smaller spires
+            [-25, 25].forEach(x => {
+                const s = new THREE.Mesh(new THREE.ConeGeometry(15, 50, 6), mat);
+                s.position.set(x, 90, 0);
+                group.add(s);
+            });
+
+            // Golden tip
+            const tip = new THREE.Mesh(
+                new THREE.SphereGeometry(8, 8, 8),
+                new THREE.MeshBasicMaterial({ color: 0xd4af37 })
+            );
+            tip.position.y = 175;
+            group.add(tip);
+
+            return group;
+        }
+
+        function createCloud() {
+            const group = new THREE.Group();
+            const mat = new THREE.MeshBasicMaterial({
+                color: 0x222233,
+                transparent: true,
+                opacity: 0.3
+            });
+
+            for (let i = 0; i < 5; i++) {
+                const size = 100 + Math.random() * 150;
+                const sphere = new THREE.Mesh(new THREE.SphereGeometry(size, 8, 8), mat);
+                sphere.position.set(
+                    (Math.random() - 0.5) * 200,
+                    (Math.random() - 0.5) * 50,
+                    (Math.random() - 0.5) * 200
+                );
+                sphere.scale.y = 0.4;
+                group.add(sphere);
+            }
+
+            return group;
+        }
+
+        function createTimeline() {
+            masterTimeline = gsap.timeline({
+                paused: true,
+                onUpdate: () => {
+                    document.getElementById('progressBar').style.width = (masterTimeline.progress() * 100) + '%';
+                },
+                onComplete: () => {
+                    isPlaying = false;
+                    document.getElementById('playBtn').textContent = '↺ REPLAY';
+                }
+            });
+
+            // Camera animation
+            masterTimeline
+                .to(camera.position, { z: 300, y: 250, duration: 35, ease: 'power1.inOut' }, 0)
+                .to(camera.position, { x: 200, duration: 15, ease: 'sine.inOut' }, 5)
+                .to(camera.position, { x: -200, duration: 15, ease: 'sine.inOut' }, 20);
+
+            // Fade in
+            masterTimeline.to('#fadeOverlay', { opacity: 0, duration: 2.5 }, 0);
+
+            // Studio (2-5s)
+            masterTimeline
+                .to('#studioText', { opacity: 1, duration: 1.5 }, 2)
+                .to('#studioText', { opacity: 0, duration: 1 }, 5);
+
+            // Verse 1 (7-13s)
+            masterTimeline
+                .call(() => {
+                    document.getElementById('verseSanskrit').innerHTML = 'अग्निमीळे पुरोहितं<br>यज्ञस्य देवमृत्विजम्';
+                    document.getElementById('verseEnglish').textContent = '"I praise Agni, the chosen priest, god of the sacrifice..."';
+                }, [], 7)
+                .to('#verseBox', { opacity: 1, duration: 1.5 }, 7)
+                .to('#verseBox', { opacity: 0, duration: 1 }, 12);
+
+            // Flash + Om (14-18s)
+            masterTimeline
+                .to('#flashOverlay', { opacity: 1, duration: 0.15 }, 14)
+                .to('#flashOverlay', { opacity: 0, duration: 0.5 }, 14.15)
+                .fromTo('#titleOm', { scale: 2.5 }, { scale: 1, opacity: 1, duration: 2 }, 14.2)
+                .to('#titleOm', { opacity: 0, duration: 1 }, 17);
+
+            // Main title (19-26s)
+            masterTimeline
+                .to('#titleBox', { opacity: 1, duration: 2 }, 19)
+                .to('#titleBox', { opacity: 0, duration: 1 }, 25);
+
+            // Verse 2 (27-32s)
+            masterTimeline
+                .call(() => {
+                    document.getElementById('verseSanskrit').innerHTML = 'ॐ असतो मा सद्गमय<br>तमसो मा ज्योतिर्गमय';
+                    document.getElementById('verseEnglish').textContent = '"Lead me from darkness to light..."';
+                }, [], 27)
+                .to('#verseBox', { opacity: 1, duration: 1.5 }, 27)
+                .to('#verseBox', { opacity: 0, duration: 1 }, 31);
+
+            // Final (32-35s)
+            masterTimeline
+                .to('#flashOverlay', { opacity: 0.8, duration: 0.2 }, 32)
+                .to('#flashOverlay', { opacity: 0, duration: 0.5 }, 32.2)
+                .to('#titleBox', { opacity: 1, duration: 1 }, 32.3)
+                .to('#finalCta', { opacity: 1, duration: 1 }, 33)
+                .to('#fadeOverlay', { opacity: 1, duration: 2 }, 35);
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const time = clock.getElapsedTime();
+
+            if (stars) stars.rotation.y += 0.00005;
+
+            nebulae.forEach((n, i) => {
+                n.position.y += Math.sin(time * 0.1 + i) * 0.2;
+            });
+
+            temples.forEach(t => {
+                t.position.y += Math.sin(time * 0.3 + t.userData.floatOffset) * 0.3;
+            });
+
+            clouds.forEach(c => {
+                c.position.x += c.userData.speed;
+                if (c.position.x > 4000) c.position.x = -4000;
+            });
+
+            camera.lookAt(0, 200, -5000);
+            renderer.render(scene, camera);
+        }
+
+        function onResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        function togglePlay() {
+            if (!isPlaying) {
+                if (masterTimeline.progress() === 1) masterTimeline.restart();
+                else masterTimeline.play();
+                isPlaying = true;
+                document.getElementById('playBtn').textContent = '⏸ PAUSE';
+            } else {
+                masterTimeline.pause();
+                isPlaying = false;
+                document.getElementById('playBtn').textContent = '▶ PLAY';
+            }
+        }
+
+        function skipTrailer() { masterTimeline.progress(1); }
+
+        document.addEventListener('keydown', e => {
+            if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+            if (e.code === 'Escape') skipTrailer();
+        });
+
+        init();
+    </script>
+</body>
+
+</html>

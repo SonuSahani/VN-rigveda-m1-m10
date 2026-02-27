@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Ṛta's Whisper — The Hymns of Creation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cinematic_integration.css">
+  <link rel="stylesheet" href="intros_and_trailers/rigveda_trailers.css">
+  <link rel="stylesheet" href="branding_integration.css">
+  <link rel="stylesheet" href="stanza_buttons.css">
+  <!-- html2canvas for screenshot feature -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+    integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- Tone.js for music mini-games -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- GSAP for trailers -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body>
+
+  <!-- BRANDING: Loading Screen -->
+  <div class="loading-screen-container" id="loadingScreen">
+    <div class="mandala-loader">
+      <div class="mandala-loader-ring ml-ring-1"></div>
+      <div class="mandala-loader-ring ml-ring-2"></div>
+      <div class="mandala-loader-ring ml-ring-3"></div>
+      <div class="ml-center"></div>
+    </div>
+    <div class="load-title">ऋग्वेद</div>
+    <div class="load-subtitle">RIGVEDA</div>
+    <div class="brand-progress-container">
+      <div class="brand-progress-bar">
+        <div class="brand-progress-fill" id="brandProgressFill"></div>
+      </div>
+      <div class="brand-progress-text">Loading... <span id="brandProgressPercent">0%</span></div>
+    </div>
+    <div class="brand-tip-container">
+      <div class="brand-tip visible" id="brandTip">The Rigveda contains 1,028 hymns dedicated to the gods.</div>
+    </div>
+  </div>
+
+  <!-- Splash Screen -->
+  <div id="splash">
+    <div class="panel"
+      style="background:linear-gradient(180deg, rgba(12,10,30,0.86), rgba(18,16,40,0.86));border:1px solid rgba(255,255,255,0.08);max-width:720px;width:92%">
+      <h1 class="splash-title">Ṛta's Whisper</h1>
+      <div class="splash-sub">Mandala I — A brief prologue</div>
+      <div id="splashIntro1" class="fade-in" style="margin-top:10px">In the stillness before sound, a glow gathers —
+        waiting.</div>
+      <div id="splashIntro2" class="fade-in" style="margin-top:8px">Listen. When you are ready, begin your step into the
+        hymn.</div>
+      <div style="margin-top:18px" class="splash-actions">
+        <button id="continueBtn" class="btn btn-primary" style="display:none;margin-right:10px">⏩ Continue</button>
+        <button id="startBtn" class="btn btn-primary" style="display:none">New Game ▶</button>
+      </div>
+    </div>
+
+    <!-- Social/Engagement Buttons (Bottom Right) -->
+    <div style="position:absolute;bottom:20px;right:20px;display:flex;gap:10px;justify-content:flex-end;z-index:100"
+      class="splash-social">
+      <button id="supportBtn" class="btn btn-social btn-support">❤️ Support</button>
+      <button id="followBtn" class="btn btn-social btn-follow">🔔 Follow</button>
+      <button id="shareBtn" class="btn btn-social btn-share">📢 Share</button>
+    </div>
+  </div>
+
+  <!-- Cinematic Intro Overlay (Canvas-based) -->
+  <div id="cinematicIntro" class="cinematic-overlay">
+    <canvas id="cinematicCanvas" class="cinematic-canvas"></canvas>
+    <div class="cinematic-text" id="introText1">In the void before time...</div>
+    <div class="cinematic-text" id="introText2">Elements awaken...</div>
+    <div class="cinematic-text" id="introText3">And converge into creation.</div>
+  </div>
+
+  <!-- Character Creation Screen -->
+  <div id="charCreationScreen" class="char-creation-overlay">
+    <div class="char-creation-panel">
+      <h2 class="char-creation-title">Choose Your Seeker</h2>
+
+      <div class="seeker-selection">
+        <div class="seeker-card" id="selectMale" data-gender="m">
+          <img src="sprite/player/player_m_neutral_serene_s1.png" alt="Male Seeker" class="seeker-sprite">
+          <div class="seeker-label">He</div>
+        </div>
+        <div class="seeker-card" id="selectFemale" data-gender="f">
+          <img src="sprite/player/player_F_neutral_serene_s1.png" alt="Female Seeker" class="seeker-sprite">
+          <div class="seeker-label">She</div>
+        </div>
+      </div>
+
+      <div class="name-input-container">
+        <label for="playerNameInput" class="name-label">What shall you be called?</label>
+        <input type="text" id="playerNameInput" class="name-input" placeholder="Enter your name..." maxlength="20">
+      </div>
+
+      <button id="beginJourneyBtn" class="btn btn-primary begin-journey-btn">Begin Journey ✦</button>
+    </div>
+  </div>
+
+
+
+  <!-- Trailer Container (hidden until trailer plays) -->
+  <div id="trailerContainer" class="trailer-container hidden"></div>
+
+  <div class="stage" id="stage">
+
+    <!-- LAYER 1: SCENE (Backgrounds + Sprites) -->
+    <div id="sceneLayer" class="scene-layer">
+
+      <!-- BACKGROUNDS (evolving layers with images) -->
+      <img id="bgSilence" class="bg show" src="bg/Pure Void of Creation.png" alt="Silence">
+      <img id="bgWhisper" class="bg" src="bg/Creation_Void.jpg" alt="Whisper Flame">
+      <img id="bgAwaken" class="bg" src="bg/Vedic Ether Realm.png" alt="Awaken">
+      <img id="bgIgnite" class="bg" src="bg/invication_alter.jpg" alt="Ignite">
+      <img id="bgAgni" class="bg" src="bg/Realm_Agni.jpg" alt="Agni Realm">
+
+      <!-- Additional Background Assets with ids/classes (hidden until shown) -->
+      <img id="bgAgniBirth" class="bg" src="bg/agni_birth.jpg" alt="Agni Birth">
+      <img id="bgApsaraBg" class="bg" src="bg/apsara_bg.jpg" alt="Apsara BG">
+      <img id="bgBlueWhiteMeditationVoid" class="bg" src="bg/Blue-White Meditation Void.png" alt="Meditation Void">
+      <img id="bgCave" class="bg" src="bg/cave.jpg" alt="Cave">
+      <img id="bgCelestialGrayLotusChamber" class="bg" src="bg/Celestial Gray Lotus Chamber.png" alt="Lotus Chamber">
+      <img id="bgCosmicBalance" class="bg" src="bg/Cosmic_Balance.jpg" alt="Cosmic Balance">
+      <img id="bgDialogue" class="bg" src="bg/Dialogue_bg.jpg" alt="Dialogue BG">
+      <img id="bgEarthyRitualGrayPlain" class="bg" src="bg/Earthy Ritual Gray Plain.png" alt="Ritual Plain">
+      <img id="bgFestivalOfJoy" class="bg" src="bg/Festival_of_Joy.jpg" alt="Festival of Joy">
+      <img id="bgGandharvaBg" class="bg" src="bg/gandharva_bg.png" alt="Gandharva BG">
+      <img id="bgGoldenHorizonHalo" class="bg" src="bg/Golden Horizon Halo.png" alt="Golden Horizon">
+      <img id="bgHeroicMindBattlefield" class="bg" src="bg/Heroic_Mind_Battlefield.jpg" alt="Mind Battlefield">
+      <img id="bgHumanHarmonyRealm" class="bg" src="bg/Human_Harmony_realm.jpg" alt="Human Harmony">
+      <img id="bgIndraThunder1" class="bg" src="bg/indra_thunder1 .png" alt="Indra Thunder">
+      <img id="bgLibraryOfHymns" class="bg" src="bg/Library of Hymns.jpg" alt="Library of Hymns">
+      <img id="bgMeditationArea" class="bg" src="bg/Meditation_Area.jpg" alt="Meditation Area">
+      <img id="bgPaleGoldAuraRoom" class="bg" src="bg/Pale Gold Aura Room.png" alt="Pale Gold Aura Room">
+      <img id="bgPrismaticMantraField" class="bg" src="bg/Prismatic Mantra Field.png" alt="Prismatic Mantra Field">
+      <img id="bgRitualAndOrder" class="bg" src="bg/Ritual_&_Order.jpg" alt="Ritual and Order">
+      <img id="bgRiverOfDeities" class="bg" src="bg/River_of_Deities.jpg" alt="River of Deities">
+      <img id="bgShadowVoidFlashbacks" class="bg" src="bg/Shadow Void for Flashbacks.png" alt="Shadow Void">
+      <img id="bgSilverMistSpace" class="bg" src="bg/Silver Mist Space.png" alt="Silver Mist Space">
+      <img id="bgSkyOfWinds" class="bg" src="bg/Sky_of_Winds.jpg" alt="Sky of Winds">
+      <img id="bgSomaDreamRealm" class="bg" src="bg/Soma_Dream_Realm.jpg" alt="Soma Dream Realm">
+      <img id="bgSpaceVoid" class="bg" src="bg/space void.png" alt="Space Void">
+      <img id="bgTransition" class="bg" src="bg/Transition.jpg" alt="Transition">
+      <img id="bgUniversalBalanceRoom" class="bg" src="bg/Universal Balance Room.png" alt="Universal Balance Room">
+      <img id="bgWhiteLightChamber" class="bg" src="bg/White Light Chamber.png" alt="White Light Chamber">
+
+
+      <!-- Cinematic text -->
+      <div class="cinematic" id="cinematic">
+        <div id="cine1" class="cine-line">In the beginning, there was no earth, no sky. Only silence — breathing light
+          within itself.</div>
+        <div id="cine2" class="cine-line">From that silence came a whisper. From whisper — flame. And from flame — the
+          hymn.</div>
+        <div id="cine3" class="cine-line">You awaken where verses are born — the Ether of Ṛta. Your memory is smoke.
+          Your
+          name, unknown.</div>
+        <div id="cine4" class="cine-line">A voice sings through the light — delicate, ancient.</div>
+      </div>
+
+      <!-- Sprites -->
+      <img id="player" class="sprite player" src="sprite/player/player_F_neutral_serene_s1.png" alt="Player">
+      <img id="apsara" class="sprite apsara" src="sprite/apa/apsara_Stand_Neutral.png.png" alt="Apsara">
+      <img id="gandharva" class="sprite gandharva" src="sprite/gan/gandharva_Stand_Neutral.png.png" alt="Gandharva">
+      <!-- Additional Sprite Poses with ids/classes (hidden until shown) -->
+      <!-- Apsara variants -->
+      <img id="apsaraBlessingPeace" class="sprite apsara" src="sprite/apa/apsara_blessing_peace.png"
+        alt="Apsara Blessing Peace">
+      <img id="apsaraGuidingGlow" class="sprite apsara" src="sprite/apa/apsara_guiding_glow.png"
+        alt="Apsara Guiding Glow">
+      <img id="apsaraListeningPose" class="sprite apsara" src="sprite/apa/apsara_Listening Pose.png"
+        alt="Apsara Listening Pose">
+      <img id="apsaraListeningSerene" class="sprite apsara" src="sprite/apa/apsara_listening_serene.png"
+        alt="Apsara Listening Serene">
+      <img id="apsaraProtectiveAura" class="sprite apsara" src="sprite/apa/apsara_protective_aura.png"
+        alt="Apsara Protective Aura">
+      <img id="apsaraRevelationLight" class="sprite apsara" src="sprite/apa/apsara_revelation_light.png"
+        alt="Apsara Revelation Light">
+      <img id="apsaraReverentPose" class="sprite apsara" src="sprite/apa/apsara_Reverent_Pose.png"
+        alt="Apsara Reverent Pose">
+      <img id="apsaraTeachingPose" class="sprite apsara" src="sprite/apa/apsara_Teaching _Pose.png"
+        alt="Apsara Teaching Pose">
+      <img id="apsaraAlt8" class="sprite apsara" src="sprite/apa/apsara (8).png" alt="Apsara Alt 8">
+      <!-- Gandharva variants -->
+      <img id="gandharvaBlessingLight" class="sprite gandharva" src="sprite/gan/gandharva_blessing_light.png"
+        alt="Gandharva Blessing Light">
+      <img id="gandharvaContemplativeCalm" class="sprite gandharva" src="sprite/gan/gandharva_contemplative_calm.png"
+        alt="Gandharva Contemplative Calm">
+      <img id="gandharvaExplainingPose" class="sprite gandharva" src="sprite/gan/gandharva_Explaining Pose.png"
+        alt="Gandharva Explaining Pose">
+      <img id="gandharvaGuiding" class="sprite gandharva" src="sprite/gan/gandharva_guiding.png"
+        alt="Gandharva Guiding">
+      <img id="gandharvaListeningPose" class="sprite gandharva" src="sprite/gan/gandharva_Listening Pose.png"
+        alt="Gandharva Listening Pose">
+      <img id="gandharvaListeningSerene" class="sprite gandharva" src="sprite/gan/gandharva_listening_serene.png"
+        alt="Gandharva Listening Serene">
+      <img id="gandharvaResonanceAura" class="sprite gandharva" src="sprite/gan/gandharva_resonance_aura.png"
+        alt="Gandharva Resonance Aura">
+      <img id="gandharvaSilentObserve" class="sprite gandharva" src="sprite/gan/gandharva_silent_observe.png"
+        alt="Gandharva Silent Observe">
+      <img id="gandharvaTeachingGesture" class="sprite gandharva" src="sprite/gan/gandharva_teaching_gesture.png"
+        alt="Gandharva Teaching Gesture">
+    </div> <!-- End Scene Layer -->
+
+    <!-- LAYER 2: ATMOSPHERE -->
+    <div id="atmosphere" class="atmosphere-overlay"></div>
+
+    <!-- LAYER 3: UI (Dialogue, HUD, Choices) -->
+    <div id="uiLayer" class="ui-layer">
+
+      <!-- Genshin Interaction Elements -->
+      <div id="interactionPrompt" class="interaction-prompt" style="opacity:0; pointer-events:none;">
+        <div class="key-hint">?</div>
+        <div class="interaction-text">Ask about Verse</div>
+      </div>
+
+      <div id="genshinMenu" class="genshin-choice-menu">
+        <div id="menuTitle" class="menu-title-crumb"></div>
+        <div id="menuOptions"></div>
+      </div>
+
+      <div id="stanzaDisplay" class="stanza-docked-display">
+        <div id="stanzaLabel" class="docked-label">Active Verse</div>
+        <div id="stanzaText" class="docked-content"></div>
+      </div>
+
+      <div id="questPopup" class="quest-popup">
+        <div class="quest-icon">✦</div>
+        <div class="quest-content">
+          <div class="quest-title" id="questTitle">Insight Gained</div>
+          <div class="quest-subtitle" id="questSubtitle">Verse Unlocked</div>
+        </div>
+      </div>
+
+      <!-- Dialogue -->
+      <div class="dialogue" id="dialogue">
+        <div class="speaker" id="speaker">-</div>
+        <div class="text" id="dialogueText"> </div>
+        <div class="controls">
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="autoBtn" title="Toggle auto-advance">▶ Auto</button>
+            <button class="btn" id="skipBtn" title="Skip current scene" style="display:none">Skip</button>
+          </div>
+          <div>
+            <button class="btn" id="backBtn">↩ Back</button>
+            <button class="btn" id="nextBtn">Next ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Choices (generic overlay used by engine) -->
+      <div class="choices" id="choices">
+        <div id="choiceTitle">Choose your approach</div>
+        <div class="choice-grid" id="choiceGrid"></div>
+      </div>
+
+      <!-- Enhanced Mantra puzzle -->
+      <div class="choices" id="puzzle">
+        <div id="puzzleTitle">Align the glyphs to feel the verse</div>
+
+        <!-- Hymn Display Section -->
+        <div class="hymn-display">
+          <div class="hymn-title" id="currentHymnTitle">Hymn 1.1: Agni</div>
+          <div class="hymn-sanskrit" id="currentHymnSanskrit">agnim īḷe purohitam yajñasya devam ṛtvijam | hotāraṃ
+            ratnadhātamam ||</div>
+          <div class="hymn-translation" id="currentHymnTranslation">I laud Agni, the chosen Priest, God, minister of
+            sacrifice...</div>
+          <button class="btn" id="showMeaningBtn" style="margin-top:8px">Show Detailed Meaning</button>
+        </div>
+
+        <div class="mantra-puzzle" id="mantraGrid"></div>
+
+        <div class="puzzle-hint" id="puzzleHint">Select the glyphs in the correct order to form the mantra</div>
+
+        <div class="puzzle-controls">
+          <button class="btn hint-btn" id="puzzleHintBtn">Get Hint</button>
+          <button class="btn" id="puzzleSubmit">Submit</button>
+          <button class="btn skip-btn" id="puzzleSkipBtn">Skip Puzzle</button>
+        </div>
+      </div>
+
+      <!-- Meaning Modal -->
+      <div class="modal" id="meaningModal">
+        <div class="panel meaning-modal">
+          <h3 id="meaningTitle">Hymn 1.1: Agni</h3>
+          <div class="meaning-content">
+            <div class="meaning-section">
+              <h4>Sanskrit</h4>
+              <div id="meaningSanskrit" style="font-style: italic; line-height: 1.6;"></div>
+            </div>
+
+            <div class="meaning-section">
+              <h4>Translation</h4>
+              <div id="meaningTranslation" style="line-height: 1.5;"></div>
+            </div>
+
+            <div class="meaning-section">
+              <h4>Explanation</h4>
+              <div id="meaningExplanation" style="line-height: 1.5;"></div>
+            </div>
+
+            <div class="meaning-section">
+              <h4>Deities</h4>
+              <div id="meaningDeities" class="deity-tags"></div>
+            </div>
+
+            <div class="meaning-section">
+              <h4>Themes</h4>
+              <div id="meaningThemes" class="theme-tags"></div>
+            </div>
+          </div>
+
+          <div style="text-align:right;margin-top:15px">
+            <button class="btn" id="closeMeaningBtn">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HUD -->
+      <div class="hud" id="hud">
+        <div class="line">Bhakti: <span id="heart">0</span> &nbsp;•&nbsp; Jnana: <span id="mind">0</span> &nbsp;•&nbsp;
+          Yoga: <span id="balance">0</span></div>
+        <div style="font-size:0.85rem;margin-top:6px">Mandala: <span id="mandalaName">—</span> &nbsp;•&nbsp; Hymn: <span
+            id="hymnInHud">1.1</span></div>
+      </div>
+
+      <!-- Hymn Info HUD - HIDDEN (now integrated into main HUD) -->
+      <div class="hymn-info" id="hymnInfo" style="display:none">
+        <div class="line">Hymn: <span id="currentHymnIndex">1.1</span></div>
+        <div class="mantra" id="currentMantra">Agniṁ īḷe purohitaṁ</div>
+      </div>
+
+      <!-- FABs -->
+      <button class="fab" id="menuBtn" title="Mandala Menu">🌌</button>
+      <button class="fab" id="codexBtn" title="Codex" style="right:18px;bottom:86px">📜</button>
+      <button class="fab" id="saveBtn" title="Save" style="right:18px;bottom:154px">💾</button>
+      <button class="fab" id="vnMenuBtn" title="Menu">📋</button>
+      <button class="fab" id="fullscreenBtn" title="Fullscreen">⛶</button>
+      <a href="newhymnindex.html" class="fab" id="viewerBtn" title="Rigveda Viewer"
+        style="right:18px;bottom:360px">📖</a>
+
+      <!-- Veda Log / Archive -->
+      <div class="archive-btn" onclick="toggleVedaLog()" title="Veda Log">📜</div>
+      <div id="archiveMenu" class="archive-menu">
+        <h4 style="margin:0 0 10px 0; border-bottom:1px solid #555; padding-bottom:5px;">Veda Log</h4>
+        <div id="archiveList"></div>
+      </div>
+
+      <!-- Mobile Menu Button (hidden on desktop) -->
+      <button class="fab" id="mobileMenuBtn" title="Menu" style="display:none">☰</button>
+      <div class="mobile-menu-dropdown" id="mobileMenuDropdown">
+        <button class="fab" id="mobileMenuBtn_item" title="Mandala Menu">🌌</button>
+        <button class="fab" id="mobileCodexBtn" title="Codex">📜</button>
+        <button class="fab" id="mobileSaveBtn" title="Save">💾</button>
+        <button class="fab" id="mobileVNMenuBtn" title="Menu">📋</button>
+        <button class="fab" id="mobileFullscreenBtn" title="Fullscreen">⛶</button>
+        <a href="newhymnindex.html" class="fab" id="mobileViewerBtn" title="Rigveda Viewer">📖</a>
+      </div>
+
+      <!-- Modals: Menu, Codex -->
+      <div class="modal" id="menuModal">
+        <div class="panel">
+          <h3>Ṛta — Mandala Menu</h3>
+          <div style="margin-top:10px">Choose your destination (Mandala I is unlocked):</div>
+          <div class="grid" id="menuGrid" style="margin-top:12px"></div>
+          <div style="text-align:right;margin-top:12px">
+            <button class="btn" id="closeMenuBtn">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal" id="codexModal">
+        <div class="panel">
+          <h3>Codex of Ṛta</h3>
+          <div id="codexEntries" style="margin-top:10px">No entries yet. Explore Mandala I to unlock hymns and notes.
+          </div>
+          <div style="text-align:right;margin-top:12px">
+            <button class="btn" id="closeCodexBtn">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VN Menu Overlay - will be created by menuOverlay.js -->
+      <div id="vnOverlay"></div>
+
+      <!-- Landscape Rotation Prompt -->
+      <div id="landscapePrompt">
+        <div class="rotate-icon">📱</div>
+        <h2>Rotate Your Device</h2>
+        <p>For the best experience, please rotate your device to landscape mode.</p>
+        <button class="btn" onclick="enterFullscreenLandscape()"
+          style="margin-top:15px;background:linear-gradient(135deg,#ffd700,#ff8c00)">🔒 Lock to Landscape</button>
+        <button class="skip-btn" onclick="dismissLandscapePrompt()">Continue in Portrait</button>
+      </div>
+
+      <!-- toast -->
+      <div id="toast"></div>
+
+      <!-- Wish Unlock Overlay -->
+      <div id="wishOverlay">
+        <canvas id="wishCanvas"></canvas>
+        <div class="wish-content" id="wishContent">
+          <div class="wish-title">ITEM UNLOCKED</div>
+          <img id="wishImage" class="wish-item-img" src="" alt="Unlock">
+          <div id="wishDesc" class="wish-desc">You have discovered a new secret.</div>
+          <br>
+          <button class="btn" style="margin-top:20px;pointer-events:auto"
+            onclick="document.getElementById('wishOverlay').classList.remove('show')">CONTINUE</button>
+        </div>
+      </div>
+    </div> <!-- End UI Layer -->
+  </div>
+
+  <!-- Gallery Lightbox -->
+  <div id="galleryLightbox" onclick="this.classList.remove('show')">
+    <img id="lightboxImage" src="" alt="Gallery Image">
+  </div>
+
+  <!-- Color-Blind SVG Filters (hidden) -->
+  <!-- BRANDING: Unlock Screen (Hidden by default) -->
+  <div class="unlock-overlay mandala-unlock" id="mandalaUnlockScreen">
+    <div class="unlock-bg"></div>
+    <div class="particles" id="unlockParticles"></div>
+    <div class="unlock-content">
+      <div class="unlock-mandala-symbol">
+        <div class="unlock-mandala-ring"></div>
+        <div class="unlock-mandala-ring um-ring-2"></div>
+        <div class="unlock-mandala-ring um-ring-3"></div>
+        <div class="unlock-mandala-ring um-ring-4"></div>
+        <div class="unlock-center">
+          <svg>
+            <use href="#icon-fire"></use>
+          </svg>
+        </div>
+      </div>
+      <div class="unlock-label">New Mandala Unlocked</div>
+      <div class="unlock-title">MANDALA I</div>
+      <div class="unlock-subtitle">The Realm of Agni</div>
+      <div class="unlock-description" style="margin-top:20px;">
+        Requires: <span style="color:var(--brand-gold)">0 Unity</span> • Contains: <span
+          style="color:var(--brand-gold)">191 Hymns</span>
+      </div>
+      <div class="unlock-stats">
+        <div class="stat-item">
+          <div class="stat-value">100%</div>
+          <div class="stat-label">Discovery</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">0/50</div>
+          <div class="stat-label">Secrets</div>
+        </div>
+      </div>
+      <button class="unlock-btn" onclick="BrandingManager.hideUnlock()">ENTER MANDALA</button>
+    </div>
+  </div>
+
+  <svg style="display:none">
+    <defs>
+      <symbol id="icon-fire" viewBox="0 0 24 24">
+        <path
+          d="M12 2c-5.33 4.55-8 8.48-8 11.8 0 4.98 3.8 8.2 8 8.2s8-3.22 8-8.2c0-3.32-2.67-7.25-8-11.8zm0 18c-3.35 0-6-2.57-6-6.2 0-2.34 1.95-5.44 6-9.14 4.05 3.7 6 6.79 6 9.14 0 3.63-2.65 6.2-6 6.2zm-1-6c0 1.1.9 2 2 2s2-.9 2-2c0-1.68-2-3.08-2-3.08S11 12.32 11 14z" />
+      </symbol>
+
+      <filter id="deuteranopia-filter">
+        <feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0" />
+      </filter>
+      <filter id="protanopia-filter">
+        <feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0" />
+      </filter>
+      <filter id="tritanopia-filter">
+        <feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Educational Features Container -->
+  <div id="educationalModals"></div>
+
+  <!-- Load Rigveda data (works with file:// protocol) -->
+  <script src="rigveda_data.js"></script>
+  <script src="audio.js"></script>
+  <script src="effects.js"></script>
+  <script src="educational.js"></script>
+  <script src="game.js"></script>
+  <script src="stanza_system.js"></script>
+  <script src="cinematic.js"></script>
+  <script src="branding.js"></script>
+  <script src="intros_and_trailers/rigveda_trailers.js"></script>
+  <script src="menuOverlay.js"></script>
+  <script src="mandala1.js"></script>
+  <script src="mandala2.js"></script>
+  <script src="mandala3.js"></script>
+  <script src="mandala4.js"></script>
+  <script src="mandala5.js"></script>
+  <script src="mandala6.js"></script>
+  <script src="mandala7.js"></script>
+  <script src="mandala8.js"></script>
+  <script src="mandala9.js"></script>
+  <script src="mandala10.js"></script>
+  <script src="minigames/minigames.js"></script>
+
+</body>
+
+</html>

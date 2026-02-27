@@ -1,0 +1,21 @@
+{
+  "id": 1,
+  "name": "Mandala 1",
+  "number_of_hymns": 0,
+  "no_of_stanzas": 0,
+  "part_label": "Mandala 1 - Chapter 1 Part 3",
+  "partPresentation": {
+    "label": "Mandala 1 - Chapter 1 Part 3",
+    "defaultBgId": "bgLibraryOfHymns",
+    "defaultAtmosphere": "ether",
+    "defaultApsaraSprite": "apsaraListeningSerene",
+    "defaultGandharvaSprite": "gandharvaContemplativeCalm",
+    "sceneEngine": {
+      "version": 1,
+      "deityRules": [],
+      "closingPromptRules": []
+    },
+    "codexEntries": {}
+  },
+  "hymns": []
+}

@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ṛta's Whisper — Divine Game Intro</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BA;
+            --gold-warm: #E8C068;
+            --saffron: #FF8C42;
+            --text: #ECE5D8;
+            --deep-purple: #1a0a2e;
+            --cosmic: #0a0518;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: var(--cosmic);
+            overflow: hidden;
+            color: var(--text);
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            position: fixed;
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.08s ease-out;
+            mix-blend-mode: screen;
+        }
+
+        .cursor::after {
+            content: '✦';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8px;
+            color: var(--gold);
+        }
+
+        /* Canvas layers */
+        #particle-canvas,
+        #geometry-canvas,
+        #flare-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #particle-canvas {
+            z-index: 3;
+        }
+
+        #geometry-canvas {
+            z-index: 2;
+        }
+
+        #flare-canvas {
+            z-index: 6;
+        }
+
+        /* Scenes */
+        .scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 5;
+            padding: 5vh 5vw;
+            overflow: hidden;
+        }
+
+        /* Shockwave overlay */
+        .shockwave {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            border: 3px solid rgba(212, 175, 55, 0.8);
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.4), inset 0 0 40px rgba(212, 175, 55, 0.2);
+            pointer-events: none;
+            z-index: 7;
+            opacity: 0;
+        }
+
+        /* Scene 1: Studio Logo */
+        #scene-studio {
+            background: var(--cosmic);
+        }
+
+        .studio-container {
+            position: relative;
+            text-align: center;
+        }
+
+        .studio-glyph {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(50px, 8vw, 80px);
+            color: var(--gold);
+            text-shadow: 0 0 60px rgba(212, 175, 55, 0.6), 0 0 120px rgba(212, 175, 55, 0.3);
+            opacity: 0;
+            filter: blur(0px);
+        }
+
+        .studio-name {
+            font-size: clamp(20px, 3.5vw, 40px);
+            color: var(--gold-light);
+            letter-spacing: 0.8em;
+            text-transform: uppercase;
+            opacity: 0;
+            margin-top: 10px;
+            text-shadow: 0 0 20px rgba(244, 228, 186, 0.4);
+        }
+
+        .studio-tagline {
+            font-size: clamp(11px, 1.5vw, 16px);
+            color: rgba(236, 229, 216, 0.5);
+            letter-spacing: 0.4em;
+            margin-top: 15px;
+            opacity: 0;
+        }
+
+        .studio-line {
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 20px auto;
+            opacity: 0;
+        }
+
+        /* Scene 2: Sanskrit Verse */
+        #scene-verse {
+            background: radial-gradient(ellipse at center, rgba(26, 10, 46, 0.9) 0%, var(--cosmic) 100%);
+        }
+
+        .verse-container {
+            text-align: center;
+            max-width: min(900px, 85vw);
+            padding: 20px;
+            position: relative;
+        }
+
+        .verse-sanskrit {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(22px, 4.5vw, 52px);
+            color: var(--gold);
+            line-height: 1.6;
+            opacity: 0;
+        }
+
+        .verse-sanskrit .char {
+            display: inline-block;
+            opacity: 0;
+            text-shadow: 0 0 0px rgba(212, 175, 55, 0);
+            transition: text-shadow 0.5s;
+        }
+
+        .verse-sanskrit .char.active {
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.8), 0 0 80px rgba(212, 175, 55, 0.4);
+        }
+
+        .verse-divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 25px auto;
+            opacity: 0;
+        }
+
+        .verse-translation {
+            font-size: clamp(15px, 2.2vw, 26px);
+            color: var(--text);
+            line-height: 1.9;
+            font-style: italic;
+            opacity: 0;
+        }
+
+        .verse-source {
+            font-size: clamp(11px, 1.3vw, 15px);
+            color: rgba(236, 229, 216, 0.4);
+            margin-top: 25px;
+            letter-spacing: 0.3em;
+            opacity: 0;
+        }
+
+        /* Scene 3: SVG Mandala */
+        #scene-mandala {
+            background: radial-gradient(ellipse at center, rgba(20, 8, 40, 0.95) 0%, var(--cosmic) 100%);
+        }
+
+        .mandala-wrapper {
+            position: relative;
+            width: clamp(200px, 45vmin, 400px);
+            height: clamp(200px, 45vmin, 400px);
+        }
+
+        .mandala-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4));
+        }
+
+        .mandala-svg circle,
+        .mandala-svg path {
+            fill: none;
+            stroke: var(--gold);
+            stroke-width: 1.5;
+            opacity: 0;
+        }
+
+        .mandala-svg .ring-outer {
+            stroke-dasharray: 1600;
+            stroke-dashoffset: 1600;
+        }
+
+        .mandala-svg .ring-mid {
+            stroke-dasharray: 1200;
+            stroke-dashoffset: 1200;
+        }
+
+        .mandala-svg .ring-inner {
+            stroke-dasharray: 800;
+            stroke-dashoffset: 800;
+        }
+
+        .mandala-svg .ring-core {
+            stroke-dasharray: 500;
+            stroke-dashoffset: 500;
+        }
+
+        .mandala-svg .petal {
+            stroke-dasharray: 300;
+            stroke-dashoffset: 300;
+            stroke-width: 1;
+        }
+
+        .mandala-center-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.9) 0%, rgba(212, 175, 55, 0) 70%);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .mandala-label {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(18px, 3vw, 34px);
+            color: var(--gold);
+            letter-spacing: 0.4em;
+            white-space: nowrap;
+            opacity: 0;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Scene 4: Title Reveal */
+        #scene-title {
+            background: radial-gradient(ellipse at center, rgba(26, 10, 40, 0.95) 0%, var(--cosmic) 100%);
+        }
+
+        .title-om {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(60px, min(12vw, 18vh), 140px);
+            color: var(--gold);
+            text-shadow: 0 0 80px rgba(212, 175, 55, 0.7), 0 0 160px rgba(212, 175, 55, 0.3);
+            opacity: 0;
+        }
+
+        .title-main {
+            font-size: clamp(32px, min(7vw, 10vh), 85px);
+            color: var(--text);
+            letter-spacing: 0.15em;
+            margin-top: 10px;
+            text-shadow: 0 0 40px rgba(236, 229, 216, 0.3);
+            opacity: 0;
+        }
+
+        .title-divider {
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 20px auto;
+        }
+
+        .title-sub {
+            font-size: clamp(11px, 1.5vw, 18px);
+            color: rgba(236, 229, 216, 0.65);
+            letter-spacing: 0.6em;
+            margin-top: 10px;
+            text-transform: uppercase;
+            opacity: 0;
+        }
+
+        /* Scene 5: Press Start */
+        #scene-start {
+            background: radial-gradient(ellipse at center, rgba(18, 10, 30, 0.9) 0%, var(--cosmic) 100%);
+        }
+
+        .start-container {
+            text-align: center;
+        }
+
+        .start-prompt {
+            font-size: clamp(15px, 2.2vw, 26px);
+            color: var(--gold);
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            opacity: 0;
+        }
+
+        .start-glow {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(30px, min(6vw, 10vh), 60px);
+            color: var(--gold);
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: breathe 3s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+
+            0%,
+            100% {
+                text-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+                transform: scale(1);
+            }
+
+            50% {
+                text-shadow: 0 0 80px rgba(212, 175, 55, 0.8), 0 0 120px rgba(212, 175, 55, 0.3);
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes pulseFade {
+
+            0%,
+            100% {
+                opacity: 0.4;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Overlays */
+        .flash-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 220, 150, 0.9), rgba(255, 255, 255, 0.9));
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .fade-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--cosmic);
+            z-index: 150;
+            opacity: 1;
+            pointer-events: none;
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.7) 100%);
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        /* Controls */
+        .skip-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 300;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold-light);
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 0.15em;
+            transition: all 0.3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .skip-btn:hover {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Progress dots */
+        .progress-dots {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 300;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.5s ease;
+        }
+
+        .dot.active {
+            background: var(--gold);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+            transform: scale(1.3);
+        }
+
+        /* Sound button */
+        .sound-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 300;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold-light);
+            padding: 10px 18px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .sound-btn:hover {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: var(--gold);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor" id="cursor"></div>
+
+    <canvas id="geometry-canvas"></canvas>
+    <canvas id="particle-canvas"></canvas>
+    <canvas id="flare-canvas"></canvas>
+
+    <div class="vignette"></div>
+    <div class="fade-overlay" id="fadeOverlay"></div>
+    <div class="flash-overlay" id="flashOverlay"></div>
+
+    <div class="shockwave" id="shockwave1"></div>
+    <div class="shockwave" id="shockwave2"></div>
+
+    <!-- Scene 1: Studio Logo -->
+    <div class="scene" id="scene-studio">
+        <div class="studio-container">
+            <div class="studio-glyph" id="studioGlyph">ॐ</div>
+            <div class="studio-line" id="studioLine"></div>
+            <div class="studio-name" id="studioName">Divine Games</div>
+            <div class="studio-tagline" id="studioTag">Presents</div>
+        </div>
+    </div>
+
+    <!-- Scene 2: Sanskrit Verse -->
+    <div class="scene" id="scene-verse">
+        <div class="verse-container">
+            <div class="verse-sanskrit" id="verseSanskrit">ॐ असतो मा सद्गमय।<br>तमसो मा ज्योतिर्गमय।</div>
+            <div class="verse-divider" id="verseDivider"></div>
+            <div class="verse-translation" id="verseTrans">"Lead me from the unreal to the real.<br>Lead me from
+                darkness to light."</div>
+            <div class="verse-source" id="verseSource">— Bṛhadāraṇyaka Upaniṣad 1.3.28</div>
+        </div>
+    </div>
+
+    <!-- Scene 3: SVG Mandala -->
+    <div class="scene" id="scene-mandala">
+        <div class="mandala-wrapper">
+            <svg class="mandala-svg" viewBox="0 0 500 500">
+                <!-- Outer ring -->
+                <circle class="ring-outer" cx="250" cy="250" r="240" />
+                <!-- Mid ring -->
+                <circle class="ring-mid" cx="250" cy="250" r="190" />
+                <!-- Inner ring -->
+                <circle class="ring-inner" cx="250" cy="250" r="130" />
+                <!-- Core ring -->
+                <circle class="ring-core" cx="250" cy="250" r="70" />
+                <!-- Petals (12 lotus petals) -->
+                <path class="petal" d="M250 10 Q280 80 250 130 Q220 80 250 10" />
+                <path class="petal" d="M370 35 Q350 110 310 140 Q320 70 370 35" />
+                <path class="petal" d="M465 130 Q400 160 370 190 Q410 150 465 130" />
+                <path class="petal" d="M490 250 Q420 280 370 250 Q420 220 490 250" />
+                <path class="petal" d="M465 370 Q400 340 370 310 Q410 350 465 370" />
+                <path class="petal" d="M370 465 Q350 390 310 360 Q320 430 370 465" />
+                <path class="petal" d="M250 490 Q220 420 250 370 Q280 420 250 490" />
+                <path class="petal" d="M130 465 Q150 390 190 360 Q180 430 130 465" />
+                <path class="petal" d="M35 370 Q100 340 130 310 Q90 350 35 370" />
+                <path class="petal" d="M10 250 Q80 220 130 250 Q80 280 10 250" />
+                <path class="petal" d="M35 130 Q100 160 130 190 Q90 150 35 130" />
+                <path class="petal" d="M130 35 Q150 110 190 140 Q180 70 130 35" />
+                <!-- Cross lines -->
+                <line class="petal" x1="250" y1="60" x2="250" y2="440" stroke-dasharray="380" stroke-dashoffset="380" />
+                <line class="petal" x1="60" y1="250" x2="440" y2="250" stroke-dasharray="380" stroke-dashoffset="380" />
+                <line class="petal" x1="115" y1="115" x2="385" y2="385" stroke-dasharray="382"
+                    stroke-dashoffset="382" />
+                <line class="petal" x1="385" y1="115" x2="115" y2="385" stroke-dasharray="382"
+                    stroke-dashoffset="382" />
+            </svg>
+            <div class="mandala-center-glow" id="mandalaGlow"></div>
+            <div class="mandala-label" id="mandalaLabel">MANDALA I</div>
+        </div>
+    </div>
+
+    <!-- Scene 4: Title -->
+    <div class="scene" id="scene-title">
+        <div class="title-om" id="titleOm">ॐ</div>
+        <div class="title-main" id="titleMain">RIGVEDA</div>
+        <div class="title-divider" id="titleDivider"></div>
+        <div class="title-sub" id="titleSub">The Hymns of Creation</div>
+    </div>
+
+    <!-- Scene 5: Press Start -->
+    <div class="scene" id="scene-start">
+        <div class="start-container">
+            <div class="start-glow" id="startGlow">✦</div>
+            <div class="start-prompt" id="startPrompt">Press Any Key to Begin</div>
+        </div>
+    </div>
+
+    <!-- Progress Dots -->
+    <div class="progress-dots">
+        <div class="dot" id="dot-1"></div>
+        <div class="dot" id="dot-2"></div>
+        <div class="dot" id="dot-3"></div>
+        <div class="dot" id="dot-4"></div>
+        <div class="dot" id="dot-5"></div>
+    </div>
+
+    <button class="skip-btn" onclick="skipIntro()">SKIP →</button>
+    <button class="sound-btn" id="soundBtn" onclick="toggleSound()">🔇</button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        // ========================================
+        // WEB AUDIO — Synthesized Drone + Bells
+        // ========================================
+        let audioCtx, audioEnabled = false;
+        let droneGain, masterGain;
+
+        function initAudio() {
+            if (audioCtx) return;
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = 0.3;
+            masterGain.connect(audioCtx.destination);
+        }
+
+        function playDrone() {
+            if (!audioCtx || !audioEnabled) return;
+            droneGain = audioCtx.createGain();
+            droneGain.gain.setValueAtTime(0, audioCtx.currentTime);
+            droneGain.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 3);
+            droneGain.connect(masterGain);
+
+            // Base drone (tanpura-like)
+            [130.81, 196.0, 261.63].forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                const oscGain = audioCtx.createGain();
+                oscGain.gain.value = i === 0 ? 0.3 : 0.12;
+                osc.connect(oscGain);
+                oscGain.connect(droneGain);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 30);
+            });
+        }
+
+        function playBellChime(freq = 880, delay = 0) {
+            if (!audioCtx || !audioEnabled) return;
+            setTimeout(() => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 2.5);
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 3);
+
+                // Harmonic overtone
+                const osc2 = audioCtx.createOscillator();
+                const gain2 = audioCtx.createGain();
+                osc2.type = 'sine';
+                osc2.frequency.value = freq * 2.01;
+                gain2.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                gain2.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.8);
+                osc2.connect(gain2);
+                gain2.connect(masterGain);
+                osc2.start();
+                osc2.stop(audioCtx.currentTime + 2);
+            }, delay);
+        }
+
+        function playImpact() {
+            if (!audioCtx || !audioEnabled) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(100, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(30, audioCtx.currentTime + 0.6);
+            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+            osc.connect(gain);
+            gain.connect(masterGain);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1);
+        }
+
+        function fadeDroneOut() {
+            if (droneGain) {
+                droneGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 2);
+            }
+        }
+
+        function toggleSound() {
+            initAudio();
+            audioEnabled = !audioEnabled;
+            document.getElementById('soundBtn').textContent = audioEnabled ? '🔊' : '🔇';
+            if (audioEnabled) {
+                audioCtx.resume();
+                playDrone();
+            }
+        }
+
+        // ========================================
+        // CANVAS — Sacred Geometry Particles
+        // ========================================
+        const geoCanvas = document.getElementById('geometry-canvas');
+        const geoCtx = geoCanvas.getContext('2d');
+        const partCanvas = document.getElementById('particle-canvas');
+        const partCtx = partCanvas.getContext('2d');
+        const flareCanvas = document.getElementById('flare-canvas');
+        const flareCtx = flareCanvas.getContext('2d');
+
+        let fireflies = [];
+        let geoNodes = [];
+        let flareActive = false;
+        let flareIntensity = 0;
+
+        function resizeCanvases() {
+            [geoCanvas, partCanvas, flareCanvas].forEach(c => {
+                c.width = window.innerWidth;
+                c.height = window.innerHeight;
+            });
+        }
+        resizeCanvases();
+        window.addEventListener('resize', resizeCanvases);
+
+        // --- Firefly particles with trails ---
+        class Firefly {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * partCanvas.width;
+                this.y = Math.random() * partCanvas.height;
+                this.size = Math.random() * 2.5 + 0.8;
+                this.speedY = -Math.random() * 0.6 - 0.15;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.opacity = Math.random() * 0.6 + 0.2;
+                this.hue = 35 + Math.random() * 20; // Gold range
+                this.life = 0;
+                this.maxLife = 300 + Math.random() * 400;
+                this.trail = [];
+            }
+            update() {
+                this.trail.push({ x: this.x, y: this.y, opacity: this.opacity });
+                if (this.trail.length > 8) this.trail.shift();
+
+                this.x += this.speedX + Math.sin(this.life * 0.02) * 0.3;
+                this.y += this.speedY;
+                this.life++;
+                this.opacity = Math.sin(this.life * 0.015) * 0.5 + 0.3;
+
+                if (this.y < -20 || this.life > this.maxLife) this.reset();
+            }
+            draw(ctx) {
+                // Trail
+                this.trail.forEach((pt, i) => {
+                    const a = (i / this.trail.length) * this.opacity * 0.3;
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, this.size * 0.5, 0, Math.PI * 2);
+                    ctx.fillStyle = `hsla(${this.hue}, 80%, 65%, ${a})`;
+                    ctx.fill();
+                });
+                // Main
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 3);
+                grad.addColorStop(0, `hsla(${this.hue}, 85%, 70%, ${this.opacity})`);
+                grad.addColorStop(1, `hsla(${this.hue}, 85%, 70%, 0)`);
+                ctx.fillStyle = grad;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 120; i++) fireflies.push(new Firefly());
+
+        // --- Sacred Geometry Nodes ---
+        class GeoNode {
+            constructor() {
+                this.x = Math.random() * geoCanvas.width;
+                this.y = Math.random() * geoCanvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 1.5 + 0.5;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > geoCanvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > geoCanvas.height) this.vy *= -1;
+            }
+        }
+
+        for (let i = 0; i < 60; i++) geoNodes.push(new GeoNode());
+
+        function drawGeometry() {
+            geoCtx.clearRect(0, 0, geoCanvas.width, geoCanvas.height);
+
+            geoNodes.forEach(n => n.update());
+
+            // Connect nearby nodes
+            for (let i = 0; i < geoNodes.length; i++) {
+                for (let j = i + 1; j < geoNodes.length; j++) {
+                    const dx = geoNodes[i].x - geoNodes[j].x;
+                    const dy = geoNodes[i].y - geoNodes[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 150) {
+                        const alpha = (1 - dist / 150) * 0.12;
+                        geoCtx.beginPath();
+                        geoCtx.moveTo(geoNodes[i].x, geoNodes[i].y);
+                        geoCtx.lineTo(geoNodes[j].x, geoNodes[j].y);
+                        geoCtx.strokeStyle = `rgba(212, 175, 55, ${alpha})`;
+                        geoCtx.lineWidth = 0.5;
+                        geoCtx.stroke();
+                    }
+                }
+                // Draw node
+                geoCtx.beginPath();
+                geoCtx.arc(geoNodes[i].x, geoNodes[i].y, geoNodes[i].size, 0, Math.PI * 2);
+                geoCtx.fillStyle = 'rgba(212, 175, 55, 0.25)';
+                geoCtx.fill();
+            }
+        }
+
+        function drawFireflies() {
+            partCtx.clearRect(0, 0, partCanvas.width, partCanvas.height);
+            fireflies.forEach(f => { f.update(); f.draw(partCtx); });
+        }
+
+        function drawFlare() {
+            flareCtx.clearRect(0, 0, flareCanvas.width, flareCanvas.height);
+            if (!flareActive || flareIntensity <= 0) return;
+
+            const cx = flareCanvas.width / 2;
+            const cy = flareCanvas.height / 2;
+
+            // Main glow
+            const grad = flareCtx.createRadialGradient(cx, cy, 0, cx, cy, 300 * flareIntensity);
+            grad.addColorStop(0, `rgba(255, 220, 120, ${0.6 * flareIntensity})`);
+            grad.addColorStop(0.3, `rgba(212, 175, 55, ${0.2 * flareIntensity})`);
+            grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
+            flareCtx.fillStyle = grad;
+            flareCtx.fillRect(0, 0, flareCanvas.width, flareCanvas.height);
+
+            // Rays
+            for (let i = 0; i < 8; i++) {
+                const angle = (i / 8) * Math.PI * 2 + Date.now() * 0.0003;
+                const len = 200 * flareIntensity;
+                flareCtx.beginPath();
+                flareCtx.moveTo(cx, cy);
+                flareCtx.lineTo(cx + Math.cos(angle) * len, cy + Math.sin(angle) * len);
+                flareCtx.strokeStyle = `rgba(255, 220, 120, ${0.15 * flareIntensity})`;
+                flareCtx.lineWidth = 2;
+                flareCtx.stroke();
+            }
+        }
+
+        function animationLoop() {
+            drawGeometry();
+            drawFireflies();
+            drawFlare();
+            requestAnimationFrame(animationLoop);
+        }
+        animationLoop();
+
+        // ========================================
+        // CURSOR
+        // ========================================
+        const cursorEl = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            cursorEl.style.left = e.clientX + 'px';
+            cursorEl.style.top = e.clientY + 'px';
+        });
+
+        // ========================================
+        // PER-CHARACTER SANSKRIT ANIMATION
+        // ========================================
+        function wrapChars(el) {
+            const html = el.innerHTML;
+            let result = '';
+            for (let i = 0; i < html.length; i++) {
+                if (html[i] === '<') {
+                    const end = html.indexOf('>', i);
+                    result += html.substring(i, end + 1);
+                    i = end;
+                } else if (html[i] === ' ') {
+                    result += ' ';
+                } else {
+                    result += `<span class="char">${html[i]}</span>`;
+                }
+            }
+            el.innerHTML = result;
+        }
+
+        function animateChars(el, stagger = 0.06) {
+            const chars = el.querySelectorAll('.char');
+            chars.forEach((ch, i) => {
+                gsap.to(ch, {
+                    opacity: 1,
+                    duration: 0.4,
+                    delay: i * stagger,
+                    onStart: () => ch.classList.add('active'),
+                    onComplete: () => {
+                        setTimeout(() => ch.classList.remove('active'), 400);
+                    }
+                });
+            });
+        }
+
+        // ========================================
+        // PROGRESS DOTS
+        // ========================================
+        let currentScene = 0;
+        function updateDots(n) {
+            currentScene = n;
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i < n);
+            });
+        }
+
+        // ========================================
+        // GSAP INTRO TIMELINE
+        // ========================================
+        let introTimeline;
+
+        function createIntroSequence() {
+            // Prepare verse characters
+            wrapChars(document.getElementById('verseSanskrit'));
+
+            introTimeline = gsap.timeline({
+                onComplete: () => {
+                    document.getElementById('startPrompt').style.animation = 'pulseFade 2s ease-in-out infinite';
+                }
+            });
+
+            // === SCENE 1: Studio (0–5s) ===
+            introTimeline
+                .to('#fadeOverlay', { opacity: 0, duration: 2, ease: 'power2.inOut' })
+                .set('#scene-studio', { opacity: 1 })
+                .call(() => { updateDots(1); playBellChime(523.25, 0); })
+                .from('#studioGlyph', { scale: 2.5, filter: 'blur(10px)', duration: 1.5, ease: 'power3.out' }, '-=1')
+                .to('#studioGlyph', { opacity: 1, duration: 1 }, '<')
+                .to('#studioLine', { width: 200, opacity: 1, duration: 0.8 }, '-=0.3')
+                .to('#studioName', { opacity: 1, duration: 1, ease: 'power2.out' }, '-=0.5')
+                .to('#studioTag', { opacity: 1, duration: 0.8 }, '-=0.3')
+                .to('#scene-studio', { opacity: 0, duration: 1.2 }, '+=3')
+
+            // === SCENE 2: Sanskrit Verse (5–14s) ===
+            introTimeline
+                .set('#scene-verse', { opacity: 1 })
+                .call(() => {
+                    updateDots(2);
+                    playBellChime(659.25, 200);
+                    playBellChime(783.99, 600);
+                })
+                .call(() => animateChars(document.getElementById('verseSanskrit'), 0.05))
+                .to('#verseDivider', { width: 80, opacity: 1, duration: 0.8 }, '+=2')
+                .to('#verseTrans', { opacity: 1, y: -5, duration: 1.5, ease: 'power2.out' }, '-=0.3')
+                .to('#verseSource', { opacity: 1, duration: 0.8 }, '-=0.5')
+                .to('#scene-verse', { opacity: 0, duration: 1.2 }, '+=4.5')
+
+            // === SCENE 3: SVG Mandala (14–22s) ===
+            introTimeline
+                .set('#scene-mandala', { opacity: 1 })
+                .call(() => {
+                    updateDots(3);
+                    playBellChime(440, 0);
+                })
+                // Draw rings
+                .to('.ring-outer', { strokeDashoffset: 0, opacity: 1, duration: 1.8, ease: 'power2.out' })
+                .to('.ring-mid', { strokeDashoffset: 0, opacity: 1, duration: 1.5, ease: 'power2.out' }, '-=1.3')
+                .to('.ring-inner', { strokeDashoffset: 0, opacity: 1, duration: 1.2, ease: 'power2.out' }, '-=1')
+                .to('.ring-core', { strokeDashoffset: 0, opacity: 1, duration: 1, ease: 'power2.out' }, '-=0.8')
+                // Draw petals
+                .to('.petal', {
+                    strokeDashoffset: 0, opacity: 0.7,
+                    duration: 1, stagger: 0.06, ease: 'power2.out'
+                }, '-=0.5')
+                // Center ignition + flare
+                .to('#mandalaGlow', { opacity: 1, scale: 3, duration: 0.6 }, '-=0.2')
+                .call(() => {
+                    flareActive = true;
+                    gsap.to({ v: 0 }, {
+                        v: 1, duration: 0.4,
+                        onUpdate: function () { flareIntensity = this.targets()[0].v; },
+                        onComplete: () => {
+                            gsap.to({ v: 1 }, {
+                                v: 0, duration: 1.5,
+                                onUpdate: function () { flareIntensity = this.targets()[0].v; },
+                                onComplete: () => { flareActive = false; }
+                            });
+                        }
+                    });
+                    playImpact();
+                    playBellChime(1046.5, 100);
+                })
+                .to('#mandalaLabel', { opacity: 1, y: -10, duration: 1, ease: 'power2.out' }, '-=0.5')
+                .to('#scene-mandala', { opacity: 0, duration: 1 }, '+=3.5')
+
+            // === SCENE 4: Title (22–30s) ===
+            introTimeline
+                .set('#scene-title', { opacity: 1 })
+                .call(() => {
+                    updateDots(4);
+                    playImpact();
+                })
+                // Shockwave
+                .to('#shockwave1', { width: '120vmax', height: '120vmax', opacity: 0.6, duration: 0.1 })
+                .to('#shockwave1', { width: '250vmax', height: '250vmax', opacity: 0, duration: 1.2, ease: 'power2.out' })
+                .to('#shockwave2', { width: '80vmax', height: '80vmax', opacity: 0.4, duration: 0.1 }, '-=1.2')
+                .to('#shockwave2', { width: '200vmax', height: '200vmax', opacity: 0, duration: 1, ease: 'power2.out' }, '-=1.1')
+                // Flash
+                .to('#flashOverlay', { opacity: 0.7, duration: 0.1 }, '-=1.3')
+                .to('#flashOverlay', { opacity: 0, duration: 0.8 }, '-=1.1')
+                // OM reveal
+                .from('#titleOm', { scale: 3.5, duration: 1.5, ease: 'power3.out' })
+                .to('#titleOm', { opacity: 1, duration: 0.8 }, '<')
+                .call(() => {
+                    playBellChime(523.25, 0);
+                    playBellChime(659.25, 200);
+                    playBellChime(783.99, 400);
+                })
+                // Title text
+                .to('#titleMain', { opacity: 1, duration: 1.5, ease: 'power2.out' }, '-=0.5')
+                .from('#titleMain', { letterSpacing: '1em', duration: 1.5, ease: 'power2.out' }, '<')
+                .to('#titleDivider', { width: 120, duration: 0.8 }, '-=0.5')
+                .to('#titleSub', { opacity: 1, duration: 1, ease: 'power2.out' }, '-=0.3')
+                .to('#scene-title', { opacity: 0, duration: 1.2 }, '+=4')
+
+            // === SCENE 5: Press Start (30s+) ===
+            introTimeline
+                .set('#scene-start', { opacity: 1 })
+                .call(() => updateDots(5))
+                .to('#startGlow', { opacity: 1, duration: 1 })
+                .to('#startPrompt', { opacity: 1, duration: 1 }, '-=0.5');
+        }
+
+        // ========================================
+        // CONTROLS
+        // ========================================
+        function skipIntro() {
+            if (introTimeline) introTimeline.progress(1);
+        }
+
+        document.addEventListener('keydown', () => {
+            if (currentScene === 5) {
+                alert('Game would start here!');
+            }
+            // Enable audio on first interaction
+            if (!audioCtx) {
+                initAudio();
+                audioEnabled = true;
+                document.getElementById('soundBtn').textContent = '🔊';
+                playDrone();
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('skip-btn') || e.target.classList.contains('sound-btn')) return;
+            if (currentScene === 5) {
+                alert('Game would start here!');
+            }
+            // Enable audio on first interaction
+            if (!audioCtx) {
+                initAudio();
+                audioEnabled = true;
+                document.getElementById('soundBtn').textContent = '🔊';
+                playDrone();
+            }
+        });
+
+        // Initialize
+        createIntroSequence();
+    </script>
+</body>
+
+</html>

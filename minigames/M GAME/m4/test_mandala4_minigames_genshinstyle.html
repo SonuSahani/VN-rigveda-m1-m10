@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandala 4: Vāmadeva's Crafted Wonders</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="all_minigames.css">
+    <style>
+        body {
+            background: #1a1a1d;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #ffab40;
+            font-size: 2.5rem;
+            text-shadow: 0 0 20px rgba(255, 171, 64, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            color: #bdbdbd;
+            margin-bottom: 40px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .card.craft {
+            border-color: #ffab40;
+        }
+
+        .card.run {
+            border-color: #69f0ae;
+        }
+
+        .card.wind {
+            border-color: #40c4ff;
+        }
+
+        .card h3 {
+            font-family: 'Cinzel', serif;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🛠️ Mandala 4: Crafted Wonders</h1>
+    <p class="subtitle">Vāmadeva's Genshin-Style Trials</p>
+    <div class="game-grid">
+        <div class="card craft" onclick="Mandala4Games.rbhusCraft.start()">
+            <h3>🛠️ Rbhus Eternal Craft</h3>
+            <p>Chariot Assembly Rhythm</p>
+            <span class="tag">Rhythm</span>
+        </div>
+        <div class="card run" onclick="Mandala4Games.twinDash.start()">
+            <h3>🩹 Ashvins' Twin Dash</h3>
+            <p>Duo Runner Rescue</p>
+            <span class="tag">Action</span>
+        </div>
+        <div class="card wind" onclick="Mandala4Games.windsong.start()">
+            <h3>🌪️ Vayu's Windsong</h3>
+            <p>Current Connection</p>
+            <span class="tag">Puzzle</span>
+        </div>
+        <div class="card craft" onclick="Mandala4Games.dawnShatter.start()">
+            <h3>🌅 Usas Dawn Shatter</h3>
+            <p>Crystal Breaking</p>
+            <span class="tag">Clicker</span>
+        </div>
+        <div class="card wind" onclick="Mandala4Games.runeInvoke.start()">
+            <h3>🔮 Brhaspati's Rune Invocation</h3>
+            <p>Symbol Alignment</p>
+            <span class="tag">Puzzle</span>
+        </div>
+    </div>
+    <script src="all_minigames.js"></script>
+    <script>
+        var MandalaHUD = {
+            fitToScreen: function () {
+                const hud = document.querySelector('.vn-game-hud');
+                if (!hud) return;
+                const scale = Math.min(window.innerWidth / 960, window.innerHeight / 600) * 0.9;
+                hud.style.transform = `scale(${scale})`;
+            }
+        };
+        window.onresize = MandalaHUD.fitToScreen;
+    </script>
+</body>
+
+</html>

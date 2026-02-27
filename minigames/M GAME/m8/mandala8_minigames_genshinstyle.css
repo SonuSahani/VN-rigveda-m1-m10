@@ -1,0 +1,375 @@
+/**
+ * Mandala 8 Genshin-Style Mini-Games CSS
+ * Theme: Kaṇva-Āṅgirasa Valor
+ */
+
+/* ===== HUD OVERRIDES ===== */
+.vn-game-hud.prosody-theme {
+    background: linear-gradient(135deg, #4a148c 0%, #000 100%);
+    border: 2px solid #d1c4e9;
+    box-shadow: 0 0 50px rgba(209, 196, 233, 0.3);
+}
+
+.vn-game-hud.clash-theme {
+    background: linear-gradient(135deg, #3e2723 0%, #b71c1c 100%);
+    border: 2px solid #ff5252;
+    box-shadow: 0 0 50px rgba(255, 82, 82, 0.4);
+}
+
+.vn-game-hud.valk-theme {
+    background: linear-gradient(135deg, #004d40 0%, #00695c 100%);
+    border: 2px solid #a7ffeb;
+}
+
+.vn-game-hud.parade-theme {
+    background: linear-gradient(135deg, #f57f17 0%, #bf360c 100%);
+    border: 4px double #ffd700;
+}
+
+.vn-game-hud.echo-theme {
+    background: linear-gradient(135deg, #0d47a1 0%, #000 100%);
+    border: 2px solid #4fc3f7;
+}
+
+/* ===== SHARED ===== */
+.no-padding {
+    padding: 0 !important;
+}
+
+/* ===== GAME 1: PROSODY SYMPHONY ===== */
+.symphony-stage {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(90deg, #1a1a1a 0%, #333 100%);
+    position: relative;
+    overflow: hidden;
+    border-top: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+}
+
+.conductor-line {
+    position: absolute;
+    left: 20%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #d1c4e9;
+    box-shadow: 0 0 20px #d1c4e9;
+    z-index: 10;
+}
+
+.conductor-line.pulse {
+    background: #fff;
+    width: 10px;
+    transform: translateX(-3px);
+    transition: all 0.1s;
+}
+
+.note-stream {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.music-note {
+    position: absolute;
+    top: 40%;
+    font-size: 3rem;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.music-note.hit {
+    transform: scale(1.5) rotate(20deg);
+    opacity: 0;
+    color: #ffd700;
+}
+
+.music-note.missed {
+    opacity: 0.5;
+    color: #f00;
+}
+
+.resonance {
+    font-size: 1.5rem;
+    margin-top: 10px;
+    color: #d1c4e9;
+    font-family: 'Cinzel', serif;
+}
+
+/* ===== GAME 2: HEROIC CLASH ===== */
+.clash-arena {
+    width: 100%;
+    height: 300px;
+    background: rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #555;
+    cursor: crosshair;
+}
+
+.hero {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    transition: all 0.3s;
+    z-index: 10;
+}
+
+.hero.agni {
+    filter: drop-shadow(0 0 20px #ff5722);
+}
+
+.hero.indra {
+    filter: drop-shadow(0 0 20px #ffeb3b);
+}
+
+.hero.brhaspati {
+    filter: drop-shadow(0 0 20px #e040fb);
+}
+
+.clash-enemy {
+    position: absolute;
+    font-size: 3rem;
+    transition: transform 0.2s;
+}
+
+.clash-enemy.die {
+    transform: scale(1.5);
+    opacity: 0;
+    filter: contrast(200%);
+}
+
+.clash-enemy.shake {
+    animation: shake 0.2s;
+}
+
+.clash-ui {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    align-items: center;
+}
+
+.god-select {
+    display: flex;
+    gap: 10px;
+}
+
+.g-icon {
+    padding: 10px;
+    border: 1px solid #777;
+    background: #222;
+    cursor: pointer;
+}
+
+.g-icon.active {
+    border-color: #ffd700;
+    background: #444;
+    box-shadow: 0 0 10px #ffd700;
+}
+
+.hit-fx {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(white, transparent);
+    border-radius: 50%;
+    animation: explode 0.3s forwards;
+    pointer-events: none;
+}
+
+@keyframes explode {
+    to {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* ===== GAME 3: VALKHILYA FLIGHT ===== */
+.sky-riddle-field {
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(180deg, #e0f2f1 0%, #80cbc4 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.riddle-text {
+    position: absolute;
+    top: 10px;
+    width: 100%;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    color: #004d40;
+    padding: 0 20px;
+    text-shadow: 0 0 5px #fff;
+}
+
+.valk-player {
+    position: absolute;
+    top: 10%;
+    font-size: 3rem;
+    transform: translateX(-50%);
+    z-index: 10;
+    transition: left 0.1s linear;
+}
+
+.option-row {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.riddle-opt {
+    position: absolute;
+    top: 90%;
+    width: 33%;
+    text-align: center;
+    font-size: 2.5rem;
+    transition: top 0.1s linear;
+}
+
+.riddle-opt:nth-child(1) {
+    left: 0%;
+}
+
+.riddle-opt:nth-child(2) {
+    left: 33%;
+}
+
+.riddle-opt:nth-child(3) {
+    left: 66%;
+}
+
+/* ===== GAME 4: VICTORY PARADE ===== */
+.parade-road {
+    width: 100%;
+    height: 200px;
+    background: #5d4037;
+    border-top: 5px dashed #ffa000;
+    border-bottom: 5px dashed #ffa000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.parade-group {
+    font-size: 4rem;
+    transition: transform 0.1s;
+}
+
+.parade-group.shake {
+    animation: shake 0.2s;
+    filter: grayscale(1);
+}
+
+.step-indicator {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    font-size: 3rem;
+    margin-top: 20px;
+}
+
+.arrow-l,
+.arrow-r {
+    opacity: 0.3;
+    transition: all 0.2s;
+}
+
+.arrow-l.active,
+.arrow-r.active {
+    opacity: 1;
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 10px #ffd700);
+}
+
+.flower {
+    position: absolute;
+    animation: fall 1s forwards;
+}
+
+@keyframes fall {
+    to {
+        top: 100%;
+        opacity: 0;
+        transform: rotate(180deg);
+    }
+}
+
+/* ===== GAME 5: VALOR RELAY ===== */
+.echo-field {
+    width: 250px;
+    height: 250px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.echo-core {
+    width: 60px;
+    height: 60px;
+    background: #0d47a1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    z-index: 10;
+    box-shadow: 0 0 20px #4fc3f7;
+    cursor: pointer;
+}
+
+.echo-ring {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(2);
+}
+
+.echo-ring.animating {
+    animation: shrinkRing 1.5s linear infinite;
+}
+
+@keyframes shrinkRing {
+    0% {
+        transform: scale(2);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+        border-color: #0d47a1;
+    }
+}
+
+.echo-ripple {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 2px solid #4fc3f7;
+    border-radius: 50%;
+    animation: rippleOut 0.5s ease-out;
+}
+
+@keyframes rippleOut {
+    to {
+        transform: scale(3);
+        opacity: 0;
+    }
+}

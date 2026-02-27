@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandala 6: Bharadvaja's Prosperity</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="all_minigames.css">
+    <style>
+        body {
+            background: #1b5e20;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #66bb6a;
+            font-size: 2.5rem;
+            text-shadow: 0 0 20px rgba(102, 187, 106, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            color: #c8e6c9;
+            margin-bottom: 40px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .card.nature {
+            border-color: #66bb6a;
+        }
+
+        .card.fire {
+            border-color: #ff7043;
+        }
+
+        .card.hero {
+            border-color: #ffa726;
+        }
+
+        .card h3 {
+            font-family: 'Cinzel', serif;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🐐 Mandala 6: Path to Prosperity</h1>
+    <p class="subtitle">Bharadvaja's Genshin-Style Trials</p>
+    <div class="game-grid">
+        <div class="card nature" onclick="Mandala6Games.pusanTrails.start()">
+            <h3>🐐 Pusan's Golden Trails</h3>
+            <p>Glowing Path Maze</p>
+            <span class="tag">Maze</span>
+        </div>
+        <div class="card hero" onclick="Mandala6Games.swiftRescue.start()">
+            <h3>🚑 Ashvins' Swift Rescues</h3>
+            <p>Timed Dash Heals</p>
+            <span class="tag">Action</span>
+        </div>
+        <div class="card fire" onclick="Mandala6Games.hearthForge.start()">
+            <h3>🔥 Bharadvaja's Hearth Forge</h3>
+            <p>Flame Control Balance</p>
+            <span class="tag">Skill</span>
+        </div>
+        <div class="card nature" onclick="Mandala6Games.usasPursuit.start()">
+            <h3>🌅 Usas' Horizon Pursuit</h3>
+            <p>Ray Catching Chase</p>
+            <span class="tag">Racer</span>
+        </div>
+        <div class="card hero" onclick="Mandala6Games.indraHerds.start()">
+            <h3>🐄 Indra's Sacred Herds</h3>
+            <p>Demon Smite Defense</p>
+            <span class="tag">Clicker</span>
+        </div>
+    </div>
+    <script src="all_minigames.js"></script>
+    <script>
+        var MandalaHUD = {
+            fitToScreen: function () {
+                const hud = document.querySelector('.vn-game-hud');
+                if (!hud) return;
+                const scale = Math.min(window.innerWidth / 960, window.innerHeight / 600) * 0.9;
+                hud.style.transform = `scale(${scale})`;
+            }
+        };
+        window.onresize = MandalaHUD.fitToScreen;
+    </script>
+</body>
+
+</html>

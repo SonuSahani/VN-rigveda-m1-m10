@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rigveda — Scenic Views</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #000;
+            overflow: hidden;
+            color: var(--text);
+            cursor: none;
+        }
+
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: left 0.08s, top 0.08s;
+            mix-blend-mode: screen;
+        }
+
+        .cursor::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse, transparent 50%, rgba(0, 0, 0, 0.5) 100%);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .film-grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 11;
+            pointer-events: none;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .scene-info {
+            position: fixed;
+            bottom: clamp(15px, 3vh, 30px);
+            left: clamp(15px, 2vw, 30px);
+            z-index: 20;
+            background: rgba(0, 0, 0, 0.7);
+            padding: clamp(12px, 2vh, 20px) clamp(16px, 2vw, 30px);
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .scene-info h2 {
+            color: var(--gold);
+            font-size: clamp(16px, min(2.5vw, 3.5vh), 24px);
+            margin-bottom: 6px;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .scene-info p {
+            font-size: clamp(10px, min(1.3vw, 1.8vh), 14px);
+            color: rgba(236, 229, 216, 0.6);
+        }
+
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .btn {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--text);
+            padding: 10px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: clamp(10px, 1.1vw, 12px);
+            transition: all 0.3s;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .btn:hover {
+            background: rgba(212, 175, 55, 0.15);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn.active {
+            background: rgba(212, 175, 55, 0.25);
+            border-color: var(--gold);
+        }
+
+        .sound-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 20;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold);
+            padding: 10px 16px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor" id="cursor"></div>
+    <canvas id="canvas"></canvas>
+    <div class="vignette"></div>
+    <div class="film-grain"></div>
+
+    <div class="scene-info">
+        <h2 id="sceneName">Divine Mountains</h2>
+        <p id="sceneDesc">The sacred peaks where gods reside</p>
+    </div>
+
+    <div class="controls">
+        <button class="btn active" onclick="setScene('mountains',this)">🏔️ Mountains</button>
+        <button class="btn" onclick="setScene('temple',this)">🛕 Temple</button>
+        <button class="btn" onclick="setScene('river',this)">🌊 Sacred River</button>
+        <button class="btn" onclick="setScene('night',this)">🌌 Night Sky</button>
+        <button class="btn" onclick="setScene('dawn',this)">🌅 Dawn</button>
+    </div>
+
+    <button class="sound-btn" id="soundBtn" onclick="toggleSound()">🔇</button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        // Audio
+        let audioCtx, audioEnabled = false, masterGain, activeDrone = null;
+        function initAudio() { if (audioCtx) return; audioCtx = new (window.AudioContext || window.webkitAudioContext)(); masterGain = audioCtx.createGain(); masterGain.gain.value = 0.15; masterGain.connect(audioCtx.destination); }
+        function playDrone(base) {
+            if (!audioCtx || !audioEnabled) return;
+            if (activeDrone) { activeDrone.forEach(o => { try { o.g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1); o.o.stop(audioCtx.currentTime + 1.5); } catch (e) { } }); }
+            activeDrone = [];
+            [base, base * 1.5, base * 2].forEach((f, i) => {
+                const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                o.type = i === 0 ? 'triangle' : 'sine'; o.frequency.value = f;
+                g.gain.setValueAtTime(0, audioCtx.currentTime); g.gain.linearRampToValueAtTime(0.06 / (i + 1), audioCtx.currentTime + 2);
+                o.connect(g); g.connect(masterGain); o.start();
+                activeDrone.push({ o, g });
+            });
+        }
+        function playChime(freq) {
+            if (!audioCtx || !audioEnabled) return;
+            const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+            o.type = 'sine'; o.frequency.value = freq;
+            g.gain.setValueAtTime(0.1, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 2);
+            o.connect(g); g.connect(masterGain); o.start(); o.stop(audioCtx.currentTime + 2.5);
+        }
+        function toggleSound() { initAudio(); audioEnabled = !audioEnabled; document.getElementById('soundBtn').textContent = audioEnabled ? '🔊' : '🔇'; if (audioEnabled) { audioCtx.resume(); playDrone(scenes[currentScene].drone); } }
+
+        // Cursor
+        document.addEventListener('mousemove', e => { const c = document.getElementById('cursor'); c.style.left = e.clientX + 'px'; c.style.top = e.clientY + 'px'; });
+
+        // Three.js
+        let scene, camera, renderer, currentScene = 'mountains';
+
+        const scenes = {
+            mountains: { name: 'Divine Mountains', desc: 'The sacred peaks where gods reside', sky: 0x1a2040, fog: 0x2a3050, drone: 65.41 },
+            temple: { name: 'Sacred Temple', desc: 'Ancient halls of worship and wisdom', sky: 0x2a1a10, fog: 0x3a2a20, drone: 98.0 },
+            river: { name: 'Sacred River', desc: 'Waters that cleanse the soul', sky: 0x102030, fog: 0x203040, drone: 73.42 },
+            night: { name: 'Cosmic Night', desc: 'Stars sing the eternal hymns', sky: 0x020208, fog: 0x050510, drone: 55.0 },
+            dawn: { name: 'Divine Dawn', desc: 'Ushas awakens the world', sky: 0x3a2020, fog: 0x4a3030, drone: 82.41 }
+        };
+
+        function init() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 1, 5000);
+            camera.position.set(0, 100, 400);
+            camera.lookAt(0, 50, 0);
+
+            renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('canvas'), antialias: true });
+            renderer.setSize(innerWidth, innerHeight);
+            renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 0.8;
+
+            createScene();
+            animate();
+        }
+
+        function createScene() {
+            // Clear except lights
+            while (scene.children.length) scene.remove(scene.children[0]);
+
+            const s = scenes[currentScene];
+            scene.background = new THREE.Color(s.sky);
+            scene.fog = new THREE.FogExp2(s.fog, 0.0015);
+
+            // Ground
+            const ground = new THREE.Mesh(
+                new THREE.PlaneGeometry(4000, 4000, 64, 64),
+                new THREE.MeshStandardMaterial({ color: 0x1a1a25, roughness: 0.9, metalness: 0.1 })
+            );
+            ground.rotation.x = -Math.PI / 2; ground.position.y = -20;
+
+            // Add ground displacement for terrain
+            const gPos = ground.geometry.attributes.position.array;
+            for (let i = 0; i < gPos.length; i += 3) {
+                if (currentScene === 'river' && Math.abs(gPos[i]) < 200) {
+                    gPos[i + 2] = -15; // River channel
+                } else {
+                    gPos[i + 2] = (Math.random() - 0.5) * 15;
+                }
+            }
+            ground.geometry.attributes.position.needsUpdate = true;
+            scene.add(ground);
+
+            // Mountains (all scenes get some mountain silhouettes)
+            const mountainCount = currentScene === 'night' ? 5 : 10;
+            for (let i = 0; i < mountainCount; i++) {
+                const h = 120 + Math.random() * 250;
+                const mountain = new THREE.Mesh(
+                    new THREE.ConeGeometry(60 + Math.random() * 80, h, 6),
+                    new THREE.MeshStandardMaterial({
+                        color: currentScene === 'dawn' ? 0x3a2a35 : 0x2a2a40,
+                        flatShading: true, roughness: 0.85
+                    })
+                );
+                mountain.position.set((Math.random() - 0.5) * 2000, h / 2 - 20, -400 - Math.random() * 1000);
+                scene.add(mountain);
+
+                // Snow/glow caps
+                const capColor = currentScene === 'dawn' ? 0xffddaa : 0xeeeeff;
+                const snow = new THREE.Mesh(
+                    new THREE.ConeGeometry(25 + Math.random() * 10, 35, 6),
+                    new THREE.MeshStandardMaterial({ color: capColor, emissive: capColor, emissiveIntensity: currentScene === 'dawn' ? 0.3 : 0.05 })
+                );
+                snow.position.y = h / 2 - 20;
+                mountain.add(snow);
+            }
+
+            // Water plane for river scene
+            if (currentScene === 'river') {
+                const water = new THREE.Mesh(
+                    new THREE.PlaneGeometry(400, 4000, 32, 128),
+                    new THREE.MeshStandardMaterial({ color: 0x1a3050, roughness: 0.3, metalness: 0.7, transparent: true, opacity: 0.8 })
+                );
+                water.rotation.x = -Math.PI / 2; water.position.y = -12;
+                water.name = 'water';
+                scene.add(water);
+            }
+
+            // Particles / Stars
+            const pGeo = new THREE.BufferGeometry();
+            const pCount = currentScene === 'night' ? 4000 : 2000;
+            const positions = new Float32Array(pCount * 3);
+            for (let i = 0; i < pCount * 3; i += 3) {
+                positions[i] = (Math.random() - 0.5) * 3000;
+                positions[i + 1] = Math.random() * (currentScene === 'night' ? 800 : 400);
+                positions[i + 2] = (Math.random() - 0.5) * 3000;
+            }
+            pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            const pMat = new THREE.PointsMaterial({
+                color: currentScene === 'night' ? 0xffffff : 0xd4af37,
+                size: currentScene === 'night' ? 1.5 : 2,
+                transparent: true, opacity: currentScene === 'night' ? 0.8 : 0.5
+            });
+            const pts = new THREE.Points(pGeo, pMat);
+            pts.name = 'stars';
+            scene.add(pts);
+
+            // Lights
+            scene.add(new THREE.AmbientLight(0x404060, 0.4));
+
+            const sunColors = { mountains: 0xffaa55, temple: 0xff8833, river: 0x88aacc, night: 0x3344aa, dawn: 0xff6633 };
+            const sun = new THREE.DirectionalLight(sunColors[currentScene] || 0xffaa55, currentScene === 'night' ? 0.3 : 1.2);
+            sun.position.set(currentScene === 'dawn' ? 500 : 100, 200, currentScene === 'dawn' ? 0 : -100);
+            scene.add(sun);
+
+            // God rays (volumetric light cone)
+            if (currentScene === 'temple' || currentScene === 'dawn') {
+                const rayGeo = new THREE.CylinderGeometry(5, 200, 500, 8, 1, true);
+                const rayMat = new THREE.MeshBasicMaterial({
+                    color: currentScene === 'dawn' ? 0xff8844 : 0xd4af37,
+                    transparent: true, opacity: 0.06, side: THREE.DoubleSide
+                });
+                const rays = new THREE.Mesh(rayGeo, rayMat);
+                rays.position.set(currentScene === 'dawn' ? 300 : 0, 200, currentScene === 'dawn' ? -200 : -300);
+                rays.rotation.z = 0.2; rays.name = 'godrays';
+                scene.add(rays);
+            }
+
+            // Temple structure
+            if (currentScene === 'temple') {
+                for (let i = 0; i < 6; i++) {
+                    const pillar = new THREE.Mesh(
+                        new THREE.CylinderGeometry(8, 10, 200, 8),
+                        new THREE.MeshStandardMaterial({ color: 0x3a3040, roughness: 0.7 })
+                    );
+                    pillar.position.set(-100 + i * 40, 80, -200);
+                    scene.add(pillar);
+                }
+            }
+
+            // Update UI
+            document.getElementById('sceneName').textContent = s.name;
+            document.getElementById('sceneDesc').textContent = s.desc;
+        }
+
+        function setScene(name, btn) {
+            document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            gsap.to('#canvas', {
+                opacity: 0, duration: 0.4, onComplete: () => {
+                    currentScene = name; createScene();
+                    gsap.to('#canvas', { opacity: 1, duration: 0.6 });
+                }
+            });
+
+            if (audioEnabled) { playChime(440); playDrone(scenes[name].drone); }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const t = Date.now() * 0.0001;
+            camera.position.x = Math.sin(t) * 60;
+            camera.lookAt(0, 50, -200);
+
+            // Animate water
+            const water = scene.getObjectByName('water');
+            if (water) {
+                const wPos = water.geometry.attributes.position.array;
+                const time = Date.now() * 0.001;
+                for (let i = 0; i < wPos.length; i += 3) {
+                    wPos[i + 1] = Math.sin(wPos[i] * 0.01 + time) * 2 + Math.sin(wPos[i + 2] * 0.005 + time * 0.7) * 1.5;
+                }
+                water.geometry.attributes.position.needsUpdate = true;
+            }
+
+            // Rotate stars slowly
+            const stars = scene.getObjectByName('stars');
+            if (stars) stars.rotation.y += 0.00003;
+
+            // Pulse god rays
+            const godrays = scene.getObjectByName('godrays');
+            if (godrays) godrays.material.opacity = 0.04 + Math.sin(Date.now() * 0.001) * 0.02;
+
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            camera.aspect = innerWidth / innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(innerWidth, innerHeight);
+        });
+
+        init();
+    </script>
+</body>
+
+</html>

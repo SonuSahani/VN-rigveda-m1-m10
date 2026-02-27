@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divine Effects Overlay - Rigveda VN</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BA;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        /* ========================================
+           EFFECTS CONTAINER
+           ======================================== */
+        .effects-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        /* ========================================
+           CONTROL PANEL
+           ======================================== */
+        .control-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid var(--gold);
+            backdrop-filter: blur(10px);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .control-section {
+            margin-bottom: 15px;
+        }
+
+        .control-section h3 {
+            color: var(--gold);
+            font-size: 14px;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .control-btn {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(139, 115, 85, 0.2));
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: var(--gold-light);
+            padding: 10px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-btn:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.4), rgba(139, 115, 85, 0.4));
+            transform: translateX(-3px);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .control-btn.active {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.6), rgba(139, 115, 85, 0.6));
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-icon {
+            font-size: 16px;
+        }
+
+        .stop-btn {
+            background: linear-gradient(135deg, rgba(255, 50, 50, 0.3), rgba(150, 30, 30, 0.3));
+            border-color: #ff5555;
+            color: #ffaaaa;
+            margin-top: 10px;
+        }
+
+        .stop-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 50, 50, 0.5), rgba(150, 30, 30, 0.5));
+        }
+
+        /* ========================================
+           INFO PANEL
+           ======================================== */
+        .info-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 200;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            backdrop-filter: blur(10px);
+            max-width: 400px;
+        }
+
+        .info-panel h2 {
+            color: var(--gold);
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .info-panel p {
+            color: rgba(236, 229, 216, 0.8);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .deity-name {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* ========================================
+           RAIN EFFECT
+           ======================================== */
+        .rain-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+        }
+
+        .rain-drop {
+            position: absolute;
+            width: 2px;
+            height: 20px;
+            background: linear-gradient(to bottom, transparent, rgba(174, 194, 224, 0.6), rgba(174, 194, 224, 0.3));
+            animation: rainFall linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes rainFall {
+            0% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        .rain-splash {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, rgba(100, 149, 237, 0.2), transparent);
+            display: none;
+        }
+
+        /* ========================================
+           LIGHTNING EFFECT
+           ======================================== */
+        .lightning-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            opacity: 0;
+            display: none;
+            pointer-events: none;
+        }
+
+        .lightning-bolt {
+            position: absolute;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom,
+                    rgba(255, 255, 255, 1),
+                    rgba(200, 200, 255, 0.9),
+                    rgba(150, 150, 255, 0.7),
+                    transparent);
+            filter: blur(1px);
+            display: none;
+            box-shadow:
+                0 0 10px 5px rgba(255, 255, 255, 0.8),
+                0 0 30px 10px rgba(150, 150, 255, 0.6),
+                0 0 60px 20px rgba(100, 100, 255, 0.4);
+        }
+
+        @keyframes thunderShake {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            10% {
+                transform: translate(-5px, -3px);
+            }
+
+            20% {
+                transform: translate(5px, 2px);
+            }
+
+            30% {
+                transform: translate(-3px, 4px);
+            }
+
+            40% {
+                transform: translate(3px, -2px);
+            }
+
+            50% {
+                transform: translate(-2px, 3px);
+            }
+
+            60% {
+                transform: translate(4px, -4px);
+            }
+
+            70% {
+                transform: translate(-4px, 2px);
+            }
+
+            80% {
+                transform: translate(2px, -3px);
+            }
+
+            90% {
+                transform: translate(-3px, 4px);
+            }
+        }
+
+        .thunder-shake {
+            animation: thunderShake 0.5s ease-in-out;
+        }
+
+        /* ========================================
+           FIRE / AGNI EFFECT
+           ======================================== */
+        .fire-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            display: none;
+            overflow: hidden;
+        }
+
+        .fire-particle {
+            position: absolute;
+            bottom: -20px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: fireRise ease-out infinite;
+        }
+
+        @keyframes fireRise {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-400px) scale(0.2);
+                opacity: 0;
+            }
+        }
+
+        .fire-glow {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: radial-gradient(ellipse at bottom,
+                    rgba(255, 100, 0, 0.4) 0%,
+                    rgba(255, 50, 0, 0.2) 40%,
+                    transparent 70%);
+            display: none;
+            animation: fireGlowPulse 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes fireGlowPulse {
+            0% {
+                opacity: 0.6;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* ========================================
+           WIND / VAYU EFFECT
+           ======================================== */
+        .wind-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            overflow: hidden;
+        }
+
+        .wind-streak {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(to right,
+                    transparent,
+                    rgba(200, 220, 255, 0.4),
+                    rgba(200, 220, 255, 0.6),
+                    rgba(200, 220, 255, 0.4),
+                    transparent);
+            animation: windBlow linear infinite;
+        }
+
+        @keyframes windBlow {
+            0% {
+                transform: translateX(-200px) rotate(-2deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            80% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateX(calc(100vw + 200px)) rotate(2deg);
+                opacity: 0;
+            }
+        }
+
+        .wind-leaves {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: linear-gradient(135deg, #228B22, #32CD32);
+            border-radius: 0 50% 50% 50%;
+            animation: leafBlow ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes leafBlow {
+            0% {
+                transform: translateX(-50px) translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: translateX(50vw) translateY(-100px) rotate(360deg);
+            }
+
+            90% {
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: translateX(110vw) translateY(50px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========================================
+           SUN RAYS / SURYA EFFECT
+           ======================================== */
+        .sun-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            overflow: hidden;
+        }
+
+        .sun-orb {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle,
+                    rgba(255, 230, 150, 1) 0%,
+                    rgba(255, 200, 100, 0.8) 30%,
+                    rgba(255, 150, 50, 0.4) 60%,
+                    transparent 80%);
+            border-radius: 50%;
+            animation: sunPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes sunPulse {
+
+            0%,
+            100% {
+                transform: translateX(-50%) scale(1);
+            }
+
+            50% {
+                transform: translateX(-50%) scale(1.1);
+            }
+        }
+
+        .sun-ray {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100vh;
+            background: linear-gradient(to bottom,
+                    rgba(255, 220, 100, 0.8),
+                    rgba(255, 200, 50, 0.4),
+                    transparent 70%);
+            transform-origin: top center;
+            animation: sunRayPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes sunRayPulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        /* ========================================
+           WATER / VARUNA EFFECT
+           ======================================== */
+        .water-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            overflow: hidden;
+        }
+
+        .water-wave {
+            position: absolute;
+            bottom: 0;
+            left: -50%;
+            width: 200%;
+            height: 100px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath fill='rgba(64,164,223,0.3)' d='M0,0 C150,90 350,0 500,50 C650,100 800,0 1000,80 C1150,120 1200,60 1200,60 L1200,120 L0,120 Z'/%3E%3C/svg%3E");
+            background-size: 600px 100%;
+            animation: waveFlow 4s linear infinite;
+        }
+
+        @keyframes waveFlow {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(600px);
+            }
+        }
+
+        .water-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%,
+                    rgba(200, 230, 255, 0.6),
+                    rgba(100, 180, 255, 0.3));
+            animation: bubbleRise ease-in infinite;
+        }
+
+        @keyframes bubbleRise {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: translateY(-100vh) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* ========================================
+           MOON / SOMA EFFECT
+           ======================================== */
+        .moon-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            overflow: hidden;
+        }
+
+        .moon-orb {
+            position: absolute;
+            top: 50px;
+            right: 100px;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 40% 40%,
+                    #f5f5dc 0%,
+                    #e8e8d0 50%,
+                    #d4d4c0 100%);
+            border-radius: 50%;
+            box-shadow:
+                0 0 50px 20px rgba(245, 245, 220, 0.4),
+                0 0 100px 40px rgba(245, 245, 220, 0.2),
+                inset -10px -10px 20px rgba(200, 200, 180, 0.3);
+            animation: moonGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes moonGlow {
+
+            0%,
+            100% {
+                box-shadow:
+                    0 0 50px 20px rgba(245, 245, 220, 0.4),
+                    0 0 100px 40px rgba(245, 245, 220, 0.2);
+            }
+
+            50% {
+                box-shadow:
+                    0 0 70px 30px rgba(245, 245, 220, 0.5),
+                    0 0 140px 60px rgba(245, 245, 220, 0.3);
+            }
+        }
+
+        .moon-star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: starTwinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes starTwinkle {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+
+        .moon-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at top right,
+                    rgba(200, 200, 255, 0.15) 0%,
+                    transparent 50%);
+        }
+
+        /* ========================================
+           STORM / MARUTS EFFECT
+           ======================================== */
+        .storm-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            overflow: hidden;
+        }
+
+        .storm-cloud {
+            position: absolute;
+            top: -50px;
+            width: 300px;
+            height: 150px;
+            background: radial-gradient(ellipse at center,
+                    rgba(50, 50, 60, 0.9) 0%,
+                    rgba(30, 30, 40, 0.7) 50%,
+                    transparent 70%);
+            border-radius: 50%;
+            animation: stormCloudDrift 20s linear infinite;
+        }
+
+        @keyframes stormCloudDrift {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100vw);
+            }
+        }
+
+        .storm-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom,
+                    rgba(40, 40, 60, 0.6) 0%,
+                    rgba(30, 30, 50, 0.3) 50%,
+                    transparent 100%);
+        }
+
+        /* ========================================
+           DAWN / USHAS EFFECT
+           ======================================== */
+        .dawn-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            overflow: hidden;
+        }
+
+        .dawn-gradient {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to top,
+                    rgba(255, 100, 100, 0.4) 0%,
+                    rgba(255, 150, 100, 0.3) 30%,
+                    rgba(255, 200, 150, 0.2) 60%,
+                    transparent 100%);
+            animation: dawnRise 10s ease-out forwards;
+        }
+
+        @keyframes dawnRise {
+            0% {
+                opacity: 0;
+                height: 0%;
+            }
+
+            100% {
+                opacity: 1;
+                height: 60%;
+            }
+        }
+
+        .dawn-ray {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 60px;
+            height: 100%;
+            background: linear-gradient(to top,
+                    rgba(255, 200, 150, 0.6),
+                    rgba(255, 150, 100, 0.3),
+                    transparent 80%);
+            transform-origin: bottom center;
+            animation: dawnRaySpread 8s ease-out forwards;
+        }
+
+        @keyframes dawnRaySpread {
+            0% {
+                opacity: 0;
+                width: 10px;
+            }
+
+            100% {
+                opacity: 0.6;
+                width: 80px;
+            }
+        }
+
+        /* ========================================
+           DIVINE BLESSING EFFECT
+           ======================================== */
+        .blessing-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            overflow: hidden;
+        }
+
+        .blessing-light {
+            position: absolute;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 120vh;
+            background: linear-gradient(to bottom,
+                    rgba(255, 215, 100, 0.8) 0%,
+                    rgba(255, 200, 50, 0.4) 30%,
+                    rgba(255, 180, 0, 0.1) 70%,
+                    transparent 100%);
+            animation: blessingDescend 2s ease-out forwards;
+            clip-path: polygon(40% 0%, 60% 0%, 80% 100%, 20% 100%);
+        }
+
+        @keyframes blessingDescend {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-100%);
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.8;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .blessing-particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle,
+                    rgba(255, 215, 0, 1) 0%,
+                    rgba(255, 200, 0, 0.5) 50%,
+                    transparent 70%);
+            border-radius: 50%;
+            animation: blessingFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes blessingFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: translateY(-30px) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        /* ========================================
+           COSMIC / SPACE EFFECT
+           ======================================== */
+        .cosmic-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            overflow: hidden;
+            background: radial-gradient(ellipse at center,
+                    rgba(20, 10, 40, 0.8) 0%,
+                    rgba(10, 5, 30, 0.9) 50%,
+                    rgba(5, 0, 20, 0.95) 100%);
+        }
+
+        .cosmic-star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            animation: cosmicTwinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes cosmicTwinkle {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        .cosmic-nebula {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(ellipse at center,
+                    rgba(138, 43, 226, 0.3) 0%,
+                    rgba(75, 0, 130, 0.2) 40%,
+                    transparent 70%);
+            border-radius: 50%;
+            filter: blur(30px);
+            animation: nebulaFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes nebulaFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(50px, -30px) scale(1.1);
+            }
+
+            50% {
+                transform: translate(-30px, 50px) scale(0.9);
+            }
+
+            75% {
+                transform: translate(-50px, -20px) scale(1.05);
+            }
+        }
+
+        /* ========================================
+           EARTHQUAKE / SHAKTI EFFECT
+           ======================================== */
+        @keyframes earthquakeShake {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            10% {
+                transform: translate(-8px, -5px);
+            }
+
+            20% {
+                transform: translate(8px, 5px);
+            }
+
+            30% {
+                transform: translate(-6px, 6px);
+            }
+
+            40% {
+                transform: translate(6px, -6px);
+            }
+
+            50% {
+                transform: translate(-4px, 4px);
+            }
+
+            60% {
+                transform: translate(4px, -4px);
+            }
+
+            70% {
+                transform: translate(-2px, 2px);
+            }
+
+            80% {
+                transform: translate(2px, -2px);
+            }
+
+            90% {
+                transform: translate(-1px, 1px);
+            }
+        }
+
+        .earthquake-active {
+            animation: earthquakeShake 0.8s ease-in-out;
+        }
+
+        .earthquake-crack {
+            position: absolute;
+            bottom: 0;
+            width: 4px;
+            height: 0;
+            background: linear-gradient(to top,
+                    rgba(100, 50, 0, 0.9),
+                    rgba(150, 80, 20, 0.7),
+                    transparent);
+            animation: crackGrow 1s ease-out forwards;
+        }
+
+        @keyframes crackGrow {
+            0% {
+                height: 0;
+            }
+
+            100% {
+                height: 200px;
+            }
+        }
+
+        /* ========================================
+           ACTIVE EFFECT INDICATOR
+           ======================================== */
+        .active-effect-display {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 200;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 25px;
+            border-radius: 10px;
+            border: 1px solid var(--gold);
+            display: none;
+        }
+
+        .active-effect-display h3 {
+            color: var(--gold);
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .active-effect-display p {
+            color: var(--text);
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Effects Container -->
+    <div class="effects-container" id="effectsContainer">
+        <!-- Rain -->
+        <div class="rain-container" id="rainEffect"></div>
+        <div class="rain-splash" id="rainSplash"></div>
+
+        <!-- Lightning -->
+        <div class="lightning-overlay" id="lightningOverlay"></div>
+        <div class="lightning-bolt" id="lightningBolt"></div>
+
+        <!-- Fire -->
+        <div class="fire-container" id="fireEffect"></div>
+        <div class="fire-glow" id="fireGlow"></div>
+
+        <!-- Wind -->
+        <div class="wind-container" id="windEffect"></div>
+
+        <!-- Sun -->
+        <div class="sun-container" id="sunEffect"></div>
+
+        <!-- Water -->
+        <div class="water-container" id="waterEffect"></div>
+
+        <!-- Moon -->
+        <div class="moon-container" id="moonEffect"></div>
+
+        <!-- Storm -->
+        <div class="storm-container" id="stormEffect"></div>
+
+        <!-- Dawn -->
+        <div class="dawn-container" id="dawnEffect"></div>
+
+        <!-- Blessing -->
+        <div class="blessing-container" id="blessingEffect"></div>
+
+        <!-- Cosmic -->
+        <div class="cosmic-container" id="cosmicEffect"></div>
+    </div>
+
+    <!-- Active Effect Display -->
+    <div class="active-effect-display" id="activeEffectDisplay">
+        <h3 id="activeEffectName">Effect Name</h3>
+        <p id="activeEffectDeity">Associated Deity</p>
+    </div>
+
+    <!-- Control Panel -->
+    <div class="control-panel">
+        <div class="control-section">
+            <h3>Weather Effects</h3>
+            <button class="control-btn" onclick="toggleEffect('rain')">
+                <span class="btn-icon">🌧️</span> Rain (Parjanya)
+            </button>
+            <button class="control-btn" onclick="triggerLightning()">
+                <span class="btn-icon">⚡</span> Lightning (Indra)
+            </button>
+            <button class="control-btn" onclick="toggleEffect('storm')">
+                <span class="btn-icon">🌪️</span> Storm (Maruts)
+            </button>
+            <button class="control-btn" onclick="toggleEffect('wind')">
+                <span class="btn-icon">💨</span> Wind (Vayu)
+            </button>
+        </div>
+
+        <div class="control-section">
+            <h3>Elemental Effects</h3>
+            <button class="control-btn" onclick="toggleEffect('fire')">
+                <span class="btn-icon">🔥</span> Fire (Agni)
+            </button>
+            <button class="control-btn" onclick="toggleEffect('water')">
+                <span class="btn-icon">🌊</span> Water (Varuna)
+            </button>
+            <button class="control-btn" onclick="triggerEarthquake()">
+                <span class="btn-icon">🌍</span> Earthquake (Prithvi)
+            </button>
+        </div>
+
+        <div class="control-section">
+            <h3>Celestial Effects</h3>
+            <button class="control-btn" onclick="toggleEffect('sun')">
+                <span class="btn-icon">☀️</span> Sun Rays (Surya)
+            </button>
+            <button class="control-btn" onclick="toggleEffect('moon')">
+                <span class="btn-icon">🌙</span> Moonlight (Soma)
+            </button>
+            <button class="control-btn" onclick="toggleEffect('dawn')">
+                <span class="btn-icon">🌅</span> Dawn (Ushas)
+            </button>
+            <button class="control-btn" onclick="toggleEffect('cosmic')">
+                <span class="btn-icon">✨</span> Cosmic (Dyaus)
+            </button>
+        </div>
+
+        <div class="control-section">
+            <h3>Divine Effects</h3>
+            <button class="control-btn" onclick="triggerBlessing()">
+                <span class="btn-icon">🙏</span> Divine Blessing
+            </button>
+            <button class="control-btn" onclick="triggerThunderCombo()">
+                <span class="btn-icon">⛈️</span> Thunder Storm Combo
+            </button>
+        </div>
+
+        <button class="control-btn stop-btn" onclick="stopAllEffects()">
+            <span class="btn-icon">⏹️</span> Stop All Effects
+        </button>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="info-panel">
+        <h2>Divine Effects System</h2>
+        <p>
+            Each effect is associated with a Vedic deity from the Rigveda:
+            <br><br>
+            <span class="deity-name">Indra</span> - Thunder & Lightning<br>
+            <span class="deity-name">Agni</span> - Sacred Fire<br>
+            <span class="deity-name">Varuna</span> - Cosmic Waters<br>
+            <span class="deity-name">Vayu</span> - Divine Wind<br>
+            <span class="deity-name">Surya</span> - Sun God<br>
+            <span class="deity-name">Soma</span> - Moon God<br>
+            <span class="deity-name">Ushas</span> - Dawn Goddess<br>
+            <span class="deity-name">Maruts</span> - Storm Gods<br>
+            <span class="deity-name">Parjanya</span> - Rain God<br>
+        </p>
+    </div>
+
+    <script>
+        // Effect Management
+        const activeEffects = new Set();
+        const effectIntervals = {};
+
+        const effectInfo = {
+            rain: { name: 'Rain', deity: 'Parjanya - God of Rain' },
+            lightning: { name: 'Lightning', deity: 'Indra - King of Gods' },
+            fire: { name: 'Sacred Fire', deity: 'Agni - God of Fire' },
+            wind: { name: 'Divine Wind', deity: 'Vayu - God of Wind' },
+            sun: { name: 'Sun Rays', deity: 'Surya - Sun God' },
+            water: { name: 'Cosmic Waters', deity: 'Varuna - God of Waters' },
+            moon: { name: 'Moonlight', deity: 'Soma - Moon God' },
+            storm: { name: 'Storm', deity: 'Maruts - Storm Gods' },
+            dawn: { name: 'Dawn Light', deity: 'Ushas - Goddess of Dawn' },
+            blessing: { name: 'Divine Blessing', deity: 'All Devas' },
+            cosmic: { name: 'Cosmic View', deity: 'Dyaus Pita - Sky Father' },
+            earthquake: { name: 'Earthquake', deity: 'Prithvi - Earth Goddess' }
+        };
+
+        function showEffectInfo(effectKey) {
+            const display = document.getElementById('activeEffectDisplay');
+            const info = effectInfo[effectKey];
+            if (info) {
+                document.getElementById('activeEffectName').textContent = info.name;
+                document.getElementById('activeEffectDeity').textContent = info.deity;
+                display.style.display = 'block';
+            }
+        }
+
+        function hideEffectInfo() {
+            document.getElementById('activeEffectDisplay').style.display = 'none';
+        }
+
+        // Rain Effect
+        function createRain() {
+            const container = document.getElementById('rainEffect');
+            container.innerHTML = '';
+            for (let i = 0; i < 150; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'rain-drop';
+                drop.style.left = Math.random() * 100 + '%';
+                drop.style.animationDuration = (0.5 + Math.random() * 0.5) + 's';
+                drop.style.animationDelay = Math.random() * 2 + 's';
+                drop.style.height = (15 + Math.random() * 15) + 'px';
+                container.appendChild(drop);
+            }
+        }
+
+        function startRain() {
+            createRain();
+            document.getElementById('rainEffect').style.display = 'block';
+            document.getElementById('rainSplash').style.display = 'block';
+            activeEffects.add('rain');
+            showEffectInfo('rain');
+        }
+
+        function stopRain() {
+            document.getElementById('rainEffect').style.display = 'none';
+            document.getElementById('rainSplash').style.display = 'none';
+            activeEffects.delete('rain');
+        }
+
+        // Lightning Effect
+        function triggerLightning() {
+            showEffectInfo('lightning');
+            const overlay = document.getElementById('lightningOverlay');
+            const bolt = document.getElementById('lightningBolt');
+            bolt.style.left = (20 + Math.random() * 60) + '%';
+            bolt.style.transform = `rotate(${-10 + Math.random() * 20}deg)`;
+            overlay.style.display = 'block';
+            bolt.style.display = 'block';
+            overlay.style.opacity = '0.8';
+            setTimeout(() => overlay.style.opacity = '0', 50);
+            setTimeout(() => overlay.style.opacity = '0.6', 100);
+            setTimeout(() => overlay.style.opacity = '0', 150);
+            setTimeout(() => overlay.style.opacity = '0.3', 200);
+            setTimeout(() => {
+                overlay.style.opacity = '0';
+                overlay.style.display = 'none';
+                bolt.style.display = 'none';
+            }, 300);
+            document.body.classList.add('thunder-shake');
+            setTimeout(() => document.body.classList.remove('thunder-shake'), 500);
+            setTimeout(hideEffectInfo, 1000);
+        }
+
+        // Fire Effect
+        function createFire() {
+            const container = document.getElementById('fireEffect');
+            container.innerHTML = '';
+            for (let i = 0; i < 80; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'fire-particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (1 + Math.random() * 1.5) + 's';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                const hue = Math.floor(Math.random() * 30 + 10);
+                particle.style.background = `radial-gradient(circle, hsl(${hue}, 100%, 70%) 0%, hsl(${hue - 10}, 100%, 50%) 50%, hsl(${hue - 20}, 100%, 30%) 100%)`;
+                particle.style.width = (5 + Math.random() * 10) + 'px';
+                particle.style.height = (5 + Math.random() * 10) + 'px';
+                container.appendChild(particle);
+            }
+        }
+
+        function startFire() {
+            createFire();
+            document.getElementById('fireEffect').style.display = 'block';
+            document.getElementById('fireGlow').style.display = 'block';
+            activeEffects.add('fire');
+            showEffectInfo('fire');
+        }
+
+        function stopFire() {
+            document.getElementById('fireEffect').style.display = 'none';
+            document.getElementById('fireGlow').style.display = 'none';
+            activeEffects.delete('fire');
+        }
+
+        // Wind Effect
+        function createWind() {
+            const container = document.getElementById('windEffect');
+            container.innerHTML = '';
+            for (let i = 0; i < 30; i++) {
+                const streak = document.createElement('div');
+                streak.className = 'wind-streak';
+                streak.style.top = Math.random() * 100 + '%';
+                streak.style.width = (100 + Math.random() * 200) + 'px';
+                streak.style.animationDuration = (1 + Math.random() * 1) + 's';
+                streak.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(streak);
+            }
+            for (let i = 0; i < 15; i++) {
+                const leaf = document.createElement('div');
+                leaf.className = 'wind-leaves';
+                leaf.style.top = Math.random() * 80 + '%';
+                leaf.style.animationDuration = (3 + Math.random() * 2) + 's';
+                leaf.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(leaf);
+            }
+        }
+
+        function startWind() {
+            createWind();
+            document.getElementById('windEffect').style.display = 'block';
+            activeEffects.add('wind');
+            showEffectInfo('wind');
+        }
+
+        function stopWind() {
+            document.getElementById('windEffect').style.display = 'none';
+            activeEffects.delete('wind');
+        }
+
+        // Sun Effect
+        function createSun() {
+            const container = document.getElementById('sunEffect');
+            container.innerHTML = '';
+            const orb = document.createElement('div');
+            orb.className = 'sun-orb';
+            container.appendChild(orb);
+            for (let i = 0; i < 12; i++) {
+                const ray = document.createElement('div');
+                ray.className = 'sun-ray';
+                const angle = (i / 12) * 360 - 90;
+                ray.style.transform = `translateX(-50%) rotate(${angle}deg)`;
+                ray.style.animationDelay = (i * 0.15) + 's';
+                container.appendChild(ray);
+            }
+        }
+
+        function startSun() {
+            createSun();
+            document.getElementById('sunEffect').style.display = 'block';
+            activeEffects.add('sun');
+            showEffectInfo('sun');
+        }
+
+        function stopSun() {
+            document.getElementById('sunEffect').style.display = 'none';
+            activeEffects.delete('sun');
+        }
+
+        // Water Effect
+        function createWater() {
+            const container = document.getElementById('waterEffect');
+            container.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                const wave = document.createElement('div');
+                wave.className = 'water-wave';
+                wave.style.bottom = (i * 30) + 'px';
+                wave.style.opacity = 0.4 - (i * 0.1);
+                wave.style.animationDuration = (4 + i) + 's';
+                wave.style.animationDelay = (i * 0.5) + 's';
+                container.appendChild(wave);
+            }
+            for (let i = 0; i < 30; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'water-bubble';
+                bubble.style.left = Math.random() * 100 + '%';
+                bubble.style.bottom = Math.random() * 50 + '%';
+                bubble.style.width = (5 + Math.random() * 15) + 'px';
+                bubble.style.height = bubble.style.width;
+                bubble.style.animationDuration = (4 + Math.random() * 4) + 's';
+                bubble.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(bubble);
+            }
+        }
+
+        function startWater() {
+            createWater();
+            document.getElementById('waterEffect').style.display = 'block';
+            activeEffects.add('water');
+            showEffectInfo('water');
+        }
+
+        function stopWater() {
+            document.getElementById('waterEffect').style.display = 'none';
+            activeEffects.delete('water');
+        }
+
+        // Moon Effect
+        function createMoon() {
+            const container = document.getElementById('moonEffect');
+            container.innerHTML = '';
+            const overlay = document.createElement('div');
+            overlay.className = 'moon-overlay';
+            container.appendChild(overlay);
+            const orb = document.createElement('div');
+            orb.className = 'moon-orb';
+            container.appendChild(orb);
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'moon-star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 60 + '%';
+                star.style.width = (2 + Math.random() * 3) + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        function startMoon() {
+            createMoon();
+            document.getElementById('moonEffect').style.display = 'block';
+            activeEffects.add('moon');
+            showEffectInfo('moon');
+        }
+
+        function stopMoon() {
+            document.getElementById('moonEffect').style.display = 'none';
+            activeEffects.delete('moon');
+        }
+
+        // Storm Effect
+        function createStorm() {
+            const container = document.getElementById('stormEffect');
+            container.innerHTML = '';
+            const overlay = document.createElement('div');
+            overlay.className = 'storm-overlay';
+            container.appendChild(overlay);
+            for (let i = 0; i < 5; i++) {
+                const cloud = document.createElement('div');
+                cloud.className = 'storm-cloud';
+                cloud.style.left = (i * 20) + '%';
+                cloud.style.width = (200 + Math.random() * 200) + 'px';
+                cloud.style.animationDuration = (15 + Math.random() * 10) + 's';
+                cloud.style.animationDelay = (i * 2) + 's';
+                container.appendChild(cloud);
+            }
+        }
+
+        function startStorm() {
+            createStorm();
+            document.getElementById('stormEffect').style.display = 'block';
+            startRain();
+            activeEffects.add('storm');
+            showEffectInfo('storm');
+            effectIntervals.storm = setInterval(() => {
+                if (activeEffects.has('storm')) triggerLightning();
+            }, 3000 + Math.random() * 4000);
+        }
+
+        function stopStorm() {
+            document.getElementById('stormEffect').style.display = 'none';
+            stopRain();
+            if (effectIntervals.storm) {
+                clearInterval(effectIntervals.storm);
+                delete effectIntervals.storm;
+            }
+            activeEffects.delete('storm');
+        }
+
+        // Dawn Effect
+        function createDawn() {
+            const container = document.getElementById('dawnEffect');
+            container.innerHTML = '';
+            const gradient = document.createElement('div');
+            gradient.className = 'dawn-gradient';
+            container.appendChild(gradient);
+            for (let i = 0; i < 8; i++) {
+                const ray = document.createElement('div');
+                ray.className = 'dawn-ray';
+                const spread = (i - 3.5) * 15;
+                ray.style.left = `calc(50% + ${spread}%)`;
+                ray.style.transform = `rotate(${spread * 0.5}deg)`;
+                ray.style.animationDelay = (i * 0.3) + 's';
+                container.appendChild(ray);
+            }
+        }
+
+        function startDawn() {
+            createDawn();
+            document.getElementById('dawnEffect').style.display = 'block';
+            activeEffects.add('dawn');
+            showEffectInfo('dawn');
+        }
+
+        function stopDawn() {
+            document.getElementById('dawnEffect').style.display = 'none';
+            activeEffects.delete('dawn');
+        }
+
+        // Blessing Effect
+        function triggerBlessing() {
+            const container = document.getElementById('blessingEffect');
+            container.innerHTML = '';
+            showEffectInfo('blessing');
+            const light = document.createElement('div');
+            light.className = 'blessing-light';
+            container.appendChild(light);
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'blessing-particle';
+                particle.style.left = (30 + Math.random() * 40) + '%';
+                particle.style.top = (20 + Math.random() * 60) + '%';
+                particle.style.animationDuration = (2 + Math.random() * 2) + 's';
+                particle.style.animationDelay = (Math.random() * 2) + 's';
+                container.appendChild(particle);
+            }
+            container.style.display = 'block';
+            document.body.style.transition = 'filter 1s';
+            document.body.style.filter = 'brightness(1.2) saturate(1.1)';
+            setTimeout(() => {
+                document.body.style.filter = '';
+                container.style.display = 'none';
+                hideEffectInfo();
+            }, 4000);
+        }
+
+        // Cosmic Effect
+        function createCosmic() {
+            const container = document.getElementById('cosmicEffect');
+            container.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                const nebula = document.createElement('div');
+                nebula.className = 'cosmic-nebula';
+                nebula.style.left = (Math.random() * 80) + '%';
+                nebula.style.top = (Math.random() * 80) + '%';
+                nebula.style.animationDelay = (i * 3) + 's';
+                const colors = ['rgba(138, 43, 226, 0.3)', 'rgba(0, 100, 200, 0.3)', 'rgba(200, 50, 100, 0.3)'];
+                nebula.style.background = `radial-gradient(ellipse at center, ${colors[i]} 0%, transparent 70%)`;
+                container.appendChild(nebula);
+            }
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.className = 'cosmic-star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = (1 + Math.random() * 3) + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDuration = (2 + Math.random() * 3) + 's';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        function startCosmic() {
+            createCosmic();
+            document.getElementById('cosmicEffect').style.display = 'block';
+            activeEffects.add('cosmic');
+            showEffectInfo('cosmic');
+        }
+
+        function stopCosmic() {
+            document.getElementById('cosmicEffect').style.display = 'none';
+            activeEffects.delete('cosmic');
+        }
+
+        // Earthquake Effect
+        function triggerEarthquake() {
+            showEffectInfo('earthquake');
+            document.body.classList.add('earthquake-active');
+            const container = document.getElementById('effectsContainer');
+            for (let i = 0; i < 5; i++) {
+                const crack = document.createElement('div');
+                crack.className = 'earthquake-crack';
+                crack.style.left = (10 + Math.random() * 80) + '%';
+                crack.style.transform = `rotate(${-5 + Math.random() * 10}deg)`;
+                container.appendChild(crack);
+            }
+            document.body.style.filter = 'sepia(0.2) brightness(0.9)';
+            setTimeout(() => {
+                document.body.classList.remove('earthquake-active');
+                document.body.style.filter = '';
+                document.querySelectorAll('.earthquake-crack').forEach(c => c.remove());
+                hideEffectInfo();
+            }, 2000);
+        }
+
+        // Thunder Storm Combo
+        function triggerThunderCombo() {
+            startStorm();
+            startWind();
+            let count = 0;
+            const interval = setInterval(() => {
+                triggerLightning();
+                count++;
+                if (count >= 5) clearInterval(interval);
+            }, 500);
+        }
+
+        // Toggle & Control
+        function toggleEffect(effect) {
+            const btn = event.target.closest('.control-btn');
+            if (activeEffects.has(effect)) {
+                switch (effect) {
+                    case 'rain': stopRain(); break;
+                    case 'fire': stopFire(); break;
+                    case 'wind': stopWind(); break;
+                    case 'sun': stopSun(); break;
+                    case 'water': stopWater(); break;
+                    case 'moon': stopMoon(); break;
+                    case 'storm': stopStorm(); break;
+                    case 'dawn': stopDawn(); break;
+                    case 'cosmic': stopCosmic(); break;
+                }
+                btn.classList.remove('active');
+                if (activeEffects.size === 0) hideEffectInfo();
+            } else {
+                switch (effect) {
+                    case 'rain': startRain(); break;
+                    case 'fire': startFire(); break;
+                    case 'wind': startWind(); break;
+                    case 'sun': startSun(); break;
+                    case 'water': startWater(); break;
+                    case 'moon': startMoon(); break;
+                    case 'storm': startStorm(); break;
+                    case 'dawn': startDawn(); break;
+                    case 'cosmic': startCosmic(); break;
+                }
+                btn.classList.add('active');
+            }
+        }
+
+        function stopAllEffects() {
+            stopRain(); stopFire(); stopWind(); stopSun();
+            stopWater(); stopMoon(); stopStorm(); stopDawn(); stopCosmic();
+            Object.keys(effectIntervals).forEach(key => {
+                clearInterval(effectIntervals[key]);
+                delete effectIntervals[key];
+            });
+            document.querySelectorAll('.control-btn').forEach(btn => btn.classList.remove('active'));
+            hideEffectInfo();
+            activeEffects.clear();
+        }
+
+        console.log('Divine Effects System Initialized (CSS Version)');
+    </script>
+</body>
+
+</html>

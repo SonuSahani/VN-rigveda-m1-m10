@@ -1,0 +1,528 @@
+/* --- LAYERED ARCHITECTURE --- */
+.stage {
+    perspective: 1000px;
+    overflow: hidden;
+}
+
+/* LAYER 1: SCENE (Backgrounds + Sprites) -> ZOOM APPLIES HERE */
+.scene-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: center center;
+    z-index: 10;
+    will-change: transform;
+}
+
+/* Camera Presets applied to .scene-layer */
+.scene-layer.zoom-apsara {
+    transform: scale(1.15) translate(10%, 5%);
+}
+
+.scene-layer.zoom-gandharva {
+    transform: scale(1.15) translate(-10%, 5%);
+}
+
+.scene-layer.zoom-center {
+    transform: scale(1.05);
+}
+
+/* LAYER 2: ATMOSPHERE (Lighting) -> Fixed Screen */
+.atmosphere-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+    mix-blend-mode: overlay;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.atmosphere-overlay.fire {
+    background: radial-gradient(circle, rgba(255, 100, 0, 0.2) 0%, rgba(255, 215, 0, 0.1) 60%, transparent 100%);
+    animation: pulseAtmos 4s infinite alternate;
+    opacity: 1;
+}
+
+.atmosphere-overlay.ether {
+    background: radial-gradient(circle, rgba(0, 200, 255, 0.2) 0%, rgba(100, 50, 255, 0.1) 60%, transparent 100%);
+    animation: pulseAtmos 4s infinite alternate;
+    opacity: 1;
+}
+
+@keyframes pulseAtmos {
+    from {
+        opacity: 0.6;
+    }
+
+    to {
+        opacity: 0.9;
+    }
+}
+
+/* LAYER 3: UI (HUD, Dialogue, popups) -> NO ZOOM */
+.ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    pointer-events: none;
+    /* Let clicks pass through */
+}
+
+.ui-layer>* {
+    pointer-events: auto;
+    /* Re-enable for children */
+}
+
+/* --- GENSHIN-STYLE MENU --- */
+.genshin-choice-menu {
+    position: absolute;
+    right: 8%;
+    bottom: 45%;
+    /* Moved up from 30% */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(30px);
+    transition: all 0.25s cubic-bezier(0.0, 0.0, 0.2, 1);
+    z-index: 150;
+}
+
+.genshin-choice-menu.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.menu-title-crumb {
+    text-align: right;
+    color: #FFD700;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+}
+
+.genshin-option {
+    background: rgba(30, 34, 45, 0.85);
+    width: 340px;
+    padding: 12px 16px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.genshin-option:hover {
+    background: rgba(45, 50, 65, 0.95);
+    transform: translateX(-5px);
+    border-left: 3px solid #FFD700;
+}
+
+.genshin-text {
+    color: #E5E5E5;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    flex: 1;
+}
+
+.genshin-option:hover .genshin-text {
+    color: #FFF;
+}
+
+/* --- STANZA DOCKED DISPLAY --- */
+.stanza-docked-display {
+    position: absolute;
+    bottom: 300px;
+    /* Above standard dialogue box (was 140px) */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 1000px;
+    background: linear-gradient(to right, rgba(12, 12, 24, 0), rgba(12, 12, 24, 0.9) 15%, rgba(12, 12, 24, 0.9) 85%, rgba(12, 12, 24, 0));
+    border-top: 1px solid rgba(255, 215, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+    padding: 10px 40px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s ease;
+    z-index: 110;
+}
+
+.stanza-docked-display.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.docked-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: #FFD700;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.docked-content {
+    color: #fff;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    font-family: 'Noto Serif Devanagari', 'Cinzel', serif;
+}
+
+/* Tooltips within Stanza */
+.tooltip-word {
+    border-bottom: 1px dashed #FFD700;
+    cursor: help;
+    position: relative;
+    color: #FFF;
+    transition: color 0.2s;
+}
+
+.tooltip-word:hover {
+    color: #FFD700;
+}
+
+.tooltip-word::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.95);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    border: 1px solid #555;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    z-index: 200;
+    font-family: 'Inter', sans-serif;
+}
+
+.tooltip-word:hover::after {
+    opacity: 1;
+}
+
+.qte-word {
+    border: 1px solid gold;
+    border-radius: 4px;
+    padding: 0 4px;
+    cursor: pointer;
+    animation: pulseQTE 0.8s infinite alternate;
+    background: rgba(255, 215, 0, 0.2);
+}
+
+@keyframes pulseQTE {
+    0% {
+        box-shadow: 0 0 5px gold;
+        color: #fff;
+    }
+
+    100% {
+        box-shadow: 0 0 15px gold;
+        color: gold;
+    }
+}
+
+.qte-clicked {
+    animation: none;
+    color: #55ff55;
+    border-color: #55ff55;
+    background: none;
+}
+
+/* --- PARTICLES & AFFINITY --- */
+.particle {
+    position: absolute;
+    font-size: 2rem;
+    pointer-events: none;
+    opacity: 0;
+    animation: particleFloat 4s ease-out forwards;
+    z-index: 50;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes particleFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5) rotate(0deg);
+    }
+
+    10% {
+        opacity: 1;
+        transform: translateY(-50px) scale(1.2) rotate(45deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-300px) scale(0.8) rotate(360deg);
+    }
+}
+
+.affinity-floater {
+    position: absolute;
+    color: #FF66CC;
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    font-size: 1.2rem;
+    pointer-events: none;
+    text-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
+    animation: floatUpFade 2s forwards;
+    z-index: 300;
+}
+
+.affinity-floater.blue {
+    color: #66CCFF;
+}
+
+@keyframes floatUpFade {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.8);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translateY(-20px) scale(1.1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-60px) scale(1);
+    }
+}
+
+/* --- INTERACTION PROMPT --- */
+.interaction-prompt {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    transform: translate(-50%, -50%);
+    display: none;
+    /* Hidden by default - game logic will show it */
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    cursor: pointer;
+    transition: all 0.2s;
+    animation: float 3s ease-in-out infinite;
+    z-index: 150;
+}
+
+.interaction-prompt:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    background: rgba(0, 0, 0, 0.6);
+    border-color: #FFD700;
+}
+
+.key-hint {
+    background: #fff;
+    color: #333;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.interaction-text {
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%);
+    }
+
+    50% {
+        transform: translate(-50%, -55%);
+    }
+}
+
+/* --- QUEST POPUP (INSIGHT GAINED) --- */
+.quest-popup {
+    position: fixed;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 500px;
+    max-width: 90vw;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 179, 0, 0.6) 20%, rgba(255, 179, 0, 0.6) 80%, transparent 100%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2000;
+    transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+}
+
+.quest-popup::before,
+.quest-popup::after {
+    content: '';
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    height: 2px;
+    background: #FFD700;
+    box-shadow: 0 0 10px #FFD700;
+    transform: scaleX(0);
+    transition: transform 0.6s 0.2s;
+}
+
+.quest-popup::before {
+    top: 10px;
+}
+
+.quest-popup::after {
+    bottom: 10px;
+}
+
+.quest-popup.active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.quest-popup.active::before,
+.quest-popup.active::after {
+    transform: scaleX(1);
+}
+
+.quest-content {
+    text-align: center;
+    color: #FFF;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.5s 0.3s ease-out;
+}
+
+.quest-popup.active .quest-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.quest-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    color: #FFD700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.quest-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: #FFF;
+    opacity: 0.9;
+    font-style: italic;
+}
+
+.quest-icon {
+    font-size: 2rem;
+    color: #FFD700;
+    margin-right: 15px;
+    filter: drop-shadow(0 0 5px gold);
+}
+
+/* --- ARCHIVE / VEDA LOG --- */
+.archive-btn {
+    position: fixed;
+    top: 20px;
+    right: 80px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #777;
+    padding: 8px 12px;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: none;
+    /* Hidden by default - shown when Ask menu opens */
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    z-index: 900;
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.archive-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+    border-color: #FFD700;
+    transform: scale(1.1);
+}
+
+.archive-menu {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    width: 300px;
+    background: rgba(20, 20, 30, 0.95);
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 15px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 900;
+    color: #eee;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.archive-menu.show {
+    display: flex;
+}
+
+.archive-item {
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+
+.archive-item.locked {
+    opacity: 0.5;
+    font-style: italic;
+}

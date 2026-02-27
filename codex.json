@@ -1,0 +1,259 @@
+{
+  "mandalas": {
+    "1": {
+      "title": "Mandala I — The Book of Beginnings",
+      "hymns": {
+        "1.1": {
+          "sanskrit": "agnim īḷe purohitam yajñasya devam ṛtvijam | hotāraṃ ratnadhātamam ||",
+          "translation": "I laud Agni, the chosen Priest, God, minister of sacrifice, the hotar, lavishest of wealth.",
+          "explanation": "This is the very first hymn of the Rigveda, dedicated to Agni (Fire). Agni is the mediator between humans and the divine, carrying oblations to the gods. He is the priest of the sacrifice, representing the divine spark of consciousness.",
+          "deities": [
+            "Agni"
+          ],
+          "themes": [
+            "Invocation",
+            "Sacrifice",
+            "Light"
+          ]
+        },
+        "1.113": {
+          "sanskrit": "idam śreṣṭham jyotiṣām jyoti rāgāc citraḥ...",
+          "translation": "This light creates a pathway for the sun/spirit to emerge...",
+          "explanation": "Dedicated to Uṣas (Dawn), who dispels darkness and awakens the world to order (Ṛta) and activity. She is the daughter of the sky.",
+          "deities": [
+            "Usas"
+          ],
+          "themes": [
+            "Awakening",
+            "Light",
+            "Order"
+          ]
+        },
+        "1.32": {
+          "sanskrit": "indrasya nu vīryāṇi pravocam yāni cakāra prathumāni vajrī...",
+          "translation": "I will proclaim the heroic deeds of Indra, the thunder-wielder...",
+          "explanation": "The slaying of Vṛtra. This myth details the release of waters (rivers/life-force) that were held back by the serpent Vṛtra. It is a cosmic struggle establishing order over chaos.",
+          "deities": [
+            "Indra"
+          ],
+          "themes": [
+            "Heroism",
+            "Cosmic Battle",
+            "Waters"
+          ]
+        },
+        "1.154": {
+          "sanskrit": "viṣṇor nu kaṃ vīryāṇi pra vocaṃ yaḥ pārthivāni vimame rajāṃsi...",
+          "translation": "I will declare the mighty deeds of Vishnu, of him who measured out the earthly regions...",
+          "explanation": "Celebrates Vishnu's Three Strides (Trivikrama), which measured and established the universe, securing the world for human habitation.",
+          "deities": [
+            "Visnu"
+          ],
+          "themes": [
+            "Preservation",
+            "Space",
+            "Cosmic Order"
+          ]
+        },
+        "1.164": {
+          "sanskrit": "asya vāmasya palitasya hotus tasya bhrātā madhyamo asty aśnaḥ...",
+          "translation": "Of this benignant Priest, with eld grey-coloured, the brother midmost of the three is Lightning...",
+          "explanation": "The Asya Vamasya hymn, a riddle hymn full of deep cosmological speculation and questions about the nature of the One (Ekam Sat) and the structure of time and the universe.",
+          "deities": [
+            "Visvedevas"
+          ],
+          "themes": [
+            "Mystery",
+            "Riddles",
+            "Cosmology",
+            "Unity"
+          ]
+        }
+      }
+    },
+    "2": {
+      "title": "Mandala II — The Book of Gṛtsamada",
+      "hymns": {
+        "2.1": {
+          "sanskrit": "tvam agne dyubhis tvama āśuśukṣaṇis...",
+          "translation": "Thou, Agni, shining with thy light, art Varuna when born, art Mitra when kindled.",
+          "explanation": "This hymn identifies Agni with all other deities (Mitra, Varuna, Indra, etc.), presenting a unified theology where one God plays all roles in the cosmic sacrifice.",
+          "deities": [
+            "Agni",
+            "Visvedevas"
+          ],
+          "themes": [
+            "Unity",
+            "Transformation",
+            "Sacrifice"
+          ]
+        },
+        "2.12": {
+          "sanskrit": "yo jāta eva prathamo manasvān...",
+          "translation": "He who, as soon as born, the first, the wise, surpassed the gods in power...",
+          "explanation": "The famous 'Sa Janāsa Indraḥ' hymn. A forceful assertion of Indra's existence and power against skeptics, detailing his cosmic feats like slaying Vṛtra and steadying the earth.",
+          "deities": [
+            "Indra"
+          ],
+          "themes": [
+            "Power",
+            "Existence",
+            "Faith"
+          ]
+        },
+        "2.33": {
+          "sanskrit": "ā te pitar marutāṃ sumnam etu...",
+          "translation": "Father of the Maruts, may thy happiness approach us...",
+          "explanation": "A hymn to Rudra, asking for his healing remedies and mercy. It views Rudra not just as the destroyer but as the supreme physician (Bṛṣag).",
+          "deities": [
+            "Rudra"
+          ],
+          "themes": [
+            "Healing",
+            "Mercy",
+            "Fear"
+          ]
+        }
+      }
+    },
+    "3": {
+      "title": "Mandala III — Visvamitra",
+      "hymns": {
+        "3.62": {
+          "sanskrit": "tat savitur vareṇyam...",
+          "translation": "We meditate on the adorable glory of the radiant Sun...",
+          "explanation": "The Gayatri Mantra. The most famous verse in the Veda, praying for the illumination of the intellect (dhi).",
+          "deities": [
+            "Savitr"
+          ],
+          "themes": [
+            "Illumination",
+            "Wisdom"
+          ]
+        }
+      }
+    },
+    "4": {
+      "title": "Mandala IV — Vamadeva",
+      "hymns": {
+        "4.18": {
+          "sanskrit": "adha mātā...",
+          "translation": "Then said the Mother: This is the ancient path...",
+          "explanation": "A dialogue hymn describing Indra's miraculous and violent birth from the side of his mother.",
+          "deities": [
+            "Indra",
+            "Aditi"
+          ],
+          "themes": [
+            "Heroism",
+            "Birth"
+          ]
+        }
+      }
+    },
+    "5": {
+      "title": "Mandala V — Atri",
+      "hymns": {
+        "5.40": {
+          "sanskrit": "yat tvā sūrya...",
+          "translation": "O Surya, when Svarbhanu pierced you with darkness...",
+          "explanation": "The first record of a solar eclipse. The sage Atri restores the sun by reciting the 'fourth prayer'.",
+          "deities": [
+            "Surya",
+            "Atri"
+          ],
+          "themes": [
+            "Cosmic Order",
+            "Light"
+          ]
+        }
+      }
+    },
+    "6": {
+      "title": "Mandala VI — Bharadvaja",
+      "hymns": {
+        "6.53": {
+          "sanskrit": "vayām pūṣan...",
+          "translation": "Lord of Paths, we follow thee...",
+          "explanation": "A prayer to Pushan for guidance and protection against those who would lead us astray.",
+          "deities": [
+            "Pushan"
+          ],
+          "themes": [
+            "Guidance",
+            "Protection"
+          ]
+        }
+      }
+    },
+    "7": {
+      "title": "Mandala VII — Vasistha",
+      "hymns": {
+        "7.86": {
+          "sanskrit": "dhīrā tv asya...",
+          "translation": "Use your wisdom, O Lord...",
+          "explanation": "Vasistha pleads with Varuna for forgiveness, asking if his sin was due to weak will, anger, or thoughtlessness.",
+          "deities": [
+            "Varuna"
+          ],
+          "themes": [
+            "Sin",
+            "Grace",
+            "Conscience"
+          ]
+        }
+      }
+    },
+    "8": {
+      "title": "Mandala VIII — Kanva",
+      "hymns": {
+        "8.48": {
+          "sanskrit": "apāma somam...",
+          "translation": "We have drunk the Soma and become immortal...",
+          "explanation": "The joyful declaration of attaining immortality through the Soma ritual. A shift from fear to ecstasy.",
+          "deities": [
+            "Soma"
+          ],
+          "themes": [
+            "Immortality",
+            "Ecstasy"
+          ]
+        }
+      }
+    },
+    "9": {
+      "title": "Mandala IX — Soma Pavamana",
+      "hymns": {
+        "9.113": {
+          "sanskrit": "yatra jyotir...",
+          "translation": "Where light is perpetual...",
+          "explanation": "A vision of Heaven (Svarga) where all desires are fulfilled. The ultimate goal of the purification process.",
+          "deities": [
+            "Soma"
+          ],
+          "themes": [
+            "Heaven",
+            "Purification"
+          ]
+        }
+      }
+    },
+    "10": {
+      "title": "Mandala X — Synthesis",
+      "hymns": {
+        "10.129": {
+          "sanskrit": "nāsad āsīn...",
+          "translation": "Then was not non-existent nor existent...",
+          "explanation": "The Nasadiya Sukta (Hymn of Creation). It questions the very origin of existence, ending in profound skepticism/silence.",
+          "deities": [
+            "None"
+          ],
+          "themes": [
+            "Cosmology",
+            "Mystery"
+          ]
+        }
+      }
+    }
+  }
+}

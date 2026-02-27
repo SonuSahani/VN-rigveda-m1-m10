@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ṛta's Whisper — Animated Trailer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BA;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #050510;
+            min-height: 100vh;
+            overflow: hidden;
+            color: var(--text);
+            cursor: none;
+        }
+
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: left 0.08s, top 0.08s;
+            mix-blend-mode: screen;
+        }
+
+        .cursor::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Canvas layers */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        #burst-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        /* Sacred geometry SVG background */
+        .sacred-geo {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .sacred-geo svg {
+            width: min(100vmin, 80vh);
+            height: min(100vmin, 80vh);
+        }
+
+        .sacred-geo circle,
+        .sacred-geo line,
+        .sacred-geo polygon {
+            fill: none;
+            stroke: rgba(212, 175, 55, 0.1);
+            stroke-width: 0.5;
+        }
+
+        .sacred-geo .geo-ring {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            stroke: rgba(212, 175, 55, 0.15);
+        }
+
+        .sacred-geo .geo-tri {
+            stroke-dasharray: 600;
+            stroke-dashoffset: 600;
+            stroke: rgba(212, 175, 55, 0.12);
+        }
+
+        .scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            opacity: 0;
+            z-index: 10;
+            padding: 5vh 5vw;
+            overflow: hidden;
+        }
+
+        /* Scene 1: Studio */
+        .studio-container {
+            text-align: center;
+        }
+
+        .studio-symbol {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(50px, 8vw, 80px);
+            color: var(--gold);
+            text-shadow: 0 0 50px rgba(212, 175, 55, 0.5);
+            opacity: 0;
+        }
+
+        .studio-text {
+            font-size: clamp(18px, 3vw, 32px);
+            color: var(--gold-light);
+            letter-spacing: 0.6em;
+            text-transform: uppercase;
+            opacity: 0;
+            margin-top: 15px;
+        }
+
+        .studio-line {
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 15px auto;
+        }
+
+        .studio-tag {
+            font-size: clamp(12px, 1.5vw, 16px);
+            color: rgba(236, 229, 216, 0.4);
+            letter-spacing: 0.4em;
+            opacity: 0;
+        }
+
+        /* Scene 2: Sanskrit Quote */
+        .sanskrit-verse {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(24px, min(4.5vw, 6vh), 50px);
+            color: var(--gold);
+            text-align: center;
+            line-height: 1.7;
+            text-shadow: 0 0 50px rgba(212, 175, 55, 0.5);
+        }
+
+        .verse-translation {
+            font-size: clamp(14px, 2vw, 22px);
+            color: var(--text);
+            margin-top: 30px;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        .verse-divider {
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 20px auto;
+        }
+
+        /* Scene 3: Title */
+        .main-title {
+            text-align: center;
+        }
+
+        .title-om {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(60px, min(12vw, 18vh), 150px);
+            color: var(--gold);
+            text-shadow: 0 0 80px rgba(212, 175, 55, 0.7), 0 0 160px rgba(212, 175, 55, 0.3);
+        }
+
+        .title-sanskrit {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(34px, min(7vw, 11vh), 85px);
+            color: var(--gold);
+            margin-top: 15px;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .title-english {
+            font-size: clamp(18px, min(3.5vw, 5vh), 44px);
+            color: var(--text);
+            letter-spacing: 0.35em;
+            margin-top: 12px;
+            text-shadow: 0 0 20px rgba(236, 229, 216, 0.3);
+        }
+
+        .title-tagline {
+            font-size: clamp(11px, 1.5vw, 18px);
+            color: rgba(236, 229, 216, 0.5);
+            letter-spacing: 0.5em;
+            margin-top: 25px;
+            text-transform: uppercase;
+        }
+
+        /* Scene 4: Deities */
+        .deities-grid {
+            display: flex;
+            gap: clamp(30px, 5vw, 80px);
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .deity-card {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(60px);
+            position: relative;
+        }
+
+        .deity-icon-container {
+            position: relative;
+            width: clamp(60px, min(10vw, 12vh), 100px);
+            height: clamp(60px, min(10vw, 12vh), 100px);
+            margin: 0 auto 15px;
+        }
+
+        .deity-ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            animation: deityRingSpin 8s linear infinite;
+        }
+
+        .deity-ring:nth-child(2) {
+            width: 130%;
+            height: 130%;
+            top: -15%;
+            left: -15%;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            animation-duration: 12s;
+            animation-direction: reverse;
+        }
+
+        @keyframes deityRingSpin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .deity-symbol {
+            font-size: clamp(40px, 6vw, 60px);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+
+        .deity-symbol.fire {
+            color: #FF6B35;
+        }
+
+        .deity-symbol.lightning {
+            color: #7B68EE;
+        }
+
+        .deity-symbol.water {
+            color: #4FC3F7;
+        }
+
+        .deity-symbol.sun {
+            color: #FFD54F;
+        }
+
+        .deity-name {
+            font-size: clamp(13px, 2vw, 18px);
+            color: var(--text);
+            letter-spacing: 0.25em;
+        }
+
+        .deity-title {
+            font-size: clamp(9px, 1vw, 12px);
+            color: rgba(236, 229, 216, 0.4);
+            letter-spacing: 0.2em;
+            margin-top: 4px;
+        }
+
+        /* Scene 5: Features */
+        .feature-list {
+            text-align: center;
+        }
+
+        .feature-item {
+            font-size: clamp(16px, 2.5vw, 30px);
+            color: var(--gold);
+            margin: 22px 0;
+            opacity: 0;
+            transform: translateX(-30px);
+            position: relative;
+        }
+
+        .feature-item .feature-line {
+            display: inline-block;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            vertical-align: middle;
+            margin-right: 15px;
+        }
+
+        /* Scene 6: Final */
+        .final-title {
+            text-align: center;
+        }
+
+        .final-cta {
+            font-size: clamp(15px, 2.2vw, 26px);
+            color: var(--gold);
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+        }
+
+        .final-cta-glow {
+            animation: ctaGlow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes ctaGlow {
+
+            0%,
+            100% {
+                text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+                opacity: 0.6;
+            }
+
+            50% {
+                text-shadow: 0 0 40px rgba(212, 175, 55, 0.8);
+                opacity: 1;
+            }
+        }
+
+        /* Overlays */
+        .letterbox {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: 10%;
+            background: #000;
+            z-index: 100;
+        }
+
+        .letterbox-top {
+            top: -10%;
+        }
+
+        .letterbox-bottom {
+            bottom: -10%;
+        }
+
+        .flash-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 220, 150, 0.95), white);
+            opacity: 0;
+            z-index: 200;
+            pointer-events: none;
+        }
+
+        .fade-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050510;
+            opacity: 1;
+            z-index: 150;
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.65) 100%);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* Morphing background gradient */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.3;
+            background: radial-gradient(ellipse at center, #1a0a2e 0%, #050510 100%);
+            transition: background 2s ease;
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            z-index: 300;
+            box-shadow: 0 0 6px rgba(212, 175, 55, 0.4);
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 300;
+            display: flex;
+            gap: 10px;
+        }
+
+        .ctrl-btn {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: var(--gold);
+            padding: 10px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            transition: all 0.3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(212, 175, 55, 0.15);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .sound-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 300;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold);
+            padding: 10px 16px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .sound-btn:hover {
+            background: rgba(212, 175, 55, 0.15);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor" id="cursor"></div>
+    <div class="bg-gradient" id="bgGrad"></div>
+    <canvas id="particles"></canvas>
+    <canvas id="burst-canvas"></canvas>
+
+    <!-- Sacred geometry SVG -->
+    <div class="sacred-geo" id="sacredGeo">
+        <svg viewBox="0 0 500 500">
+            <circle class="geo-ring" cx="250" cy="250" r="230" />
+            <circle class="geo-ring" cx="250" cy="250" r="180" />
+            <circle class="geo-ring" cx="250" cy="250" r="130" />
+            <circle class="geo-ring" cx="250" cy="250" r="80" />
+            <!-- Flower of Life pattern -->
+            <circle class="geo-ring" cx="250" cy="170" r="80" />
+            <circle class="geo-ring" cx="319" cy="210" r="80" />
+            <circle class="geo-ring" cx="319" cy="290" r="80" />
+            <circle class="geo-ring" cx="250" cy="330" r="80" />
+            <circle class="geo-ring" cx="181" cy="290" r="80" />
+            <circle class="geo-ring" cx="181" cy="210" r="80" />
+            <!-- Triangles -->
+            <polygon class="geo-tri" points="250,50 430,370 70,370" />
+            <polygon class="geo-tri" points="250,450 430,130 70,130" />
+        </svg>
+    </div>
+
+    <div class="vignette"></div>
+    <div class="letterbox letterbox-top" id="lbTop"></div>
+    <div class="letterbox letterbox-bottom" id="lbBottom"></div>
+    <div class="fade-overlay" id="fadeOverlay"></div>
+    <div class="flash-overlay" id="flashOverlay"></div>
+
+    <!-- Scene 1: Studio -->
+    <div class="scene" id="scene1">
+        <div class="studio-container">
+            <div class="studio-symbol" id="studioSymbol">ॐ</div>
+            <div class="studio-line" id="studioLine"></div>
+            <div class="studio-text" id="studioText">Divine Games</div>
+            <div class="studio-tag" id="studioTag">Presents</div>
+        </div>
+    </div>
+
+    <!-- Scene 2: Sanskrit Quote -->
+    <div class="scene" id="scene2">
+        <div style="text-align:center; max-width: 850px; padding: 30px;">
+            <div class="sanskrit-verse" id="sanskritVerse">अग्निमीळे पुरोहितं<br>यज्ञस्य देवमृत्विजम्</div>
+            <div class="verse-divider" id="verseDivider"></div>
+            <div class="verse-translation" id="verseTranslation">"I praise Agni, the chosen priest,<br>god of the
+                sacrifice, who offers treasure..."</div>
+        </div>
+    </div>
+
+    <!-- Scene 3: Title -->
+    <div class="scene" id="scene3">
+        <div class="main-title">
+            <div class="title-om" id="titleOm">ॐ</div>
+            <div class="title-sanskrit" id="titleSanskrit">ऋग्वेद</div>
+            <div class="title-english" id="titleEnglish">RIGVEDA</div>
+            <div class="title-tagline" id="titleTagline">The Book of Divine Hymns</div>
+        </div>
+    </div>
+
+    <!-- Scene 4: Deities -->
+    <div class="scene" id="scene4">
+        <div class="deities-grid">
+            <div class="deity-card" id="deity1">
+                <div class="deity-icon-container">
+                    <div class="deity-ring"></div>
+                    <div class="deity-ring"></div>
+                    <div class="deity-symbol fire">🔥</div>
+                </div>
+                <div class="deity-name">AGNI</div>
+                <div class="deity-title">Lord of Fire</div>
+            </div>
+            <div class="deity-card" id="deity2">
+                <div class="deity-icon-container">
+                    <div class="deity-ring"></div>
+                    <div class="deity-ring"></div>
+                    <div class="deity-symbol lightning">⚡</div>
+                </div>
+                <div class="deity-name">INDRA</div>
+                <div class="deity-title">King of Gods</div>
+            </div>
+            <div class="deity-card" id="deity3">
+                <div class="deity-icon-container">
+                    <div class="deity-ring"></div>
+                    <div class="deity-ring"></div>
+                    <div class="deity-symbol water">🌊</div>
+                </div>
+                <div class="deity-name">VARUNA</div>
+                <div class="deity-title">Lord of Waters</div>
+            </div>
+            <div class="deity-card" id="deity4">
+                <div class="deity-icon-container">
+                    <div class="deity-ring"></div>
+                    <div class="deity-ring"></div>
+                    <div class="deity-symbol sun">☀️</div>
+                </div>
+                <div class="deity-name">SURYA</div>
+                <div class="deity-title">The Solar Deity</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scene 5: Features -->
+    <div class="scene" id="scene5">
+        <div class="feature-list">
+            <div class="feature-item" id="feat1"><span class="feature-line"></span>1,028 Sacred Hymns</div>
+            <div class="feature-item" id="feat2"><span class="feature-line"></span>10 Divine Mandalas</div>
+            <div class="feature-item" id="feat3"><span class="feature-line"></span>Ancient Wisdom Revealed</div>
+            <div class="feature-item" id="feat4"><span class="feature-line"></span>Your Journey Awaits</div>
+        </div>
+    </div>
+
+    <!-- Scene 6: Final -->
+    <div class="scene" id="scene6">
+        <div class="final-title">
+            <div class="title-sanskrit" id="finalSanskrit">ऋग्वेद</div>
+            <div class="title-english" id="finalEnglish">RIGVEDA</div>
+            <div class="final-cta final-cta-glow" id="finalCta">Experience the Divine</div>
+        </div>
+    </div>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="controls">
+        <button class="ctrl-btn" id="playBtn" onclick="togglePlay()">▶ PLAY</button>
+        <button class="ctrl-btn" onclick="skipTrailer()">⏭ SKIP</button>
+    </div>
+    <button class="sound-btn" id="soundBtn" onclick="toggleSound()">🔇</button>
+
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script>
+        // ========================================
+        // AUDIO ENGINE
+        // ========================================
+        let audioCtx, audioEnabled = false, masterGain;
+
+        function initAudio() {
+            if (audioCtx) return;
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = 0.2;
+            masterGain.connect(audioCtx.destination);
+        }
+
+        function playDrone() {
+            if (!audioCtx || !audioEnabled) return;
+            const dg = audioCtx.createGain();
+            dg.gain.setValueAtTime(0, audioCtx.currentTime);
+            dg.gain.linearRampToValueAtTime(0.1, audioCtx.currentTime + 4);
+            dg.connect(masterGain);
+            [130.81, 196.0, 261.63].forEach((f, i) => {
+                const o = audioCtx.createOscillator();
+                o.type = i === 0 ? 'triangle' : 'sine';
+                o.frequency.value = f;
+                const g = audioCtx.createGain();
+                g.gain.value = i === 0 ? 0.2 : 0.06;
+                o.connect(g); g.connect(dg);
+                o.start(); o.stop(audioCtx.currentTime + 40);
+            });
+        }
+
+        function playChime(freq = 880, delay = 0) {
+            if (!audioCtx || !audioEnabled) return;
+            setTimeout(() => {
+                const o = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                o.type = 'sine'; o.frequency.value = freq;
+                g.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 2.5);
+                o.connect(g); g.connect(masterGain);
+                o.start(); o.stop(audioCtx.currentTime + 3);
+            }, delay);
+        }
+
+        function playImpact() {
+            if (!audioCtx || !audioEnabled) return;
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sawtooth';
+            o.frequency.setValueAtTime(80, audioCtx.currentTime);
+            o.frequency.exponentialRampToValueAtTime(25, audioCtx.currentTime + 0.5);
+            g.gain.setValueAtTime(0.25, audioCtx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.7);
+            o.connect(g); g.connect(masterGain);
+            o.start(); o.stop(audioCtx.currentTime + 0.8);
+        }
+
+        function toggleSound() {
+            initAudio(); audioEnabled = !audioEnabled;
+            document.getElementById('soundBtn').textContent = audioEnabled ? '🔊' : '🔇';
+            if (audioEnabled) { audioCtx.resume(); playDrone(); }
+        }
+
+        // ========================================
+        // PARTICLE SYSTEM
+        // ========================================
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        const burstCanvas = document.getElementById('burst-canvas');
+        const bCtx = burstCanvas.getContext('2d');
+        let particles = [];
+        let burstParticles = [];
+
+        function resizeCanvas() {
+            canvas.width = burstCanvas.width = window.innerWidth;
+            canvas.height = burstCanvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + 10;
+                this.size = Math.random() * 2.5 + 0.5;
+                this.speed = Math.random() * 1.2 + 0.3;
+                this.opacity = Math.random() * 0.5 + 0.2;
+                this.hue = 35 + Math.random() * 20;
+                this.wave = Math.random() * Math.PI * 2;
+            }
+            update() {
+                this.y -= this.speed;
+                this.x += Math.sin(this.wave) * 0.3;
+                this.wave += 0.012;
+                if (this.y < -10) this.reset();
+            }
+            draw() {
+                const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 2.5);
+                grad.addColorStop(0, `hsla(${this.hue}, 80%, 65%, ${this.opacity})`);
+                grad.addColorStop(1, `hsla(${this.hue}, 80%, 65%, 0)`);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size * 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = grad;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 100; i++) {
+            const p = new Particle();
+            p.y = Math.random() * canvas.height;
+            particles.push(p);
+        }
+
+        // Deity-specific burst particles
+        function spawnBurst(x, y, color, count = 30) {
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 / count) * i + (Math.random() - 0.5) * 0.5;
+                const speed = 2 + Math.random() * 5;
+                burstParticles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: 2 + Math.random() * 4,
+                    life: 0, maxLife: 30 + Math.random() * 30,
+                    color
+                });
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+
+            // Burst particles
+            bCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+            burstParticles = burstParticles.filter(p => p.life < p.maxLife);
+            burstParticles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vx *= 0.96;
+                p.vy *= 0.96;
+                p.life++;
+                const alpha = (1 - p.life / p.maxLife) * 0.8;
+                const sz = p.size * (1 - p.life / p.maxLife * 0.5);
+
+                const grad = bCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, sz * 2);
+                grad.addColorStop(0, p.color.replace(')', `, ${alpha})`).replace('rgb', 'rgba'));
+                grad.addColorStop(1, 'rgba(0,0,0,0)');
+                bCtx.beginPath();
+                bCtx.arc(p.x, p.y, sz * 2, 0, Math.PI * 2);
+                bCtx.fillStyle = grad;
+                bCtx.fill();
+            });
+
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ========================================
+        // CURSOR
+        // ========================================
+        document.addEventListener('mousemove', e => {
+            const c = document.getElementById('cursor');
+            c.style.left = e.clientX + 'px';
+            c.style.top = e.clientY + 'px';
+        });
+
+        // ========================================
+        // BACKGROUND GRADIENT MORPH
+        // ========================================
+        const bgGradients = {
+            default: 'radial-gradient(ellipse at center, #1a0a2e 0%, #050510 100%)',
+            fire: 'radial-gradient(ellipse at center, #2a0a0a 0%, #050510 100%)',
+            lightning: 'radial-gradient(ellipse at center, #0a0a2e 0%, #050510 100%)',
+            water: 'radial-gradient(ellipse at center, #0a1a2e 0%, #050510 100%)',
+            sun: 'radial-gradient(ellipse at center, #2a1a0a 0%, #050510 100%)'
+        };
+
+        function setBgGradient(type) {
+            document.getElementById('bgGrad').style.background = bgGradients[type] || bgGradients.default;
+        }
+
+        // ========================================
+        // TRAILER TIMELINE
+        // ========================================
+        let timeline;
+        let isPlaying = false;
+
+        function createTrailer() {
+            timeline = anime.timeline({
+                easing: 'easeOutExpo',
+                autoplay: false,
+                update: anim => {
+                    document.getElementById('progressBar').style.width = anim.progress + '%';
+                },
+                complete: () => {
+                    isPlaying = false;
+                    document.getElementById('playBtn').textContent = '↺ REPLAY';
+                }
+            });
+
+            // Fade in + Letterbox + Sacred geometry
+            timeline
+                .add({ targets: '#fadeOverlay', opacity: 0, duration: 1800, easing: 'easeInOutQuad' }, 0)
+                .add({ targets: '#lbTop', translateY: '100%', duration: 1200 }, 0)
+                .add({ targets: '#lbBottom', translateY: '-100%', duration: 1200 }, 0)
+                .add({ targets: '#sacredGeo', opacity: 1, duration: 3000 }, 500)
+                .add({ targets: '.geo-ring', strokeDashoffset: [1000, 0], duration: 4000, delay: anime.stagger(200), easing: 'easeInOutSine' }, 500)
+                .add({ targets: '.geo-tri', strokeDashoffset: [600, 0], duration: 3000, delay: anime.stagger(300), easing: 'easeInOutSine' }, 2000)
+
+                // Scene 1: Studio (0.5–4.5s)
+                .add({ targets: '#scene1', opacity: 1, duration: 500 }, 500)
+                .add({ targets: '#studioSymbol', opacity: [0, 1], scale: [2, 1], duration: 1500, easing: 'easeOutBack' }, 800)
+                .add({ targets: '#studioLine', width: [0, 160], opacity: [0, 1], duration: 800 }, 1800)
+                .add({ targets: '#studioText', opacity: [0, 1], letterSpacing: ['1em', '0.6em'], duration: 1200 }, 2000)
+                .add({ targets: '#studioTag', opacity: [0, 0.6], duration: 800 }, 2800)
+                .add({ targets: '#scene1', opacity: 0, duration: 600 }, 6500)
+
+                // Scene 2: Sanskrit (7–15s)
+                .add({ targets: '#scene2', opacity: 1, duration: 500 }, 7000)
+                .add({
+                    targets: '#sanskritVerse', opacity: [0, 1], scale: [0.92, 1],
+                    duration: 2000,
+                    begin: () => { playChime(440, 0); playChime(659.25, 300); }
+                }, 7500)
+                .add({ targets: '#verseDivider', width: [0, 100], opacity: [0, 1], duration: 800 }, 9000)
+                .add({ targets: '#verseTranslation', opacity: [0, 0.85], translateY: [20, 0], duration: 1200 }, 9500)
+                .add({ targets: '#scene2', opacity: 0, duration: 600 }, 14500)
+
+                // Scene 3: Title (15.5–24s)
+                .add({
+                    targets: '#flashOverlay', opacity: [0, 0.8, 0], duration: 400, easing: 'easeInOutQuad',
+                    begin: () => playImpact()
+                }, 15500)
+                .add({ targets: '#scene3', opacity: 1, duration: 300 }, 15700)
+                .add({ targets: '#titleOm', opacity: [0, 1], scale: [2.5, 1], duration: 1800, easing: 'easeOutBack' }, 15800)
+                .add({
+                    targets: '#titleSanskrit', opacity: [0, 1], translateY: [-30, 0], duration: 1200,
+                    begin: () => playChime(523.25, 0)
+                }, 17200)
+                .add({ targets: '#titleEnglish', opacity: [0, 1], letterSpacing: ['0.9em', '0.35em'], duration: 1200 }, 18300)
+                .add({ targets: '#titleTagline', opacity: [0, 0.7], duration: 800 }, 19500)
+                .add({ targets: '#scene3', opacity: 0, duration: 600 }, 23500)
+
+                // Scene 4: Deities (24–34s) — with elemental bursts
+                .add({ targets: '#scene4', opacity: 1, duration: 300 }, 24000)
+                .add({
+                    targets: '#deity1', opacity: [0, 1], translateY: [60, 0], duration: 900, easing: 'easeOutBack',
+                    begin: () => {
+                        setBgGradient('fire');
+                        const rect = document.getElementById('deity1').getBoundingClientRect();
+                        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 'rgb(255, 107, 53)', 25);
+                        playChime(440, 0);
+                    }
+                }, 24300)
+                .add({
+                    targets: '#deity2', opacity: [0, 1], translateY: [60, 0], duration: 900, easing: 'easeOutBack',
+                    begin: () => {
+                        setBgGradient('lightning');
+                        const rect = document.getElementById('deity2').getBoundingClientRect();
+                        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 'rgb(123, 104, 238)', 25);
+                        playChime(523.25, 0);
+                    }
+                }, 25500)
+                .add({
+                    targets: '#deity3', opacity: [0, 1], translateY: [60, 0], duration: 900, easing: 'easeOutBack',
+                    begin: () => {
+                        setBgGradient('water');
+                        const rect = document.getElementById('deity3').getBoundingClientRect();
+                        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 'rgb(79, 195, 247)', 25);
+                        playChime(659.25, 0);
+                    }
+                }, 26700)
+                .add({
+                    targets: '#deity4', opacity: [0, 1], translateY: [60, 0], duration: 900, easing: 'easeOutBack',
+                    begin: () => {
+                        setBgGradient('sun');
+                        const rect = document.getElementById('deity4').getBoundingClientRect();
+                        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 'rgb(255, 213, 79)', 25);
+                        playChime(783.99, 0);
+                    }
+                }, 27900)
+                .add({
+                    targets: '#scene4', opacity: 0, duration: 600,
+                    begin: () => setBgGradient('default')
+                }, 33500)
+
+                // Scene 5: Features (34.5–42s) — with golden lines
+                .add({ targets: '#scene5', opacity: 1, duration: 300 }, 34500)
+                .add({
+                    targets: '.feature-item', opacity: [0, 1], translateX: [-30, 0],
+                    delay: anime.stagger(600), duration: 700
+                }, 34800)
+                .add({
+                    targets: '.feature-line', width: [0, 30],
+                    delay: anime.stagger(600), duration: 500
+                }, 35000)
+                .add({ targets: '#scene5', opacity: 0, duration: 600 }, 41500)
+
+                // Scene 6: Final (42–50s)
+                .add({
+                    targets: '#flashOverlay', opacity: [0, 1, 0], duration: 600, easing: 'easeInOutQuad',
+                    begin: () => { playImpact(); playChime(523.25, 100); playChime(783.99, 250); playChime(1046.5, 400); }
+                }, 42000)
+                .add({ targets: '#scene6', opacity: 1, duration: 300 }, 42300)
+                .add({ targets: '#finalSanskrit', opacity: [0, 1], scale: [1.5, 1], duration: 1800, easing: 'easeOutBack' }, 42500)
+                .add({ targets: '#finalEnglish', opacity: [0, 1], letterSpacing: ['0.8em', '0.35em'], duration: 1200 }, 44000)
+                .add({ targets: '#finalCta', opacity: [0, 1], duration: 1000 }, 46000);
+
+            // Fade out sacred geo at end
+            timeline.add({ targets: '#sacredGeo', opacity: 0, duration: 2000 }, 43000);
+        }
+
+        function togglePlay() {
+            if (!timeline) createTrailer();
+            if (!audioCtx) { initAudio(); audioEnabled = true; document.getElementById('soundBtn').textContent = '🔊'; playDrone(); }
+
+            if (!isPlaying) {
+                if (timeline.completed) timeline.restart();
+                else timeline.play();
+                isPlaying = true;
+                document.getElementById('playBtn').textContent = '⏸ PAUSE';
+            } else {
+                timeline.pause();
+                isPlaying = false;
+                document.getElementById('playBtn').textContent = '▶ PLAY';
+            }
+        }
+
+        function skipTrailer() {
+            if (!timeline) createTrailer();
+            timeline.seek(timeline.duration);
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+            if (e.code === 'Escape') skipTrailer();
+        });
+
+        createTrailer();
+    </script>
+</body>
+
+</html>

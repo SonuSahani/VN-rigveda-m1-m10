@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rigveda - Cinematic Trailer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BA;
+            --gold-dark: #8B7355;
+            --text: #ECE5D8;
+            --bg-dark: #0a0a15;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: var(--bg-dark);
+            overflow: hidden;
+            color: var(--text);
+            cursor: none;
+        }
+
+        /* Custom cursor */
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s, border-color 0.3s;
+        }
+
+        .custom-cursor::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Main containers */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .overlay-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* Letterbox cinematic bars */
+        .letterbox {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: 12%;
+            background: #000;
+            z-index: 50;
+        }
+
+        .letterbox-top {
+            top: -12%;
+        }
+
+        .letterbox-bottom {
+            bottom: -12%;
+        }
+
+        /* Vignette */
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center,
+                    transparent 40%,
+                    rgba(0, 0, 0, 0.6) 100%);
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        /* Film grain overlay */
+        .film-grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 25;
+            pointer-events: none;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(../%23noise)'/%3E%3C/svg%3E");
+            animation: grain 0.5s steps(10) infinite;
+        }
+
+        @keyframes grain {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            10% {
+                transform: translate(-5%, -10%);
+            }
+
+            20% {
+                transform: translate(-15%, 5%);
+            }
+
+            30% {
+                transform: translate(7%, -25%);
+            }
+
+            40% {
+                transform: translate(-5%, 25%);
+            }
+
+            50% {
+                transform: translate(-15%, 10%);
+            }
+
+            60% {
+                transform: translate(15%, 0%);
+            }
+
+            70% {
+                transform: translate(0%, 15%);
+            }
+
+            80% {
+                transform: translate(3%, 35%);
+            }
+
+            90% {
+                transform: translate(-10%, 10%);
+            }
+        }
+
+        /* Title screen */
+        .title-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+        }
+
+        .sanskrit-title {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(48px, 10vw, 120px);
+            color: var(--gold);
+            text-shadow:
+                0 0 30px rgba(212, 175, 55, 0.5),
+                0 0 60px rgba(212, 175, 55, 0.3);
+            letter-spacing: 0.1em;
+            opacity: 0;
+            transform: scale(1.5);
+        }
+
+        .english-title {
+            font-size: clamp(24px, 5vw, 60px);
+            color: var(--text);
+            letter-spacing: 0.3em;
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .subtitle {
+            font-size: clamp(14px, 2vw, 24px);
+            color: rgba(236, 229, 216, 0.7);
+            letter-spacing: 0.5em;
+            margin-top: 40px;
+            text-transform: uppercase;
+            opacity: 0;
+        }
+
+        /* Narration text */
+        .narration-container {
+            position: fixed;
+            bottom: 20%;
+            left: 10%;
+            right: 10%;
+            text-align: center;
+            z-index: 60;
+            pointer-events: none;
+        }
+
+        .narration-text {
+            font-size: clamp(18px, 3vw, 32px);
+            color: var(--text);
+            line-height: 1.8;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+            opacity: 0;
+        }
+
+        .narration-text .highlight {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .narration-sanskrit {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(24px, 4vw, 48px);
+            color: var(--gold);
+            margin-bottom: 20px;
+            opacity: 0;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Scene title */
+        .scene-title {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 70;
+            text-align: center;
+            opacity: 0;
+        }
+
+        .scene-title h2 {
+            font-size: clamp(36px, 6vw, 80px);
+            color: var(--gold);
+            letter-spacing: 0.2em;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.6);
+        }
+
+        .scene-title p {
+            font-size: clamp(14px, 2vw, 24px);
+            color: var(--text);
+            letter-spacing: 0.4em;
+            margin-top: 15px;
+            text-transform: uppercase;
+        }
+
+        /* Particle effects canvas */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        /* Deity reveal */
+        .deity-reveal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 80;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .deity-silhouette {
+            width: 300px;
+            height: 500px;
+            background: linear-gradient(to top,
+                    rgba(212, 175, 55, 0.3) 0%,
+                    rgba(212, 175, 55, 0.1) 50%,
+                    transparent 100%);
+            clip-path: polygon(50% 0%, 80% 10%, 90% 40%, 95% 60%, 90% 80%, 70% 100%, 30% 100%, 10% 80%, 5% 60%, 10% 40%, 20% 10%);
+            animation: deityGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes deityGlow {
+
+            0%,
+            100% {
+                filter: brightness(1) blur(0px);
+            }
+
+            50% {
+                filter: brightness(1.3) blur(2px);
+            }
+        }
+
+        .deity-name {
+            position: absolute;
+            bottom: 15%;
+            font-size: clamp(36px, 5vw, 72px);
+            color: var(--gold);
+            letter-spacing: 0.2em;
+            text-shadow: 0 0 50px rgba(212, 175, 55, 0.8);
+        }
+
+        /* Flash effect */
+        .flash-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Fade overlay */
+        .fade-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 150;
+            opacity: 1;
+        }
+
+        /* Control buttons */
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 300;
+            display: flex;
+            gap: 15px;
+        }
+
+        .control-btn {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            pointer-events: auto;
+        }
+
+        .control-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Progress bar */
+        .progress-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 300;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+            transition: width 0.1s linear;
+        }
+
+        /* Character sprites */
+        .character-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 55;
+            pointer-events: none;
+        }
+
+        .character-sprite {
+            position: absolute;
+            bottom: -100%;
+            height: 80vh;
+            opacity: 0;
+            filter: brightness(0.8);
+            transition: filter 0.3s;
+        }
+
+        .character-sprite.apsara {
+            left: 30%;
+            transform: translateX(-50%);
+        }
+
+        .character-sprite.gandharva {
+            right: 10%;
+        }
+
+        /* Divine light rays */
+        .divine-rays {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200%;
+            height: 100%;
+            z-index: 5;
+            opacity: 0;
+            background: conic-gradient(from 90deg at 50% 0%,
+                    transparent 0deg,
+                    rgba(255, 200, 100, 0.1) 10deg,
+                    transparent 20deg,
+                    rgba(255, 200, 100, 0.05) 40deg,
+                    transparent 50deg,
+                    rgba(255, 200, 100, 0.1) 70deg,
+                    transparent 80deg,
+                    rgba(255, 200, 100, 0.05) 100deg,
+                    transparent 110deg,
+                    rgba(255, 200, 100, 0.1) 130deg,
+                    transparent 140deg,
+                    rgba(255, 200, 100, 0.05) 160deg,
+                    transparent 180deg);
+            animation: rayRotate 60s linear infinite;
+        }
+
+        @keyframes rayRotate {
+            from {
+                transform: translateX(-50%) rotate(0deg);
+            }
+
+            to {
+                transform: translateX(-50%) rotate(360deg);
+            }
+        }
+
+        /* Mandala decoration */
+        .mandala-bg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150vmax;
+            height: 150vmax;
+            z-index: 2;
+            opacity: 0;
+            background: radial-gradient(circle,
+                    transparent 30%,
+                    rgba(212, 175, 55, 0.02) 40%,
+                    transparent 50%,
+                    rgba(212, 175, 55, 0.01) 60%,
+                    transparent 70%);
+            animation: mandalaRotate 120s linear infinite;
+        }
+
+        @keyframes mandalaRotate {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="cursor"></div>
+
+    <!-- Fade Overlay -->
+    <div class="fade-overlay" id="fadeOverlay"></div>
+
+    <!-- Flash Overlay -->
+    <div class="flash-overlay" id="flashOverlay"></div>
+
+    <!-- Letterbox Bars -->
+    <div class="letterbox letterbox-top" id="letterboxTop"></div>
+    <div class="letterbox letterbox-bottom" id="letterboxBottom"></div>
+
+    <!-- 3D Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Mandala Background -->
+    <div class="mandala-bg" id="mandalaBg"></div>
+
+    <!-- Divine Light Rays -->
+    <div class="divine-rays" id="divineRays"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Vignette -->
+    <div class="vignette"></div>
+
+    <!-- Film Grain -->
+    <div class="film-grain"></div>
+
+    <!-- Title Container -->
+    <div class="title-container" id="titleContainer">
+        <div class="sanskrit-title" id="sanskritTitle">ऋग्वेद</div>
+        <div class="english-title" id="englishTitle">RIGVEDA</div>
+        <div class="subtitle" id="subtitle">The Book of Hymns</div>
+    </div>
+
+    <!-- Scene Title -->
+    <div class="scene-title" id="sceneTitle">
+        <h2 id="sceneTitleText">MANDALA I</h2>
+        <p id="sceneSubtitleText">Hymns to Agni</p>
+    </div>
+
+    <!-- Character Container -->
+    <div class="character-container">
+        <img class="character-sprite apsara" id="apsaraSprite" src="../sprite/apa/apsara_guiding_glow.png" alt="Apsara">
+        <img class="character-sprite gandharva" id="gandharvaSprite" src="../sprite/gan/gandharva_Explaining Pose.png"
+            alt="Gandharva">
+    </div>
+
+    <!-- Narration Container -->
+    <div class="narration-container" id="narrationContainer">
+        <div class="narration-sanskrit" id="narrationSanskrit"></div>
+        <div class="narration-text" id="narrationText"></div>
+    </div>
+
+    <!-- Deity Reveal -->
+    <div class="deity-reveal" id="deityReveal">
+        <div class="deity-silhouette"></div>
+        <div class="deity-name" id="deityName">AGNI</div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <button class="control-btn" id="playBtn" onclick="playTrailer()">▶ PLAY</button>
+        <button class="control-btn" id="skipBtn" onclick="skipToEnd()">⏭ SKIP</button>
+        <button class="control-btn" id="replayBtn" onclick="replayTrailer()" style="display: none;">↺ REPLAY</button>
+    </div>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <script>
+        // ========================================
+        // INITIALIZATION
+        // ========================================
+
+        let scene, camera, renderer;
+        let particles, nebulae = [];
+        let masterTimeline;
+        let isPlaying = false;
+
+        // Particle system
+        const particleCanvas = document.getElementById('particle-canvas');
+        const pCtx = particleCanvas.getContext('2d');
+        let floatingParticles = [];
+
+        function init() {
+            // Resize particle canvas
+            particleCanvas.width = window.innerWidth;
+            particleCanvas.height = window.innerHeight;
+
+            // Initialize Three.js
+            initThreeJS();
+
+            // Initialize particles
+            initFloatingParticles();
+
+            // Custom cursor
+            initCursor();
+
+            // Start particle animation
+            animateParticles();
+
+            // Create master timeline
+            createMasterTimeline();
+
+            console.log('Cinematic Trailer Initialized');
+        }
+
+        // ========================================
+        // THREE.JS SCENE
+        // ========================================
+
+        function initThreeJS() {
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x0a0a15, 0.0008);
+
+            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 10000);
+            camera.position.set(0, 0, 500);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+            // Create starfield
+            createStarfield();
+
+            // Create nebulae
+            createNebulae();
+
+            // Animate
+            animateThreeJS();
+        }
+
+        function createStarfield() {
+            const starGeometry = new THREE.BufferGeometry();
+            const starCount = 5000;
+            const positions = new Float32Array(starCount * 3);
+            const colors = new Float32Array(starCount * 3);
+            const sizes = new Float32Array(starCount);
+
+            for (let i = 0; i < starCount; i++) {
+                const i3 = i * 3;
+                positions[i3] = (Math.random() - 0.5) * 4000;
+                positions[i3 + 1] = (Math.random() - 0.5) * 4000;
+                positions[i3 + 2] = (Math.random() - 0.5) * 4000;
+
+                const brightness = 0.5 + Math.random() * 0.5;
+                colors[i3] = brightness;
+                colors[i3 + 1] = brightness * 0.95;
+                colors[i3 + 2] = brightness * 0.9;
+
+                sizes[i] = Math.random() * 2;
+            }
+
+            starGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            starGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            starGeometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+            const starMaterial = new THREE.PointsMaterial({
+                size: 2,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.8,
+                sizeAttenuation: true
+            });
+
+            particles = new THREE.Points(starGeometry, starMaterial);
+            scene.add(particles);
+        }
+
+        function createNebulae() {
+            const nebulaColors = [0x6633aa, 0x3366aa, 0xaa3366, 0xd4af37];
+
+            for (let i = 0; i < 4; i++) {
+                const nebulaGeometry = new THREE.SphereGeometry(200 + Math.random() * 200, 32, 32);
+                const nebulaMaterial = new THREE.MeshBasicMaterial({
+                    color: nebulaColors[i],
+                    transparent: true,
+                    opacity: 0.1,
+                    side: THREE.DoubleSide
+                });
+
+                const nebula = new THREE.Mesh(nebulaGeometry, nebulaMaterial);
+                nebula.position.set(
+                    (Math.random() - 0.5) * 1500,
+                    (Math.random() - 0.5) * 1000,
+                    -500 - Math.random() * 1000
+                );
+                nebula.userData = {
+                    rotationSpeed: (Math.random() - 0.5) * 0.001,
+                    floatSpeed: Math.random() * 0.0005
+                };
+
+                scene.add(nebula);
+                nebulae.push(nebula);
+            }
+        }
+
+        function animateThreeJS() {
+            requestAnimationFrame(animateThreeJS);
+
+            // Rotate starfield slowly
+            if (particles) {
+                particles.rotation.y += 0.0001;
+                particles.rotation.x += 0.00005;
+            }
+
+            // Animate nebulae
+            nebulae.forEach(nebula => {
+                nebula.rotation.y += nebula.userData.rotationSpeed;
+                nebula.position.y += Math.sin(Date.now() * nebula.userData.floatSpeed) * 0.1;
+            });
+
+            renderer.render(scene, camera);
+        }
+
+        // ========================================
+        // FLOATING PARTICLES
+        // ========================================
+
+        function initFloatingParticles() {
+            for (let i = 0; i < 100; i++) {
+                floatingParticles.push({
+                    x: Math.random() * particleCanvas.width,
+                    y: Math.random() * particleCanvas.height,
+                    size: 1 + Math.random() * 3,
+                    speedX: (Math.random() - 0.5) * 0.5,
+                    speedY: -0.5 - Math.random() * 1,
+                    opacity: 0.3 + Math.random() * 0.5,
+                    hue: 40 + Math.random() * 20
+                });
+            }
+        }
+
+        function animateParticles() {
+            pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+
+            floatingParticles.forEach(p => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+
+                if (p.y < -10) {
+                    p.y = particleCanvas.height + 10;
+                    p.x = Math.random() * particleCanvas.width;
+                }
+
+                pCtx.beginPath();
+                pCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                pCtx.fillStyle = `hsla(${p.hue}, 80%, 60%, ${p.opacity})`;
+                pCtx.fill();
+            });
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        // ========================================
+        // CUSTOM CURSOR
+        // ========================================
+
+        function initCursor() {
+            const cursor = document.getElementById('cursor');
+
+            document.addEventListener('mousemove', (e) => {
+                gsap.to(cursor, {
+                    x: e.clientX,
+                    y: e.clientY,
+                    duration: 0.1
+                });
+            });
+        }
+
+        // ========================================
+        // MASTER TIMELINE
+        // ========================================
+
+        function createMasterTimeline() {
+            masterTimeline = gsap.timeline({
+                paused: true,
+                onUpdate: updateProgress,
+                onComplete: onTrailerComplete
+            });
+
+            // Duration markers (in seconds)
+            const FADE_IN = 0;
+            const TITLE_START = 2;
+            const TITLE_END = 8;
+            const NARRATION_1 = 9;
+            const SCENE_1 = 14;
+            const DEITY_REVEAL = 18;
+            const NARRATION_2 = 23;
+            const CHARACTER_REVEAL = 28;
+            const FINAL_TITLE = 35;
+            const END = 42;
+
+            // === SCENE 1: Opening ===
+            masterTimeline
+                // Fade in from black
+                .to('#fadeOverlay', { opacity: 0, duration: 2 }, FADE_IN)
+
+                // Letterbox animation
+                .to('#letterboxTop', { y: '100%', duration: 1.5, ease: 'power2.out' }, FADE_IN)
+                .to('#letterboxBottom', { y: '-100%', duration: 1.5, ease: 'power2.out' }, FADE_IN)
+
+                // Mandala background fade in
+                .to('#mandalaBg', { opacity: 0.3, duration: 3 }, FADE_IN + 1)
+
+                // Divine rays
+                .to('#divineRays', { opacity: 0.5, duration: 2 }, FADE_IN + 2)
+
+            // === SCENE 2: Title Reveal ===
+            masterTimeline
+                .to('#titleContainer', { opacity: 1, duration: 0.5 }, TITLE_START)
+                .to('#sanskritTitle', {
+                    opacity: 1,
+                    scale: 1,
+                    duration: 2,
+                    ease: 'power3.out'
+                }, TITLE_START)
+                .to('#englishTitle', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1.5,
+                    ease: 'power2.out'
+                }, TITLE_START + 1)
+                .to('#subtitle', {
+                    opacity: 1,
+                    duration: 1,
+                    ease: 'power2.out'
+                }, TITLE_START + 2)
+
+                // Title fade out
+                .to('#titleContainer', { opacity: 0, duration: 1 }, TITLE_END)
+
+            // === SCENE 3: First Narration ===
+            masterTimeline
+                .call(() => {
+                    document.getElementById('narrationSanskrit').textContent = 'अग्निमीळे पुरोहितं';
+                    document.getElementById('narrationText').innerHTML =
+                        'I praise <span class="highlight">Agni</span>, the chosen priest...';
+                }, [], NARRATION_1)
+                .to('#narrationSanskrit', { opacity: 1, duration: 1 }, NARRATION_1)
+                .to('#narrationText', { opacity: 1, duration: 1 }, NARRATION_1 + 0.5)
+                .to('#narrationSanskrit', { opacity: 0, duration: 0.5 }, NARRATION_1 + 4)
+                .to('#narrationText', { opacity: 0, duration: 0.5 }, NARRATION_1 + 4)
+
+            // === SCENE 4: Scene Title ===
+            masterTimeline
+                .to('#sceneTitle', { opacity: 1, duration: 0.5 }, SCENE_1)
+                .from('#sceneTitleText', {
+                    letterSpacing: '1em',
+                    opacity: 0,
+                    duration: 1.5,
+                    ease: 'power2.out'
+                }, SCENE_1)
+                .from('#sceneSubtitleText', {
+                    y: 20,
+                    opacity: 0,
+                    duration: 1
+                }, SCENE_1 + 0.5)
+                .to('#sceneTitle', { opacity: 0, duration: 0.5 }, SCENE_1 + 3)
+
+            // === SCENE 5: Deity Reveal ===
+            masterTimeline
+                // Flash
+                .to('#flashOverlay', { opacity: 0.8, duration: 0.1 }, DEITY_REVEAL)
+                .to('#flashOverlay', { opacity: 0, duration: 0.3 }, DEITY_REVEAL + 0.1)
+
+                // Camera shake
+                .call(() => shakeCamera(500), [], DEITY_REVEAL)
+
+                // Deity silhouette
+                .to('#deityReveal', { opacity: 1, duration: 0.5 }, DEITY_REVEAL + 0.2)
+                .from('.deity-silhouette', {
+                    scale: 0.5,
+                    opacity: 0,
+                    duration: 1,
+                    ease: 'back.out(1.5)'
+                }, DEITY_REVEAL + 0.3)
+                .from('#deityName', {
+                    y: 50,
+                    opacity: 0,
+                    duration: 1,
+                    ease: 'power2.out'
+                }, DEITY_REVEAL + 0.8)
+                .to('#deityReveal', { opacity: 0, duration: 0.5 }, DEITY_REVEAL + 4)
+
+            // === SCENE 6: Second Narration ===
+            masterTimeline
+                .call(() => {
+                    document.getElementById('narrationSanskrit').textContent = 'यज्ञस्य देवमृत्विजम्';
+                    document.getElementById('narrationText').innerHTML =
+                        'God of the sacrifice, the priest who offers...';
+                }, [], NARRATION_2)
+                .to('#narrationSanskrit', { opacity: 1, duration: 1 }, NARRATION_2)
+                .to('#narrationText', { opacity: 1, duration: 1 }, NARRATION_2 + 0.5)
+                .to('#narrationSanskrit', { opacity: 0, duration: 0.5 }, NARRATION_2 + 4)
+                .to('#narrationText', { opacity: 0, duration: 0.5 }, NARRATION_2 + 4)
+
+            // === SCENE 7: Character Reveal ===
+            masterTimeline
+                .to('#apsaraSprite', {
+                    bottom: 0,
+                    opacity: 1,
+                    duration: 1.5,
+                    ease: 'power2.out'
+                }, CHARACTER_REVEAL)
+                .to('#gandharvaSprite', {
+                    bottom: 0,
+                    opacity: 1,
+                    duration: 1.5,
+                    ease: 'power2.out'
+                }, CHARACTER_REVEAL + 0.5)
+
+                // Narration with characters
+                .call(() => {
+                    document.getElementById('narrationText').innerHTML =
+                        'Your guides through the <span class="highlight">ancient hymns</span>...';
+                }, [], CHARACTER_REVEAL + 2)
+                .to('#narrationText', { opacity: 1, duration: 1 }, CHARACTER_REVEAL + 2)
+                .to('#narrationText', { opacity: 0, duration: 0.5 }, CHARACTER_REVEAL + 5)
+
+            // === SCENE 8: Final Title ===
+            masterTimeline
+                // Flash transition
+                .to('#flashOverlay', { opacity: 1, duration: 0.3 }, FINAL_TITLE)
+                .set('#apsaraSprite', { opacity: 0 })
+                .set('#gandharvaSprite', { opacity: 0 })
+
+                // Final title setup
+                .call(() => {
+                    document.getElementById('sanskritTitle').textContent = 'ऋग्वेद';
+                    document.getElementById('englishTitle').textContent = 'RIGVEDA';
+                    document.getElementById('subtitle').textContent = 'Experience the Divine';
+
+                    gsap.set('#sanskritTitle', { opacity: 0, scale: 1.2 });
+                    gsap.set('#englishTitle', { opacity: 0, y: 20 });
+                    gsap.set('#subtitle', { opacity: 0 });
+                }, [], FINAL_TITLE + 0.3)
+
+                .to('#flashOverlay', { opacity: 0, duration: 0.5 }, FINAL_TITLE + 0.3)
+                .to('#titleContainer', { opacity: 1, duration: 0.5 }, FINAL_TITLE + 0.5)
+                .to('#sanskritTitle', { opacity: 1, scale: 1, duration: 1.5 }, FINAL_TITLE + 0.8)
+                .to('#englishTitle', { opacity: 1, y: 0, duration: 1 }, FINAL_TITLE + 1.5)
+                .to('#subtitle', { opacity: 1, duration: 1 }, FINAL_TITLE + 2.5)
+
+            // === END: Fade out ===
+            masterTimeline
+                .to('#fadeOverlay', { opacity: 1, duration: 2 }, END);
+        }
+
+        // ========================================
+        // EFFECTS
+        // ========================================
+
+        function shakeCamera(duration) {
+            gsap.to(camera.position, {
+                x: (Math.random() - 0.5) * 20,
+                y: (Math.random() - 0.5) * 20,
+                duration: 0.05,
+                repeat: Math.floor(duration / 50),
+                yoyo: true,
+                onComplete: () => {
+                    gsap.to(camera.position, { x: 0, y: 0, duration: 0.2 });
+                }
+            });
+        }
+
+        // ========================================
+        // CONTROLS
+        // ========================================
+
+        function updateProgress() {
+            const progress = (masterTimeline.time() / masterTimeline.duration()) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function onTrailerComplete() {
+            document.getElementById('playBtn').style.display = 'none';
+            document.getElementById('skipBtn').style.display = 'none';
+            document.getElementById('replayBtn').style.display = 'block';
+            isPlaying = false;
+        }
+
+        function playTrailer() {
+            if (!isPlaying) {
+                isPlaying = true;
+                document.getElementById('playBtn').textContent = '⏸ PAUSE';
+                masterTimeline.play();
+            } else {
+                isPlaying = false;
+                document.getElementById('playBtn').textContent = '▶ PLAY';
+                masterTimeline.pause();
+            }
+        }
+
+        function skipToEnd() {
+            masterTimeline.progress(1);
+        }
+
+        function replayTrailer() {
+            document.getElementById('replayBtn').style.display = 'none';
+            document.getElementById('playBtn').style.display = 'block';
+            document.getElementById('skipBtn').style.display = 'block';
+            document.getElementById('playBtn').textContent = '▶ PLAY';
+
+            masterTimeline.restart();
+            masterTimeline.pause();
+            isPlaying = false;
+        }
+
+        // ========================================
+        // RESIZE
+        // ========================================
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            particleCanvas.width = window.innerWidth;
+            particleCanvas.height = window.innerHeight;
+        });
+
+        // ========================================
+        // KEYBOARD
+        // ========================================
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                playTrailer();
+            } else if (e.code === 'Escape') {
+                skipToEnd();
+            }
+        });
+
+        // Initialize
+        init();
+    </script>
+</body>
+
+</html>

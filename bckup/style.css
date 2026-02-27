@@ -1,0 +1,4073 @@
+:root {
+    --primary: #5c9ce6;
+    /* Slightly lighter/vibrant blue */
+    --accent: #ffd700;
+    --bg-dark: #0a081c;
+    /* Deeper dark */
+    --bg-mid: #25204a;
+    --bg-light: #4a4575;
+    --text: #f0f0f5;
+    --panel: rgba(12, 12, 24, 0.75);
+    --glass: rgba(255, 255, 255, 0.06);
+    /* Sprite layout targets: 70% visible, 20% behind dialogue, 10% below */
+    --sprite-total: 100vh;
+    --sprite-hidden-below: 10vh;
+    --font-heading: 'Cinzel', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: var(--font-body);
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-mid) 50%, var(--bg-light) 100%);
+    color: var(--text);
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.stage {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden
+}
+
+/* Background layers - Fixed aspect ratio */
+.bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-size: cover;
+    background-position: center;
+    transition: opacity .9s ease, filter .9s ease;
+    opacity: 0;
+    filter: blur(0px);
+    z-index: 0
+}
+
+.bg.show {
+    opacity: 1
+}
+
+/* cinematic lines */
+.cinematic {
+    position: absolute;
+    left: 50%;
+    top: 12%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 7;
+    pointer-events: none
+}
+
+.cine-line {
+    font-size: 1.25rem;
+    max-width: 1100px;
+    color: rgba(255, 255, 255, 0.95);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: all .85s ease
+}
+
+/* sprites with animations - Responsive sizing */
+.sprite {
+    position: absolute;
+    bottom: calc(0px - var(--sprite-hidden-below));
+    z-index: 5;
+    transition: all .6s ease;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    filter: brightness(0.7);
+    height: var(--sprite-total);
+    width: auto;
+}
+
+.sprite.show {
+    opacity: 1;
+    visibility: visible
+}
+
+.sprite.player {
+    left: 28px
+}
+
+.sprite.apsara {
+    left: 50%;
+    transform: translateX(-50%)
+}
+
+.sprite.gandharva {
+    right: 28px
+}
+
+.sprite.center {
+    left: 50%;
+    transform: translateX(-50%)
+}
+
+/* Breathing animation - for sprites without horizontal transform */
+@keyframes breathing {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-5px) scale(1.02);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Breathing animation - for centered sprites (with translateX) */
+@keyframes breathingCentered {
+    0% {
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(-5px) scale(1.02);
+    }
+
+    100% {
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}
+
+.sprite.breathing {
+    animation: breathing 4s ease-in-out infinite;
+}
+
+/* Apply centered breathing animation to sprites that need horizontal centering */
+.sprite.apsara.breathing,
+.sprite.center.breathing {
+    animation: breathingCentered 4s ease-in-out infinite;
+}
+
+/* Speaking highlight - Speaker normal, non-speaker darkened */
+.sprite.speaking {
+    filter: brightness(1);
+}
+
+.sprite.non-speaking {
+    filter: brightness(0.95);
+}
+
+/* Emotion effects - NO HUE CHANGES, only brightness adjustments */
+.sprite.happy {
+    filter: brightness(1.1);
+}
+
+.sprite.serious {
+    filter: brightness(0.9);
+}
+
+.sprite.thoughtful {
+    filter: brightness(1.05);
+}
+
+/* dialogue */
+.dialogue {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 24px;
+    height: clamp(180px, 22vh, 260px);
+    background: rgba(12, 12, 20, 0.85);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.speaker {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+}
+
+.text {
+    flex: 1;
+    font-size: 1.05rem;
+    line-height: 1.45;
+    color: var(--text);
+    white-space: pre-wrap;
+    padding-left: 12px;
+    border-left: 3px solid rgba(255, 215, 0, 0.12);
+    overflow: auto
+}
+
+.text .mantra-hl {
+    color: var(--accent);
+    background: rgba(255, 215, 0, 0.10);
+    padding: 0 2px;
+    border-radius: 3px;
+    text-shadow: 0 0 6px rgba(255, 215, 0, 0.35)
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px
+}
+
+/* Button Base (Genshin Style - Generic) */
+.btn {
+    background: #ECE5D8;
+    /* Off-white/Beige */
+    border: 2px solid #D3BC8E;
+    /* Gold border */
+    padding: 10px 24px;
+    border-radius: 50px;
+    /* Pill shape */
+    color: #3B4255;
+    /* Dark grey/blue text */
+    cursor: pointer;
+    font-weight: 700;
+    font-family: var(--font-body);
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    border-color: #FFF;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Primary Action Button (Gold Gradient - Start/Continue) */
+.btn-primary {
+    background: linear-gradient(180deg, #F4D79D 0%, #E3BA71 100%);
+    color: #544128;
+    /* Dark brown */
+    border: 2px solid #FFF;
+    font-size: 1.1rem;
+    padding: 14px 32px;
+    box-shadow: 0 0 15px rgba(227, 186, 113, 0.4);
+}
+
+/* Social Buttons */
+.btn-social {
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    padding: 8px 18px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn-support {
+    background: linear-gradient(135deg, #FF7E7E, #D64545);
+}
+
+.btn-follow {
+    background: linear-gradient(135deg, #64B5F6, #1976D2);
+}
+
+.btn-share {
+    background: linear-gradient(135deg, #81C784, #388E3C);
+}
+
+/* FAB override for Genshin style */
+.fab {
+    border: 2px solid #D3BC8E;
+    background: linear-gradient(135deg, #3A366B, #25204A);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.fab:hover {
+    border-color: #FFF;
+    transform: scale(1.1) rotate(5deg);
+}
+
+
+/* choices overlay */
+.choices {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    /* Centered */
+    transform: translate(-50%, -50%);
+    z-index: 12;
+    background: transparent;
+    /* Clean container */
+    padding: 0;
+    border-radius: 0;
+    display: none;
+    width: auto;
+    max-width: min(600px, 95vw);
+    min-width: min(320px, 90vw);
+    box-shadow: none;
+}
+
+.choices.show {
+    display: block
+}
+
+#choiceTitle,
+#puzzleTitle {
+    color: #ECE5D8;
+    /* Off-white text */
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 1.4rem;
+    font-family: var(--font-heading);
+    /* Subtle background plate fading at edges */
+    background: linear-gradient(90deg, transparent, rgba(20, 22, 40, 0.7), transparent);
+    padding: 8px 0;
+    /* Soft dark glow/outline instead of hard shadow */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6), 0 0 10px rgba(211, 188, 142, 0.3);
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid rgba(211, 188, 142, 0);
+    border-bottom: 1px solid rgba(211, 188, 142, 0);
+    /* Animated shine hint */
+    transition: all 0.3s ease;
+}
+
+.choice-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+}
+
+.choice {
+    padding: 16px 32px;
+    border-radius: 50px;
+    /* Pill shape */
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: linear-gradient(90deg, rgba(30, 32, 50, 0.9), rgba(40, 42, 60, 0.95), rgba(30, 32, 50, 0.9));
+    cursor: pointer;
+    font-weight: 600;
+    color: #ECE5D8;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    font-size: 1.05rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.choice:hover {
+    background: linear-gradient(90deg, rgba(40, 42, 60, 0.95), rgba(60, 62, 80, 0.98), rgba(40, 42, 60, 0.95));
+    border-color: #D3BC8E;
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(211, 188, 142, 0.3);
+}
+
+.choice::before {
+    content: '✨';
+    margin-right: 8px;
+    /* Force emoji to be monochrome gold using text-shadow trick */
+    color: transparent;
+    text-shadow: 0 0 0 #D3BC8E;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.choice:hover::before {
+    opacity: 1;
+}
+
+/* Enhanced puzzle styles */
+.mantra-puzzle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.puzzle-hint {
+    background: rgba(211, 188, 142, 0.15);
+    border: 1px dashed rgba(211, 188, 142, 0.4);
+    padding: 10px 16px;
+    border-radius: 12px;
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: #ECE5D8;
+    text-align: center;
+}
+
+.hymn-display {
+    background: rgba(30, 32, 50, 0.6);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.hymn-title {
+    color: #D3BC8E;
+    font-weight: bold;
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+    font-family: var(--font-heading);
+    border-bottom: 1px solid rgba(211, 188, 142, 0.2);
+    padding-bottom: 8px;
+}
+
+.hymn-sanskrit {
+    font-style: italic;
+    margin-bottom: 12px;
+    line-height: 1.6;
+    color: #FFF;
+    font-size: 1.1rem;
+}
+
+.hymn-translation {
+    font-size: 1rem;
+    color: rgba(236, 229, 216, 0.9);
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.meaning-modal {
+    max-width: min(700px, 95vw);
+    width: 90%;
+    max-height: 85vh;
+    z-index: 200;
+}
+
+.meaning-content {
+    max-height: 70vh;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.meaning-section {
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.meaning-section h4 {
+    color: #D3BC8E;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.deity-tags,
+.theme-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.deity-tag {
+    background: rgba(74, 144, 226, 0.15);
+    border: 1px solid rgba(74, 144, 226, 0.3);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #A0CFFF;
+}
+
+.theme-tag {
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #F0E68C;
+}
+
+.puzzle-controls {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.hint-btn,
+.skip-btn {
+    border-radius: 24px;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+}
+
+.hint-btn {
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    color: #F0E68C;
+}
+
+.hint-btn:hover {
+    background: rgba(255, 215, 0, 0.2);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+}
+
+.skip-btn {
+    background: rgba(255, 100, 100, 0.1);
+    border: 1px solid rgba(255, 100, 100, 0.4);
+    color: #FFB0B0;
+}
+
+.skip-btn:hover {
+    background: rgba(255, 100, 100, 0.2);
+    box-shadow: 0 0 10px rgba(255, 100, 100, 0.2);
+}
+
+/* HUD */
+.hud,
+.hymn-info {
+    position: fixed;
+    top: 18px;
+    background: rgba(12, 12, 24, 0.6);
+    padding: 12px 16px;
+    border-radius: 24px;
+    /* Pill shape */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 11;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.hud {
+    left: 18px;
+}
+
+.hymn-info {
+    right: 18px;
+}
+
+.hud .line,
+.hymn-info .line {
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+}
+
+.hymn-info .mantra {
+    font-style: italic;
+    color: #D3BC8E;
+    margin-top: 4px;
+    text-shadow: 0 0 5px rgba(211, 188, 142, 0.3);
+}
+
+/* FABs */
+.fab {
+    position: fixed;
+    right: 18px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 30% 30%, #4A4575, #25204A);
+    border: 2px solid #D3BC8E;
+    color: #ECE5D8;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    z-index: 11;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fab:hover {
+    transform: scale(1.15) rotate(10deg);
+    box-shadow: 0 0 15px rgba(211, 188, 142, 0.5);
+    border-color: #FFF;
+    color: #FFF;
+}
+
+/* Visual Novel Style Button Placement (PC) - Above Dialogue Box */
+@media (min-width: 601px) {
+
+    #menuBtn,
+    #codexBtn,
+    #saveBtn,
+    #vnMenuBtn,
+    #fullscreenBtn,
+    #viewerBtn {
+        top: auto !important;
+        bottom: 220px !important;
+        /* Positioned above the 200px dialogue box */
+        right: auto !important;
+    }
+
+    /* Horizontal layout */
+    #menuBtn {
+        right: 20px !important;
+    }
+
+    #codexBtn {
+        right: 80px !important;
+    }
+
+    #saveBtn {
+        right: 140px !important;
+    }
+
+    #vnMenuBtn {
+        right: 200px !important;
+    }
+
+    #fullscreenBtn {
+        right: 260px !important;
+    }
+
+    #viewerBtn {
+        right: 320px !important;
+    }
+}
+
+/* Fallback for when no media query matches (default previous stacking) or reset for mobile logic below */
+#menuBtn {
+    bottom: 24px
+}
+
+#codexBtn {
+    bottom: 90px
+}
+
+#saveBtn {
+    bottom: 156px
+}
+
+#vnMenuBtn {
+    bottom: 222px
+}
+
+#fullscreenBtn {
+    bottom: 288px
+}
+
+#viewerBtn {
+    bottom: 354px
+}
+
+#mobileMenuBtn {
+    display: none;
+    bottom: 24px
+}
+
+/* modals */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 150;
+    backdrop-filter: blur(5px);
+}
+
+.modal.show {
+    display: flex
+}
+
+.panel {
+    background: linear-gradient(135deg, rgba(25, 25, 40, 0.95), rgba(15, 12, 30, 0.98));
+    padding: 32px;
+    border-radius: 24px;
+    max-width: min(90%, 800px);
+    max-height: 86%;
+    overflow: auto;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    color: var(--text);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(16px);
+}
+
+.panel h3 {
+    margin: 0 0 24px 0;
+    color: #D3BC8E;
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    border-bottom: 2px solid rgba(211, 188, 142, 0.2);
+    padding-bottom: 16px;
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-top: 12px
+}
+
+/* toast */
+#toast {
+    position: fixed;
+    right: 18px;
+    top: 18px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #fff;
+    z-index: 22;
+    display: none
+}
+
+/* Glyph styles for puzzle */
+.glyph {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(20, 22, 40, 0.85);
+    /* Much darker/opaque background */
+    border: 1px solid rgba(211, 188, 142, 0.4);
+    /* Gold-tinted visible border */
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    color: #ECE5D8;
+    font-size: 1.2rem;
+}
+
+.glyph:hover {
+    background: rgba(74, 144, 226, 0.2);
+    transform: scale(1.05);
+}
+
+.glyph.selected {
+    background: rgba(255, 215, 0, 0.3);
+    border-color: #FFD700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+    transform: scale(1.05);
+}
+
+/* VN Menu Overlay - Genshin Style */
+#vnOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    /* Lighter dark overlay */
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 30;
+    backdrop-filter: blur(16px);
+    /* Strong blur */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#vnPanel {
+    background: linear-gradient(180deg, rgba(30, 32, 50, 0.95), rgba(20, 22, 40, 0.98));
+    padding: 32px;
+    border-radius: 24px;
+    /* Large rounded corners */
+    max-width: 480px;
+    width: 90%;
+    border: 2px solid #D3BC8E;
+    /* Gold border */
+    color: #ECE5D8;
+    box-shadow: 0 0 30px rgba(211, 188, 142, 0.15), 0 20px 60px rgba(0, 0, 0, 0.6);
+    font-family: Inter, "Segoe UI", Roboto, system-ui, sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative corner accents for panel (pseudo-elements) */
+#vnPanel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #D3BC8E, transparent);
+    opacity: 0.8;
+}
+
+#vnTitle {
+    margin: 0 0 24px 0;
+    color: #D3BC8E;
+    /* Gold */
+    text-align: center;
+    font-size: 2rem;
+    font-family: var(--font-heading);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(211, 188, 142, 0.3);
+    padding-bottom: 16px;
+}
+
+#vnBtnGrid {
+    display: grid;
+    gap: 12px;
+}
+
+/* Settings Panel Styles */
+.settings-group {
+    margin-bottom: 20px;
+}
+
+.settings-group h4 {
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.settings-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.slider {
+    width: 150px;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    border: none;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.2);
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked+.toggle-slider {
+    background-color: var(--accent);
+}
+
+input:checked+.toggle-slider:before {
+    transform: translateX(26px);
+}
+
+/* Save/Load Slots */
+.save-slots {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.save-slot {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.save-slot:hover {
+    background: rgba(74, 144, 226, 0.2);
+}
+
+.save-slot-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--accent);
+}
+
+.save-slot-info {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Gallery Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.gallery-item {
+    aspect-ratio: 16/9;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+}
+
+.gallery-item.locked {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Splash Screen */
+#splash {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: url('bg/Library of Hymns.jpg') center/cover no-repeat;
+    text-align: center;
+    padding: 24px;
+}
+
+#splash:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 8, 26, 0.85), rgba(18, 16, 40, 0.85));
+}
+
+#splash>* {
+    position: relative
+}
+
+.splash-title {
+    font-size: 3.5rem;
+    margin: 0 0 15px 0;
+    color: var(--accent);
+    font-family: var(--font-heading);
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    letter-spacing: 0.1em;
+}
+
+.splash-sub {
+    opacity: 0.85;
+    margin: 0 0 20px 0
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: all .6s ease
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0)
+}
+
+.splash-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Achievements */
+.achievement-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.achievement {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.achievement-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    font-size: 1.2rem;
+}
+
+.achievement-info {
+    flex: 1;
+}
+
+.achievement-title {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.achievement-desc {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.achievement.locked .achievement-icon {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.achievement.locked .achievement-title,
+.achievement.locked .achievement-desc {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Mobile Menu Dropdown */
+.mobile-menu-dropdown {
+    position: fixed;
+    right: 18px;
+    bottom: 70px;
+    z-index: 15;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--panel);
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.mobile-menu-dropdown.show {
+    display: flex
+}
+
+.mobile-menu-dropdown .fab {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 44px;
+    height: 44px;
+    margin: 0
+}
+
+@media (max-width:800px) {
+    .sprite.player {
+        left: 6px
+    }
+
+    .sprite {
+        height: calc(var(--sprite-total) - 6vh)
+    }
+
+    .dialogue {
+        left: 10px;
+        right: 10px
+    }
+
+    .choices {
+        min-width: 320px
+    }
+
+    /* Prevent HUD overlap on mobile */
+    .hud {
+        max-width: calc(50% - 20px);
+        font-size: 0.85rem;
+        padding: 8px 10px
+    }
+
+    .hymn-info {
+        max-width: calc(50% - 20px);
+        font-size: 0.85rem;
+        padding: 8px 10px;
+        top: 18px
+    }
+
+    /* Show Auto and Skip on mobile with compact styling */
+    #autoBtn,
+    #skipBtn {
+        display: inline-flex !important;
+        padding: 8px 12px !important;
+        font-size: 0.85rem !important;
+        min-height: 36px !important;
+    }
+
+    /* Make all control buttons compact on mobile to fit */
+    .controls .btn {
+        padding: 8px 12px !important;
+        font-size: 0.9rem !important;
+        min-height: 40px !important;
+    }
+
+    /* Move dialogue box up to avoid mobile nav bar */
+    .dialogue {
+        bottom: 80px
+    }
+
+    /* Mobile menu button position - above dialogue box to avoid overlap */
+    /* Mobile menu button position - top right */
+    #mobileMenuBtn {
+        top: 18px !important;
+        bottom: auto !important;
+        display: flex !important
+    }
+
+    .mobile-menu-dropdown {
+        top: 80px;
+        bottom: auto;
+    }
+
+    /* Hide individual FABs on mobile */
+    #menuBtn,
+    #codexBtn,
+    #saveBtn,
+    #vnMenuBtn,
+    #fullscreenBtn {
+        display: none !important
+    }
+}
+
+@media (max-width: 600px) {
+
+    /* On very small screens, stack HUDs vertically */
+    .hud {
+        max-width: calc(100% - 36px);
+        left: 18px;
+        top: 18px
+    }
+
+    .hymn-info {
+        max-width: calc(100% - 36px);
+        left: 18px;
+        top: 70px;
+        right: auto
+    }
+
+    .mantra-puzzle {
+        gap: 8px;
+    }
+
+    .glyph {
+        width: 60px;
+        height: 60px;
+        font-size: 0.9rem;
+    }
+
+    .choices {
+        min-width: 280px;
+        padding: 12px;
+    }
+
+    .dialogue {
+        height: clamp(160px, 22vh, 220px);
+        padding: 12px;
+    }
+
+    .speaker {
+        font-size: 1rem;
+    }
+
+    .text {
+        font-size: 0.95rem;
+    }
+
+    #vnPanel {
+        max-width: 90%;
+        padding: 16px;
+    }
+
+    #vnTitle {
+        font-size: 1.4rem;
+    }
+
+    .save-slots {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Mobile button improvements */
+    .btn {
+        padding: 14px 20px;
+        font-size: 1rem;
+        min-height: 48px;
+        /* Touch-friendly target */
+    }
+
+    .btn-primary {
+        padding: 16px 28px;
+        font-size: 1.1rem;
+    }
+
+    .btn-social {
+        padding: 12px 16px;
+        font-size: 0.85rem;
+    }
+
+    /* Splash screen mobile fixes */
+    #splash .panel {
+        padding: 20px;
+        max-width: 95%;
+    }
+
+    .splash-title {
+        font-size: 1.6rem !important;
+    }
+
+    .splash-sub {
+        font-size: 0.9rem;
+    }
+
+    .splash-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .splash-actions .btn {
+        width: 100%;
+        margin: 0 !important;
+    }
+
+    /* Social buttons stack on mobile */
+    .splash-social {
+        flex-direction: column;
+        gap: 8px;
+        bottom: 12px !important;
+        right: 12px !important;
+    }
+
+    .splash-social .btn {
+        font-size: 0.8rem;
+        padding: 10px 14px;
+    }
+
+    /* Character creation mobile */
+    .char-creation-panel {
+        padding: 20px;
+        max-width: 95%;
+    }
+
+    .char-creation-title {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    .seeker-selection {
+        gap: 16px;
+    }
+
+    .seeker-card {
+        padding: 12px;
+    }
+
+    .seeker-sprite {
+        width: 90px;
+        height: 160px;
+    }
+
+    .seeker-label {
+        font-size: 1rem;
+    }
+
+    .name-input {
+        width: 100%;
+        font-size: 1.1rem;
+    }
+
+    .begin-journey-btn {
+        width: 100%;
+        padding: 14px 20px;
+    }
+
+    /* Choice buttons mobile */
+    .choice {
+        padding: 14px 20px;
+        font-size: 1rem;
+    }
+
+    /* FAB positions for mobile (avoid overlap with nav) */
+    .fab {
+        width: 44px;
+        height: 44px;
+    }
+
+    /* Cinematic text mobile */
+    .cinematic-text {
+        font-size: 1.2rem;
+        padding: 0 16px;
+    }
+}
+
+/* ===== CINEMATIC INTRO OVERLAY ===== */
+.cinematic-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
+}
+
+.cinematic-overlay.active {
+    display: flex;
+}
+
+.cinematic-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.cinematic-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, #0a0a1a 0%, #000 70%);
+    background-image: url('bg/space void.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.elemental-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.elemental {
+    position: absolute;
+    font-size: 3rem;
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(1.5);
+    animation: elementFlyIn 2s ease-out var(--delay) forwards;
+    filter: drop-shadow(0 0 20px currentColor);
+}
+
+/* Fire - Upward Triangle */
+.elemental.fire {
+    width: 0;
+    height: 0;
+    border-left: 25px solid transparent;
+    border-right: 25px solid transparent;
+    border-bottom: 45px solid #FF6B35;
+    filter: drop-shadow(0 0 20px #FF6B35);
+    background: none;
+}
+
+/* Water - Downward Triangle (Teardrop shape) */
+.elemental.water {
+    width: 0;
+    height: 0;
+    border-left: 25px solid transparent;
+    border-right: 25px solid transparent;
+    border-top: 45px solid #4DA8DA;
+    filter: drop-shadow(0 0 20px #4DA8DA);
+    background: none;
+}
+
+/* Earth - Square */
+.elemental.earth {
+    width: 40px;
+    height: 40px;
+    background: #8B5A2B;
+    box-shadow: 0 0 20px #8B5A2B;
+}
+
+/* Air - Circle */
+.elemental.air {
+    width: 45px;
+    height: 45px;
+    background: radial-gradient(circle, #A8D8EA 0%, rgba(168, 216, 234, 0.3) 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 25px #A8D8EA;
+}
+
+/* Ether - Diamond (rotated square) */
+.elemental.ether {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, #FFD700, #FFF8DC);
+    transform: translate(var(--x), var(--y)) rotate(45deg) scale(1.5);
+    box-shadow: 0 0 30px #FFD700;
+}
+
+@keyframes elementFlyIn {
+    0% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(1.5);
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+}
+
+.elemental.merging {
+    animation: elementMerge 1s ease-in forwards !important;
+}
+
+@keyframes elementMerge {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0);
+    }
+}
+
+.merge-flash {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFD700 0%, transparent 70%);
+    opacity: 0;
+    transform: scale(0);
+    pointer-events: none;
+}
+
+.merge-flash.active {
+    animation: flashBurst 1.5s ease-out forwards;
+}
+
+@keyframes flashBurst {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    20% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(4);
+    }
+}
+
+.cinematic-text {
+    position: absolute;
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: #ECE5D8;
+    text-align: center;
+    opacity: 0;
+    text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+    letter-spacing: 0.1em;
+    max-width: 80%;
+}
+
+.cinematic-text.show {
+    animation: textFadeInOut 3s ease-in-out forwards;
+}
+
+@keyframes textFadeInOut {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    80% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+/* ===== CHARACTER CREATION OVERLAY ===== */
+.char-creation-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.7);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+.char-creation-overlay.active {
+    display: flex;
+}
+
+.char-creation-panel {
+    background: linear-gradient(180deg, rgba(30, 32, 50, 0.95), rgba(20, 22, 40, 0.98));
+    padding: 40px;
+    border-radius: 24px;
+    border: 2px solid #D3BC8E;
+    max-width: 700px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(211, 188, 142, 0.2), 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.char-creation-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    color: #D3BC8E;
+    margin: 0 0 32px 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    letter-spacing: 0.05em;
+}
+
+.seeker-selection {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 32px;
+}
+
+.seeker-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+}
+
+.seeker-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: rgba(211, 188, 142, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.seeker-card.selected {
+    border-color: #D3BC8E;
+    background: rgba(211, 188, 142, 0.1);
+    box-shadow: 0 0 30px rgba(211, 188, 142, 0.3);
+}
+
+.seeker-card.selected::after {
+    content: '✦';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #D3BC8E;
+    font-size: 1.5rem;
+}
+
+.seeker-sprite {
+    width: 150px;
+    height: 280px;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
+}
+
+.seeker-label {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    color: #ECE5D8;
+    margin-top: 12px;
+    letter-spacing: 0.1em;
+}
+
+.name-input-container {
+    margin: 32px 0;
+}
+
+.name-label {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: #D3BC8E;
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+}
+
+.name-input {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #D3BC8E;
+    padding: 12px 20px;
+    font-size: 1.3rem;
+    color: #ECE5D8;
+    text-align: center;
+    width: 300px;
+    max-width: 100%;
+    font-family: var(--font-body);
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+}
+
+.name-input:focus {
+    outline: none;
+    border-color: #FFF;
+    box-shadow: 0 4px 20px rgba(211, 188, 142, 0.3);
+}
+
+.name-input::placeholder {
+    color: rgba(236, 229, 216, 0.4);
+}
+
+.begin-journey-btn {
+    margin-top: 24px;
+    padding: 16px 48px;
+    font-size: 1.2rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .seeker-selection {
+        gap: 20px;
+    }
+
+    .seeker-sprite {
+        width: 100px;
+        height: 180px;
+    }
+
+    .seeker-card {
+        padding: 12px;
+    }
+
+    .char-creation-title {
+        font-size: 1.6rem;
+    }
+
+    .name-input {
+        width: 100%;
+    }
+
+    .cinematic-text {
+        font-size: 1.3rem;
+    }
+
+    .elemental {
+        font-size: 2rem;
+    }
+}
+
+/* Mobile Specific Puzzle Fixes */
+@media (max-width: 600px) {
+
+    .choices#puzzle,
+    #puzzle {
+        min-width: unset !important;
+        width: 95% !important;
+        max-width: 95vw !important;
+        padding: 14px !important;
+        max-height: 85vh;
+        overflow-y: auto;
+        position: fixed !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        background: linear-gradient(135deg, rgba(20, 22, 40, 0.95), rgba(30, 32, 50, 0.98)) !important;
+        border: 2px solid rgba(211, 188, 142, 0.5) !important;
+        border-radius: 18px !important;
+        z-index: 100 !important;
+    }
+
+    #puzzleTitle {
+        font-size: 1.15rem !important;
+        margin-bottom: 12px !important;
+    }
+
+    .mantra-puzzle {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        padding: 10px !important;
+    }
+
+    .glyph {
+        width: 52px !important;
+        height: 52px !important;
+        font-size: 0.9rem !important;
+        border-radius: 8px !important;
+        border: 2px solid rgba(211, 188, 142, 0.4) !important;
+    }
+
+    .hymn-display {
+        padding: 12px !important;
+        margin-bottom: 12px !important;
+        max-height: 120px;
+        overflow-y: auto;
+    }
+
+    .hymn-title {
+        font-size: 1rem !important;
+    }
+
+    .hymn-sanskrit {
+        font-size: 0.85rem !important;
+    }
+
+    .hymn-translation {
+        font-size: 0.8rem !important;
+    }
+
+    .puzzle-hint {
+        font-size: 0.8rem !important;
+        padding: 8px 12px !important;
+    }
+
+    .puzzle-controls {
+        gap: 8px !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+    }
+
+    .puzzle-controls .btn,
+    .hint-btn,
+    .skip-btn,
+    #puzzleSubmit,
+    #puzzleHintBtn,
+    #puzzleSkipBtn {
+        padding: 10px 16px !important;
+        font-size: 0.8rem !important;
+        min-width: 85px !important;
+        border-radius: 20px !important;
+    }
+
+    #showMeaningBtn {
+        padding: 8px 14px !important;
+        font-size: 0.75rem !important;
+    }
+}
+
+
+/* Bloom Typing Effect */
+.type-bloom {
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent), 0 0 20px #fff;
+    animation: bloomFade 0.5s ease-out forwards;
+    display: inline-block;
+}
+
+@keyframes bloomFade {
+    0% {
+        color: #fff;
+        text-shadow: 0 0 15px #fff, 0 0 30px var(--accent);
+        transform: scale(1.2);
+    }
+
+    100% {
+        color: inherit;
+        text-shadow: none;
+        transform: scale(1);
+    }
+}
+
+/* =========================================
+   ELEMENTAL UI THEMES
+   ========================================= */
+/* Default Variables to be overridden */
+:root {
+    --ui-border: rgba(211, 188, 142, 0.6);
+    --ui-glow: rgba(211, 188, 142, 0.3);
+    --ui-bg: rgba(20, 22, 40, 0.85);
+}
+
+/* Base UI using vars */
+.dialogue-box,
+.choice {
+    border-color: var(--ui-border) !important;
+    box-shadow: 0 0 15px var(--ui-glow) !important;
+    background: var(--ui-bg) !important;
+    transition: border-color 1s ease, box-shadow 1s ease, background 1s ease;
+}
+
+/* Theme: Agni/Fire */
+body.theme-fire {
+    --ui-border: rgba(255, 69, 0, 0.8);
+    --ui-glow: rgba(255, 69, 0, 0.4);
+    --ui-bg: rgba(40, 10, 5, 0.85);
+}
+
+/* Theme: Water/River */
+body.theme-water {
+    --ui-border: rgba(0, 191, 255, 0.8);
+    --ui-glow: rgba(0, 191, 255, 0.4);
+    --ui-bg: rgba(5, 20, 40, 0.85);
+}
+
+/* Theme: Nature/Forest */
+body.theme-nature {
+    --ui-border: rgba(50, 205, 50, 0.8);
+    --ui-glow: rgba(50, 205, 50, 0.4);
+    --ui-bg: rgba(10, 30, 15, 0.85);
+}
+
+/* Theme: Void/Space */
+body.theme-void {
+    --ui-border: rgba(147, 112, 219, 0.8);
+    --ui-glow: rgba(147, 112, 219, 0.4);
+    --ui-bg: rgba(20, 10, 30, 0.85);
+}
+
+/* =========================================
+   CINEMATIC CAMERA (Ken Burns)
+   ========================================= */
+@keyframes cameraPanRight {
+    0% {
+        transform: scale(1.1) translate(-15px, 0);
+    }
+
+    100% {
+        transform: scale(1.1) translate(15px, 0);
+    }
+}
+
+@keyframes cameraPanLeft {
+    0% {
+        transform: scale(1.1) translate(15px, 0);
+    }
+
+    100% {
+        transform: scale(1.1) translate(-15px, 0);
+    }
+}
+
+@keyframes cameraZoomIn {
+    0% {
+        transform: scale(1.0);
+    }
+
+    100% {
+        transform: scale(1.15);
+    }
+}
+
+.camera-pan-right {
+    animation: cameraPanRight 30s ease-in-out alternate infinite;
+}
+
+.camera-pan-left {
+    animation: cameraPanLeft 30s ease-in-out alternate infinite;
+}
+
+.camera-zoom-in {
+    animation: cameraZoomIn 30s ease-in-out alternate infinite;
+}
+
+
+/* =========================================
+   WISH / UNLOCK OVERLAY
+   ========================================= */
+#wishOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: black;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#wishOverlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#wishCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.wish-content {
+    z-index: 2;
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.wish-content.reveal {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.wish-title {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    color: #ffd700;
+    text-shadow: 0 0 20px #ffd700;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.wish-desc {
+    font-size: 1.2rem;
+    color: white;
+    max-width: 600px;
+}
+
+.wish-item-img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+    margin-bottom: 30px;
+}
+
+/* =========================================
+   ACCESSIBILITY FEATURES
+   ========================================= */
+
+/* Dyslexia-Friendly Font */
+@import url('https://fonts.cdnfonts.com/css/open-dyslexic');
+
+body.font-dyslexia,
+body.font-dyslexia * {
+    font-family: 'Open-Dyslexic', 'Comic Sans MS', sans-serif !important;
+    letter-spacing: 0.05em;
+    word-spacing: 0.1em;
+    line-height: 1.8 !important;
+}
+
+/* Color-Blind Mode: Deuteranopia (Red-Green) */
+body.cb-deuteranopia {
+    filter: url('#deuteranopia-filter');
+}
+
+body.cb-deuteranopia .choice,
+body.cb-deuteranopia .btn-primary,
+body.cb-deuteranopia #heart {
+    color: #0077BB !important;
+    /* Blue instead of red */
+}
+
+/* Color-Blind Mode: Protanopia (Red-Weak) */
+body.cb-protanopia {
+    filter: url('#protanopia-filter');
+}
+
+body.cb-protanopia .choice,
+body.cb-protanopia .btn-primary {
+    color: #EE7733 !important;
+    /* Orange instead of red */
+}
+
+/* Color-Blind Mode: Tritanopia (Blue-Yellow) */
+body.cb-tritanopia {
+    filter: url('#tritanopia-filter');
+}
+
+body.cb-tritanopia .btn-primary,
+body.cb-tritanopia #mind {
+    color: #CC3311 !important;
+    /* Red instead of blue */
+}
+
+/* =========================================
+   DEITY BLESSING EFFECTS
+   ========================================= */
+
+/* Agni's Flame - Fire border glow */
+body.blessing-agni .dialogue,
+body.blessing-agni .choices {
+    box-shadow: 0 0 30px rgba(255, 69, 0, 0.5), inset 0 0 20px rgba(255, 69, 0, 0.1);
+    border-color: #FF4500 !important;
+}
+
+body.blessing-agni::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 9999;
+    border: 3px solid rgba(255, 69, 0, 0.3);
+    animation: flamePulse 2s ease-in-out infinite;
+}
+
+@keyframes flamePulse {
+
+    0%,
+    100% {
+        box-shadow: inset 0 0 50px rgba(255, 69, 0, 0.2);
+    }
+
+    50% {
+        box-shadow: inset 0 0 80px rgba(255, 69, 0, 0.4);
+    }
+}
+
+/* Indra's Thunder - Electric border glow */
+body.blessing-indra .dialogue,
+body.blessing-indra .choices {
+    box-shadow: 0 0 30px rgba(147, 112, 219, 0.5), inset 0 0 20px rgba(147, 112, 219, 0.1);
+    border-color: #9370DB !important;
+}
+
+body.blessing-indra::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 9999;
+    border: 3px solid rgba(147, 112, 219, 0.3);
+    animation: thunderPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes thunderPulse {
+
+    0%,
+    100% {
+        box-shadow: inset 0 0 50px rgba(147, 112, 219, 0.2);
+    }
+
+    50% {
+        box-shadow: inset 0 0 100px rgba(147, 112, 219, 0.5);
+    }
+}
+
+/* Varuna's Flow - Water shimmer */
+body.blessing-varuna .dialogue,
+body.blessing-varuna .choices {
+    box-shadow: 0 0 30px rgba(0, 191, 255, 0.5), inset 0 0 20px rgba(0, 191, 255, 0.1);
+    border-color: #00BFFF !important;
+}
+
+/* Saraswati's Wisdom - Golden knowledge glow */
+body.blessing-saraswati .dialogue,
+body.blessing-saraswati .choices {
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5), inset 0 0 20px rgba(255, 215, 0, 0.1);
+    border-color: #FFD700 !important;
+}
+
+/* =========================================
+   CG GALLERY LIGHTBOX
+   ========================================= */
+#galleryLightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+#galleryLightbox.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#galleryLightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+}
+
+.cg-card {
+    width: 150px;
+    height: 100px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+}
+
+.cg-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.cg-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cg-card.locked {
+    filter: grayscale(1) brightness(0.3);
+}
+
+.cg-card.locked::after {
+    content: '🔒';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+}
+
+/* ========================================
+   LANDSCAPE ROTATION PROMPT
+   ======================================== */
+#landscapePrompt {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: linear-gradient(135deg, #0a081c 0%, #25204a 100%);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+    padding: 20px;
+}
+
+#landscapePrompt .rotate-icon {
+    font-size: 4rem;
+    animation: rotatePhone 2s ease-in-out infinite;
+}
+
+@keyframes rotatePhone {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-15deg);
+    }
+
+    75% {
+        transform: rotate(15deg);
+    }
+}
+
+#landscapePrompt h2 {
+    color: var(--accent);
+    font-family: var(--font-heading);
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+#landscapePrompt p {
+    color: #aaa;
+    margin: 0;
+    font-size: 1rem;
+}
+
+#landscapePrompt .skip-btn {
+    margin-top: 20px;
+    padding: 10px 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #555;
+    border-radius: 8px;
+    color: #888;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+#landscapePrompt .skip-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+/* Show prompt only on mobile portrait when enabled */
+body.require-landscape #landscapePrompt {
+    display: flex;
+}
+
+@media (orientation: landscape) {
+    body.require-landscape #landscapePrompt {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) {
+    #landscapePrompt {
+        display: none !important;
+    }
+}
+
+/* ========================================
+   MOBILE LANDSCAPE MODE
+   Desktop-style layout with responsive proportional sizing
+   ======================================== */
+
+/* Mobile Landscape - Responsive UI Scaling */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+
+    /* Base font scaling with viewport for proportional sizing */
+    html {
+        font-size: clamp(12px, 2.5vh, 16px);
+    }
+
+    /* Dialogue box - responsive height, desktop style layout */
+    .dialogue {
+        height: clamp(100px, 35vh, 180px);
+        padding: clamp(8px, 2vh, 16px) clamp(12px, 2vw, 20px);
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .speaker {
+        font-size: clamp(0.9rem, 3vh, 1.2rem);
+        margin-bottom: clamp(4px, 1vh, 8px);
+    }
+
+    .text {
+        font-size: clamp(0.8rem, 2.5vh, 1rem);
+        line-height: 1.4;
+    }
+
+    /* Sprites - proportional sizing like desktop but scaled for landscape */
+    .sprite {
+        height: clamp(80vh, 100vh, 110vh);
+        bottom: calc(0px - clamp(5vh, 10vh, 15vh));
+    }
+
+    /* Desktop-style button placement (horizontal above dialogue) */
+    #menuBtn,
+    #codexBtn,
+    #saveBtn,
+    #vnMenuBtn,
+    #fullscreenBtn,
+    #viewerBtn {
+        top: auto !important;
+        bottom: clamp(140px, 38vh, 200px) !important;
+        right: auto !important;
+        width: clamp(36px, 8vw, 48px) !important;
+        height: clamp(36px, 8vw, 48px) !important;
+        font-size: clamp(0.8rem, 2vw, 1.1rem) !important;
+    }
+
+    #menuBtn {
+        right: clamp(10px, 2vw, 20px) !important;
+    }
+
+    #codexBtn {
+        right: clamp(55px, 10vw, 80px) !important;
+    }
+
+    #saveBtn {
+        right: clamp(100px, 18vw, 140px) !important;
+    }
+
+    #vnMenuBtn {
+        right: clamp(145px, 26vw, 200px) !important;
+    }
+
+    #fullscreenBtn {
+        right: clamp(190px, 34vw, 260px) !important;
+    }
+
+    #viewerBtn {
+        right: clamp(235px, 42vw, 320px) !important;
+    }
+
+    /* Hide mobile menu button - use desktop FABs */
+    #mobileMenuBtn {
+        display: none !important;
+    }
+
+    /* Buttons - proportional sizing */
+    .btn {
+        padding: clamp(6px, 1.5vh, 12px) clamp(12px, 3vw, 24px);
+        font-size: clamp(0.75rem, 2vh, 0.95rem);
+        min-height: clamp(28px, 8vh, 44px);
+    }
+
+    .btn-primary {
+        padding: clamp(8px, 2vh, 14px) clamp(16px, 4vw, 32px);
+        font-size: clamp(0.85rem, 2.5vh, 1.05rem);
+    }
+
+    /* Choices - proportional sizing */
+    .choices {
+        max-height: 60vh;
+        width: clamp(300px, 50vw, 500px);
+        padding: clamp(10px, 2vh, 16px);
+    }
+
+    #choiceTitle,
+    #puzzleTitle {
+        font-size: clamp(1rem, 3vh, 1.3rem);
+        margin-bottom: clamp(12px, 3vh, 20px);
+    }
+
+    .choice {
+        padding: clamp(10px, 2.5vh, 16px) clamp(16px, 3vw, 28px);
+        font-size: clamp(0.8rem, 2.2vh, 1rem);
+    }
+
+    /* HUD elements - proportional */
+    .hud {
+        padding: clamp(6px, 1.5vh, 12px) clamp(10px, 2vw, 16px);
+        font-size: clamp(0.7rem, 1.8vh, 0.9rem);
+        top: clamp(8px, 2vh, 15px);
+        left: clamp(8px, 2vw, 15px);
+        border-radius: clamp(12px, 3vh, 24px);
+    }
+
+    .hymn-info {
+        padding: clamp(6px, 1.5vh, 12px) clamp(10px, 2vw, 16px);
+        font-size: clamp(0.7rem, 1.8vh, 0.9rem);
+        top: clamp(8px, 2vh, 15px);
+        right: clamp(8px, 2vw, 15px);
+        border-radius: clamp(12px, 3vh, 24px);
+    }
+
+    /* FABs - proportional sizing */
+    .fab {
+        width: clamp(36px, 9vw, 48px);
+        height: clamp(36px, 9vw, 48px);
+        font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+    }
+
+    /* Panel/Modal - proportional */
+    .panel {
+        max-width: min(95%, 700px);
+        max-height: 85vh;
+        padding: clamp(16px, 4vh, 28px);
+    }
+
+    .panel h3 {
+        font-size: clamp(1.2rem, 4vh, 1.8rem);
+        margin-bottom: clamp(12px, 3vh, 20px);
+    }
+
+    /* VN Menu Panel */
+    #vnPanel {
+        max-width: min(90%, 420px);
+        padding: clamp(16px, 4vh, 28px);
+    }
+
+    /* Save slots */
+    .save-slot {
+        padding: clamp(8px, 2vh, 14px) clamp(10px, 2vw, 16px);
+    }
+
+    .save-slot-title {
+        font-size: clamp(0.7rem, 2vh, 0.95rem);
+    }
+
+    .save-slot-info {
+        font-size: clamp(0.6rem, 1.6vh, 0.8rem);
+    }
+
+    /* Cinematic text */
+    .cine-line {
+        font-size: clamp(0.9rem, 2.8vh, 1.15rem);
+        max-width: 90%;
+    }
+
+    /* Character creation - proportional */
+    .char-creation-title {
+        font-size: clamp(1.2rem, 4vh, 1.8rem);
+    }
+
+    .seeker-sprite {
+        height: clamp(100px, 35vh, 150px);
+    }
+
+    .seeker-card {
+        padding: clamp(8px, 2vh, 14px);
+    }
+
+    .seeker-name {
+        font-size: clamp(0.75rem, 2.2vh, 1rem);
+    }
+
+    /* Puzzle elements - proportional */
+    .glyph {
+        width: clamp(45px, 10vw, 70px);
+        height: clamp(45px, 10vw, 70px);
+        font-size: clamp(0.7rem, 2vh, 0.95rem);
+    }
+
+    .mantra-puzzle {
+        gap: clamp(6px, 1.5vw, 12px);
+        padding: clamp(8px, 2vh, 14px);
+    }
+
+    /* Toast messages */
+    #toast {
+        font-size: clamp(0.7rem, 2vh, 0.9rem);
+        padding: clamp(6px, 1.5vh, 12px) clamp(12px, 3vw, 20px);
+    }
+
+    /* Gallery - proportional */
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(clamp(100px, 15vw, 150px), 1fr));
+        gap: clamp(6px, 1.5vw, 12px);
+    }
+
+    .cg-card {
+        height: clamp(60px, 16vh, 100px);
+    }
+
+    /* Settings */
+    .settings-row {
+        padding: clamp(6px, 1.5vh, 10px) 0;
+        font-size: clamp(0.7rem, 2vh, 0.9rem);
+    }
+
+    .toggle-switch {
+        transform: scale(clamp(0.75, 0.1vh, 1));
+    }
+
+    /* Controls row in dialogue */
+    .controls {
+        gap: clamp(4px, 1vw, 8px);
+    }
+
+    .controls .btn {
+        padding: clamp(4px, 1vh, 8px) clamp(8px, 2vw, 16px);
+        font-size: clamp(0.7rem, 1.8vh, 0.85rem);
+    }
+
+    /* ===== PUZZLE ELEMENTS - Mobile Friendly ===== */
+    /* Main puzzle container */
+    .choices#puzzle,
+    .choices.puzzle,
+    #puzzle {
+        position: fixed !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: clamp(320px, 90vw, 600px) !important;
+        max-width: 95vw !important;
+        max-height: 85vh !important;
+        padding: clamp(14px, 3vh, 22px) !important;
+        overflow-y: auto;
+        overflow-x: hidden;
+        background: linear-gradient(135deg, rgba(20, 22, 40, 0.95), rgba(30, 32, 50, 0.98)) !important;
+        border: 2px solid rgba(211, 188, 142, 0.5) !important;
+        border-radius: clamp(14px, 3vw, 22px) !important;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(211, 188, 142, 0.15) !important;
+        z-index: 100 !important;
+    }
+
+    /* Puzzle title */
+    #puzzleTitle {
+        font-size: clamp(1.1rem, 3.2vh, 1.5rem) !important;
+        margin-bottom: clamp(12px, 2.5vh, 18px) !important;
+        padding: clamp(8px, 1.5vh, 12px) clamp(10px, 2vw, 16px) !important;
+        text-align: center;
+    }
+
+    /* Hymn display box inside puzzle */
+    .hymn-display {
+        padding: clamp(10px, 2.2vh, 16px) !important;
+        margin-bottom: clamp(10px, 2vh, 16px) !important;
+        border-radius: clamp(10px, 2vw, 14px) !important;
+        background: rgba(30, 32, 50, 0.7) !important;
+        max-height: clamp(80px, 22vh, 140px);
+        overflow-y: auto;
+    }
+
+    .hymn-title {
+        font-size: clamp(0.9rem, 2.5vh, 1.15rem) !important;
+        margin-bottom: clamp(6px, 1.2vh, 10px) !important;
+        padding-bottom: clamp(4px, 1vh, 8px);
+    }
+
+    .hymn-sanskrit {
+        font-size: clamp(0.75rem, 2vh, 0.95rem) !important;
+        line-height: 1.4 !important;
+        margin-bottom: clamp(6px, 1.2vh, 10px) !important;
+    }
+
+    .hymn-translation {
+        font-size: clamp(0.7rem, 1.8vh, 0.88rem) !important;
+        line-height: 1.35 !important;
+    }
+
+    /* Mantra puzzle grid - the glyph container */
+    .mantra-puzzle {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: clamp(6px, 1.5vw, 12px) !important;
+        padding: clamp(8px, 1.8vh, 14px) !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+    }
+
+    /* Individual glyphs */
+    .glyph {
+        width: clamp(42px, 11vw, 65px) !important;
+        height: clamp(42px, 11vw, 65px) !important;
+        font-size: clamp(0.7rem, 2vh, 0.95rem) !important;
+        border-radius: clamp(6px, 1.2vw, 10px) !important;
+        padding: clamp(4px, 0.8vh, 8px) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: rgba(25, 27, 45, 0.9) !important;
+        border: 2px solid rgba(211, 188, 142, 0.4) !important;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4) !important;
+        transition: all 0.2s ease !important;
+        cursor: pointer !important;
+    }
+
+    .glyph:hover {
+        transform: scale(1.08) !important;
+        border-color: rgba(211, 188, 142, 0.7) !important;
+        box-shadow: 0 4px 12px rgba(211, 188, 142, 0.3) !important;
+    }
+
+    .glyph.selected {
+        background: rgba(255, 215, 0, 0.25) !important;
+        border-color: #FFD700 !important;
+        box-shadow: 0 0 12px rgba(255, 215, 0, 0.5) !important;
+        transform: scale(1.05) !important;
+    }
+
+    /* Puzzle hint text */
+    .puzzle-hint {
+        font-size: clamp(0.68rem, 1.7vh, 0.85rem) !important;
+        padding: clamp(8px, 1.5vh, 12px) clamp(10px, 2vw, 16px) !important;
+        margin-top: clamp(8px, 1.5vh, 12px) !important;
+        background: rgba(211, 188, 142, 0.12) !important;
+        border: 1px dashed rgba(211, 188, 142, 0.35) !important;
+        border-radius: clamp(8px, 1.5vw, 12px) !important;
+        text-align: center;
+        line-height: 1.4;
+    }
+
+    /* Puzzle control buttons */
+    .puzzle-controls {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: clamp(8px, 2vw, 14px) !important;
+        flex-wrap: wrap !important;
+        margin-top: clamp(10px, 2vh, 16px) !important;
+        padding: clamp(4px, 1vh, 8px) 0 !important;
+    }
+
+    .puzzle-controls .btn,
+    .hint-btn,
+    .skip-btn,
+    #puzzleSubmit,
+    #puzzleHintBtn,
+    #puzzleSkipBtn {
+        padding: clamp(8px, 1.8vh, 12px) clamp(14px, 3.5vw, 24px) !important;
+        font-size: clamp(0.7rem, 1.8vh, 0.88rem) !important;
+        min-width: clamp(70px, 16vw, 100px) !important;
+        border-radius: clamp(18px, 4vw, 28px) !important;
+        font-weight: 600 !important;
+        transition: all 0.2s ease !important;
+    }
+
+    /* Hint button styling */
+    .hint-btn,
+    #puzzleHintBtn {
+        background: rgba(255, 215, 0, 0.12) !important;
+        border: 1px solid rgba(255, 215, 0, 0.45) !important;
+        color: #F0E68C !important;
+    }
+
+    /* Skip button styling */
+    .skip-btn,
+    #puzzleSkipBtn {
+        background: rgba(255, 100, 100, 0.12) !important;
+        border: 1px solid rgba(255, 100, 100, 0.45) !important;
+        color: #FFB0B0 !important;
+    }
+
+    /* Submit button styling */
+    #puzzleSubmit {
+        background: linear-gradient(135deg, rgba(211, 188, 142, 0.25), rgba(211, 188, 142, 0.15)) !important;
+        border: 1px solid rgba(211, 188, 142, 0.6) !important;
+        color: #ECE5D8 !important;
+    }
+
+    /* ===== VN MENU PANEL - Mobile Friendly ===== */
+    #vnOverlay {
+        padding: clamp(10px, 2vh, 20px);
+    }
+
+    #vnPanel {
+        max-width: min(95vw, 400px) !important;
+        max-height: 85vh !important;
+        padding: clamp(16px, 3.5vh, 28px) !important;
+        border-radius: clamp(16px, 3vw, 24px);
+        overflow-y: auto;
+    }
+
+    #vnTitle {
+        font-size: clamp(1.2rem, 3.5vh, 1.6rem) !important;
+        margin-bottom: clamp(12px, 2.5vh, 20px) !important;
+        padding-bottom: clamp(10px, 2vh, 14px);
+    }
+
+    #vnBtnGrid {
+        gap: clamp(8px, 1.8vh, 14px) !important;
+    }
+
+    #vnBtnGrid .btn {
+        padding: clamp(10px, 2.2vh, 16px) clamp(14px, 3vw, 24px) !important;
+        font-size: clamp(0.8rem, 2vh, 0.95rem) !important;
+        min-height: clamp(40px, 10vh, 52px);
+    }
+
+    /* Settings inside VN Panel */
+    .settings-group {
+        margin-bottom: clamp(12px, 2.5vh, 18px);
+    }
+
+    .settings-group h4 {
+        font-size: clamp(0.85rem, 2.2vh, 1rem) !important;
+        margin-bottom: clamp(6px, 1.5vh, 10px);
+    }
+
+    .settings-row {
+        margin-bottom: clamp(8px, 1.8vh, 12px);
+        flex-wrap: wrap;
+        gap: clamp(6px, 1.2vh, 10px);
+    }
+
+    .settings-row label {
+        font-size: clamp(0.7rem, 1.8vh, 0.85rem);
+    }
+
+    .slider {
+        width: clamp(100px, 25vw, 150px) !important;
+        height: clamp(4px, 1vh, 6px);
+    }
+
+    .toggle-switch {
+        transform: scale(clamp(0.8, 0.15vh, 1)) !important;
+    }
+
+    /* ===== MODALS & PANELS - Mobile Friendly ===== */
+    .modal {
+        padding: clamp(8px, 1.5vh, 15px);
+    }
+
+    .panel {
+        max-width: min(95vw, 650px) !important;
+        max-height: 88vh !important;
+        padding: clamp(14px, 3vh, 26px) !important;
+        border-radius: clamp(14px, 2.5vw, 22px);
+        overflow-y: auto;
+    }
+
+    .panel h3 {
+        font-size: clamp(1.1rem, 3.2vh, 1.5rem) !important;
+        margin-bottom: clamp(10px, 2.2vh, 18px) !important;
+        padding-bottom: clamp(10px, 2vh, 14px);
+    }
+
+    /* Grid inside panels */
+    .grid {
+        grid-template-columns: repeat(auto-fit, minmax(clamp(100px, 20vw, 150px), 1fr)) !important;
+        gap: clamp(6px, 1.5vw, 12px) !important;
+    }
+
+    /* Save/Load Slots */
+    .save-slot {
+        padding: clamp(10px, 2.2vh, 16px) clamp(10px, 2vw, 16px) !important;
+        border-radius: clamp(8px, 1.5vw, 12px);
+        min-height: clamp(50px, 12vh, 75px);
+    }
+
+    .save-slot-title {
+        font-size: clamp(0.75rem, 2vh, 0.95rem) !important;
+        margin-bottom: clamp(3px, 0.8vh, 6px);
+    }
+
+    .save-slot-info {
+        font-size: clamp(0.6rem, 1.5vh, 0.8rem) !important;
+    }
+
+    /* Achievements */
+    .achievement {
+        padding: clamp(10px, 2vh, 14px);
+        border-radius: clamp(8px, 1.5vw, 12px);
+    }
+
+    .achievement-title {
+        font-size: clamp(0.8rem, 2vh, 0.95rem) !important;
+    }
+
+    .achievement-desc {
+        font-size: clamp(0.65rem, 1.6vh, 0.8rem) !important;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(clamp(80px, 18vw, 130px), 1fr)) !important;
+        gap: clamp(6px, 1.5vw, 12px) !important;
+    }
+
+    .cg-card {
+        height: clamp(55px, 14vh, 90px) !important;
+        border-radius: clamp(6px, 1.2vw, 10px);
+    }
+
+    /* Meaning Modal */
+    .meaning-modal {
+        max-width: min(95vw, 600px) !important;
+    }
+
+    .meaning-content {
+        max-height: 65vh !important;
+        padding-right: clamp(6px, 1.5vw, 12px);
+    }
+
+    .meaning-section {
+        padding: clamp(10px, 2vh, 14px);
+        margin-bottom: clamp(12px, 2.5vh, 18px);
+        border-radius: clamp(8px, 1.5vw, 12px);
+    }
+
+    .meaning-section h4 {
+        font-size: clamp(0.85rem, 2.2vh, 1rem) !important;
+    }
+
+    .deity-tag,
+    .theme-tag {
+        padding: clamp(4px, 1vh, 8px) clamp(8px, 2vw, 14px);
+        font-size: clamp(0.65rem, 1.5vh, 0.8rem) !important;
+        border-radius: clamp(12px, 2.5vw, 20px);
+    }
+
+    /* Codex Modal */
+    #codexModal .panel {
+        max-width: min(95vw, 700px) !important;
+    }
+
+    .codex-entry {
+        padding: clamp(10px, 2vh, 14px);
+        font-size: clamp(0.75rem, 1.9vh, 0.9rem);
+    }
+
+    /* ===== CHARACTER CREATION - Mobile Friendly ===== */
+    .char-creation-panel {
+        max-width: min(95vw, 550px) !important;
+        padding: clamp(20px, 4vh, 35px) clamp(16px, 3vw, 28px) !important;
+    }
+
+    .char-creation-title {
+        font-size: clamp(1.2rem, 3.5vh, 1.7rem) !important;
+        margin-bottom: clamp(16px, 3vh, 26px);
+    }
+
+    .seeker-selection {
+        gap: clamp(16px, 4vw, 35px);
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .seeker-card {
+        padding: clamp(12px, 2.5vh, 18px) !important;
+        min-width: clamp(100px, 25vw, 140px);
+    }
+
+    .seeker-sprite {
+        height: clamp(80px, 28vh, 130px) !important;
+        width: auto;
+    }
+
+    .seeker-name {
+        font-size: clamp(0.8rem, 2.2vh, 1rem) !important;
+        margin-top: clamp(6px, 1.2vh, 10px);
+    }
+
+    .name-input {
+        width: clamp(180px, 50vw, 280px) !important;
+        padding: clamp(10px, 2vh, 14px) clamp(14px, 3vw, 20px);
+        font-size: clamp(0.85rem, 2.2vh, 1rem) !important;
+    }
+
+    /* ===== EXTRAS MENU ITEMS ===== */
+    .extras-grid,
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(clamp(120px, 25vw, 180px), 1fr)) !important;
+        gap: clamp(10px, 2vw, 16px) !important;
+    }
+
+    .extras-item,
+    .menu-item {
+        padding: clamp(12px, 2.5vh, 18px) !important;
+        font-size: clamp(0.8rem, 2vh, 0.95rem) !important;
+        border-radius: clamp(10px, 2vw, 16px);
+    }
+
+    /* Mobile Menu Dropdown */
+    .mobile-menu-dropdown {
+        padding: clamp(8px, 1.8vh, 14px);
+        gap: clamp(6px, 1.2vh, 10px);
+        border-radius: clamp(8px, 1.5vw, 12px);
+    }
+
+    .mobile-menu-dropdown .fab {
+        width: clamp(36px, 9vw, 44px) !important;
+        height: clamp(36px, 9vw, 44px) !important;
+    }
+}
+
+/* Very small landscape (short phones) - additional adjustments */
+@media screen and (orientation: landscape) and (max-height: 360px) {
+    .dialogue {
+        height: clamp(70px, 32vh, 120px);
+        padding: clamp(6px, 1.5vh, 12px) clamp(10px, 1.5vw, 16px);
+    }
+
+    .sprite {
+        height: 85vh;
+        bottom: -8vh;
+    }
+
+    .choices {
+        max-height: 50vh;
+    }
+
+    .choice {
+        padding: clamp(6px, 1.8vh, 10px) clamp(12px, 2.5vw, 20px);
+    }
+
+    /* Buttons closer for smaller screens */
+    #menuBtn,
+    #codexBtn,
+    #saveBtn,
+    #vnMenuBtn,
+    #fullscreenBtn,
+    #viewerBtn {
+        bottom: clamp(100px, 34vh, 150px) !important;
+        width: clamp(30px, 7vw, 40px) !important;
+        height: clamp(30px, 7vw, 40px) !important;
+    }
+
+    #menuBtn {
+        right: 8px !important;
+    }
+
+    #codexBtn {
+        right: clamp(42px, 9vw, 60px) !important;
+    }
+
+    #saveBtn {
+        right: clamp(76px, 17vw, 110px) !important;
+    }
+
+    #vnMenuBtn {
+        right: clamp(110px, 25vw, 160px) !important;
+    }
+
+    #fullscreenBtn {
+        right: clamp(144px, 33vw, 210px) !important;
+    }
+
+    #viewerBtn {
+        right: clamp(178px, 41vw, 260px) !important;
+    }
+
+    /* Very small - compact puzzle */
+    .choices#puzzle,
+    .choices.puzzle,
+    #puzzle {
+        max-height: 78vh !important;
+        padding: clamp(10px, 2vh, 16px) !important;
+        width: clamp(280px, 92vw, 550px) !important;
+    }
+
+    #puzzleTitle {
+        font-size: clamp(0.95rem, 2.8vh, 1.25rem) !important;
+        margin-bottom: clamp(8px, 1.8vh, 14px) !important;
+    }
+
+    .hymn-display {
+        max-height: clamp(60px, 18vh, 100px) !important;
+        padding: clamp(8px, 1.5vh, 12px) !important;
+        margin-bottom: clamp(8px, 1.5vh, 12px) !important;
+    }
+
+    .hymn-title {
+        font-size: clamp(0.8rem, 2.2vh, 1rem) !important;
+    }
+
+    .hymn-sanskrit,
+    .hymn-translation {
+        font-size: clamp(0.65rem, 1.6vh, 0.82rem) !important;
+    }
+
+    .mantra-puzzle {
+        gap: clamp(5px, 1.2vw, 10px) !important;
+        padding: clamp(6px, 1.2vh, 10px) !important;
+    }
+
+    .glyph {
+        width: clamp(36px, 9vw, 52px) !important;
+        height: clamp(36px, 9vw, 52px) !important;
+        font-size: clamp(0.65rem, 1.7vh, 0.82rem) !important;
+        border-width: 1.5px !important;
+    }
+
+    .puzzle-hint {
+        font-size: clamp(0.6rem, 1.5vh, 0.75rem) !important;
+        padding: clamp(6px, 1.2vh, 10px) !important;
+    }
+
+    .puzzle-controls {
+        gap: clamp(6px, 1.5vw, 12px) !important;
+        margin-top: clamp(8px, 1.5vh, 12px) !important;
+    }
+
+    .puzzle-controls .btn,
+    .hint-btn,
+    .skip-btn,
+    #puzzleSubmit,
+    #puzzleHintBtn,
+    #puzzleSkipBtn {
+        padding: clamp(6px, 1.5vh, 10px) clamp(10px, 2.5vw, 18px) !important;
+        font-size: clamp(0.62rem, 1.5vh, 0.78rem) !important;
+        min-width: clamp(60px, 14vw, 85px) !important;
+    }
+
+    /* Very small - compact panels */
+    #vnPanel {
+        max-height: 80vh !important;
+        padding: clamp(12px, 2.5vh, 20px) !important;
+    }
+
+    .panel {
+        max-height: 82vh !important;
+        padding: clamp(10px, 2vh, 18px) !important;
+    }
+
+    .save-slot {
+        min-height: clamp(40px, 10vh, 60px);
+        padding: clamp(8px, 1.8vh, 12px) !important;
+    }
+}
+
+/* ========================================
+   EDUCATIONAL FEATURES STYLES
+   ======================================== */
+
+/* Encyclopedia Panel */
+.encyclopedia-panel {
+    max-width: min(800px, 95vw);
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.encyclopedia-content {
+    padding: 15px;
+}
+
+/* Deity Grid */
+.deity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+    padding: 10px 0;
+}
+
+.deity-card {
+    background: #ECE5D8;
+    border: 2px solid #D3BC8E;
+    border-radius: 16px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    color: #3B4255;
+}
+
+.deity-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    filter: brightness(1.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border-color: #FFF;
+}
+
+.deity-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.deity-name {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.deity-title {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+/* Deity Detail View */
+.deity-detail {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.deity-header {
+    padding: 25px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.deity-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.deity-info h3 {
+    margin: 0 0 5px;
+    font-family: var(--font-heading);
+    font-size: 22px;
+}
+
+.deity-info h3 .sanskrit {
+    font-weight: normal;
+    opacity: 0.6;
+    font-size: 16px;
+    margin-left: 10px;
+}
+
+.deity-title-full {
+    font-size: 14px;
+    font-style: italic;
+    opacity: 0.8;
+    margin: 5px 0;
+}
+
+.deity-domain,
+.deity-hymns {
+    font-size: 13px;
+    opacity: 0.7;
+    margin: 3px 0;
+}
+
+.deity-section {
+    padding: 20px 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.deity-section h4 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: var(--accent);
+}
+
+.deity-section ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.deity-section li {
+    margin-bottom: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.hymn-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.hymn-chip {
+    background: rgba(255, 215, 0, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.deity-mantra {
+    padding: 15px 20px;
+    margin: 20px;
+    border-radius: 8px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.mantra-label {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.mantra-text {
+    font-size: 16px;
+    font-style: italic;
+}
+
+.back-btn {
+    background: #ECE5D8;
+    border: 2px solid #D3BC8E;
+    color: #3B4255;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: var(--font-body);
+    margin-bottom: 15px;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.back-btn:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    border-color: #FFF;
+}
+
+/* Glossary Panel */
+.glossary-panel {
+    max-width: min(700px, 95vw);
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.glossary-content {
+    padding: 15px;
+}
+
+.glossary-category {
+    margin-bottom: 25px;
+}
+
+.glossary-category h4 {
+    color: var(--accent);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+    font-size: 14px;
+}
+
+.concept-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.concept-item {
+    background: #ECE5D8;
+    padding: 12px 16px;
+    border-radius: 50px;
+    border: 2px solid #D3BC8E;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    color: #3B4255;
+}
+
+.concept-item:hover {
+    transform: translateX(5px) scale(1.02);
+    filter: brightness(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    border-color: #FFF;
+}
+
+.concept-item .term {
+    font-weight: bold;
+    font-size: 15px;
+    min-width: 80px;
+}
+
+.concept-item .sanskrit-small {
+    font-size: 14px;
+    opacity: 0.6;
+    min-width: 50px;
+}
+
+.concept-item .short {
+    font-size: 13px;
+    opacity: 0.7;
+    flex: 1;
+}
+
+/* Concept Detail */
+.concept-detail {
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+}
+
+.concept-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.concept-header h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+}
+
+.concept-header h3 .sanskrit {
+    font-weight: normal;
+    opacity: 0.6;
+    margin-left: 10px;
+}
+
+.category-badge {
+    background: var(--accent);
+    color: #000;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.pronunciation {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-bottom: 15px;
+}
+
+.short-def {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: var(--accent);
+}
+
+.full-def {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.related-terms,
+.related-hymns {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-top: 10px;
+}
+
+/* Quiz Panel */
+.quiz-panel {
+    max-width: min(600px, 95vw);
+    padding: 25px;
+}
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.quiz-question {
+    font-size: 18px;
+    font-family: var(--font-heading);
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quiz-option {
+    background: #ECE5D8;
+    border: 2px solid #D3BC8E;
+    color: #3B4255;
+    padding: 15px 20px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.quiz-option:hover:not(:disabled) {
+    transform: scale(1.02);
+    filter: brightness(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    border-color: #FFF;
+}
+
+.quiz-option.correct {
+    background: #4CAF50 !important;
+    border-color: #388E3C !important;
+    color: white !important;
+}
+
+.quiz-option.wrong {
+    background: #f44336 !important;
+    border-color: #d32f2f !important;
+    color: white !important;
+}
+
+.quiz-difficulty {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.difficulty-easy {
+    color: #4CAF50;
+}
+
+.difficulty-medium {
+    color: #FFC107;
+}
+
+.difficulty-hard {
+    color: #f44336;
+}
+
+/* Quiz Results */
+.quiz-results-panel {
+    max-width: min(400px, 90vw);
+    text-align: center;
+    padding: 30px;
+}
+
+.score-display {
+    margin: 25px 0;
+}
+
+.big-score {
+    font-size: 48px;
+    font-family: var(--font-heading);
+    font-weight: bold;
+    display: block;
+    color: var(--accent);
+}
+
+.percentage {
+    font-size: 24px;
+    opacity: 0.7;
+}
+
+.result-message {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    opacity: 0.9;
+}
+
+.quiz-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+/* Bookmarks Panel */
+.bookmarks-panel {
+    max-width: min(500px, 95vw);
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.bookmarks-content {
+    padding: 15px;
+}
+
+.no-bookmarks {
+    text-align: center;
+    padding: 40px 20px;
+    opacity: 0.6;
+    font-size: 15px;
+}
+
+.bookmarks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bookmark-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px 15px;
+    border-radius: 10px;
+    border-left: 3px solid var(--accent);
+}
+
+.bookmark-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.bookmark-id {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.bookmark-title {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.remove-bookmark {
+    background: rgba(244, 67, 54, 0.2);
+    border: none;
+    color: #f44336;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.remove-bookmark:hover {
+    background: rgba(244, 67, 54, 0.4);
+}
+
+/* Panel Header with Close Button */
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.panel-header h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 18px;
+}
+
+.close-btn {
+    background: #ECE5D8;
+    border: 2px solid #D3BC8E;
+    color: #3B4255;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.close-btn:hover {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    border-color: #FFF;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .deity-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .deity-card {
+        padding: 12px;
+    }
+
+    .deity-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .deity-header {
+        padding: 15px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .quiz-question {
+        font-size: 16px;
+    }
+
+    .quiz-option {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+}
+
+/* ========================================
+   MUSIC MINI-GAMES STYLES
+   ======================================== */
+
+.minigame-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.minigame-panel {
+    background: linear-gradient(180deg, rgba(20, 15, 40, 0.95), rgba(10, 8, 25, 0.98));
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 20px;
+    padding: 25px;
+    max-width: min(600px, 95vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    text-align: center;
+}
+
+.minigame-panel h2 {
+    font-family: var(--font-heading);
+    color: var(--accent);
+    margin: 0 0 20px;
+}
+
+.minigame-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.minigame-card {
+    background: #ECE5D8;
+    border: 2px solid #D3BC8E;
+    border-radius: 50px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    text-align: left;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    color: #3B4255;
+}
+
+.minigame-card:hover:not(.locked) {
+    transform: scale(1.02) translateX(5px);
+    filter: brightness(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    border-color: #FFF;
+}
+
+.minigame-card.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(0.5);
+}
+
+.minigame-icon {
+    font-size: 32px;
+    width: 50px;
+    text-align: center;
+}
+
+.minigame-name {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.minigame-desc {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.minigame-footer {
+    margin-top: 20px;
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* Feedback animations */
+.feedback {
+    font-size: 24px;
+    font-weight: bold;
+    height: 40px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.feedback.show {
+    opacity: 1;
+    color: #4CAF50;
+    animation: feedbackPop 0.3s ease-out;
+}
+
+.feedback.miss {
+    color: #f44336;
+}
+
+@keyframes feedbackPop {
+    0% {
+        transform: scale(0.5);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Yajña Game */
+.yajna-game .yajna-fire {
+    font-size: 80px;
+    transition: all 0.3s;
+    filter: drop-shadow(0 0 20px #ff6600);
+}
+
+.yajna-game .yajna-fire.pulse {
+    transform: scale(1.5);
+    filter: drop-shadow(0 0 50px #ff0) drop-shadow(0 0 80px #ff6600);
+}
+
+.yajna-progress {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+/* Veena Game */
+.veena-game .target-melody {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.veena-game .note-display {
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.veena-game .note-display.correct {
+    background: rgba(76, 175, 80, 0.5);
+}
+
+.veena-game .note-display.wrong {
+    background: rgba(244, 67, 54, 0.5);
+}
+
+.veena-game .note-display.playing {
+    background: var(--accent);
+    color: #000;
+}
+
+.veena-strings {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.veena-string {
+    width: 50px;
+    height: 80px;
+    background: linear-gradient(180deg, #8B4513, #654321);
+    border: 2px solid #D4A574;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.1s;
+}
+
+.veena-string:hover {
+    transform: scaleY(0.95);
+    background: linear-gradient(180deg, #A0522D, #8B4513);
+}
+
+.veena-string:active {
+    transform: scaleY(0.9);
+}
+
+.veena-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.hint {
+    margin-top: 15px;
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* Rhythm Game */
+.rhythm-game .rhythm-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.rhythm-highway {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(180deg, #1a0a2e, #0d0518);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+}
+
+.rhythm-lane {
+    flex: 1;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+.rhythm-lane:last-child {
+    border-right: none;
+}
+
+.lane-key {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 20px;
+    font-weight: bold;
+    opacity: 0.5;
+}
+
+.rhythm-target-line {
+    position: absolute;
+    bottom: 15%;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--accent);
+    box-shadow: 0 0 20px var(--accent);
+    z-index: 5;
+}
+
+.rhythm-note {
+    position: absolute;
+    width: 40px;
+    height: 20px;
+    background: linear-gradient(180deg, #9b59b6, #8e44ad);
+    border-radius: 10px;
+    transform: translateX(-50%);
+    box-shadow: 0 0 15px rgba(155, 89, 182, 0.7);
+    transition: opacity 0.1s;
+}
+
+.rhythm-note.hit {
+    opacity: 0;
+}
+
+/* Gandharva Game */
+.gandharva-game .gandharva-display {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.gandharva-pads {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 250px;
+    margin: 0 auto 20px;
+}
+
+.gandharva-pad {
+    aspect-ratio: 1;
+    border-radius: 15px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.gandharva-pad:nth-child(1) {
+    background: #e74c3c;
+}
+
+.gandharva-pad:nth-child(2) {
+    background: #3498db;
+}
+
+.gandharva-pad:nth-child(3) {
+    background: #2ecc71;
+}
+
+.gandharva-pad:nth-child(4) {
+    background: #f1c40f;
+}
+
+.gandharva-pad:hover {
+    filter: brightness(1.2);
+}
+
+.gandharva-pad.active {
+    transform: scale(0.9);
+    filter: brightness(1.5);
+    box-shadow: 0 0 30px currentColor;
+}
+
+.gandharva-pad:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Apsara Game */
+.apsara-game .apsara-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.apsara-pattern {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.apsara-arrow {
+    font-size: 36px;
+    opacity: 0.4;
+    transition: all 0.2s;
+}
+
+.apsara-arrow.current {
+    font-size: 48px;
+    opacity: 1;
+    color: var(--accent);
+    text-shadow: 0 0 20px var(--accent);
+}
+
+.apsara-progress {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #ff6b6b);
+    transition: width 0.2s;
+}
+
+/* Result Panel */
+.result-panel {
+    text-align: center;
+}
+
+.result-grade {
+    font-size: 72px;
+    margin: 20px 0;
+}
+
+.result-score {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.result-message {
+    font-size: 18px;
+    opacity: 0.8;
+    margin-bottom: 25px;
+}
+
+.result-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .minigame-panel {
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    .minigame-icon {
+        font-size: 24px;
+        width: 40px;
+    }
+
+    .veena-string {
+        width: 40px;
+        height: 60px;
+    }
+
+    .rhythm-highway {
+        height: 250px;
+    }
+
+    .gandharva-pads {
+        max-width: 200px;
+    }
+
+    .apsara-arrow {
+        font-size: 28px;
+    }
+
+    .apsara-arrow.current {
+        font-size: 40px;
+    }
+}

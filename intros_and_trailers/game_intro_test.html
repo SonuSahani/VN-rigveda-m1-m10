@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rigveda - Game Intro</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BA;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #000;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        .scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Scene 1: Studio Logo */
+        #scene-studio {
+            background: #000;
+        }
+
+        .studio-logo {
+            font-size: clamp(24px, 4vw, 48px);
+            color: var(--gold);
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            opacity: 0;
+        }
+
+        .studio-tagline {
+            font-size: clamp(12px, 2vw, 18px);
+            color: rgba(236, 229, 216, 0.6);
+            letter-spacing: 0.3em;
+            margin-top: 20px;
+            opacity: 0;
+        }
+
+        /* Scene 2: Sanskrit Verse */
+        #scene-verse {
+            background: radial-gradient(ellipse at center, #1a1525 0%, #0a0a15 100%);
+        }
+
+        .verse-container {
+            text-align: center;
+            max-width: 800px;
+            padding: 40px;
+        }
+
+        .verse-sanskrit {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(32px, 6vw, 72px);
+            color: var(--gold);
+            line-height: 1.6;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+            opacity: 0;
+        }
+
+        .verse-translation {
+            font-size: clamp(16px, 2.5vw, 28px);
+            color: var(--text);
+            margin-top: 40px;
+            line-height: 1.8;
+            font-style: italic;
+            opacity: 0;
+        }
+
+        .verse-source {
+            font-size: clamp(12px, 1.5vw, 16px);
+            color: rgba(236, 229, 216, 0.5);
+            margin-top: 30px;
+            letter-spacing: 0.2em;
+            opacity: 0;
+        }
+
+        /* Scene 3: Mandala Intro */
+        #scene-mandala {
+            background: radial-gradient(ellipse at center, #15101f 0%, #0a0815 100%);
+        }
+
+        .mandala-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+        }
+
+        .mandala-ring {
+            position: absolute;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .mandala-ring-1 {
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .mandala-ring-2 {
+            width: 80%;
+            height: 80%;
+            top: 10%;
+            left: 10%;
+        }
+
+        .mandala-ring-3 {
+            width: 60%;
+            height: 60%;
+            top: 20%;
+            left: 20%;
+        }
+
+        .mandala-ring-4 {
+            width: 40%;
+            height: 40%;
+            top: 30%;
+            left: 30%;
+        }
+
+        .mandala-ring-5 {
+            width: 20%;
+            height: 20%;
+            top: 40%;
+            left: 40%;
+        }
+
+        .mandala-center {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .mandala-text {
+            position: absolute;
+            bottom: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(24px, 4vw, 48px);
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            white-space: nowrap;
+            opacity: 0;
+        }
+
+        /* Scene 4: Title */
+        #scene-title {
+            background: radial-gradient(ellipse at center, #1a1020 0%, #0a0510 100%);
+        }
+
+        .title-om {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(60px, 12vw, 150px);
+            color: var(--gold);
+            text-shadow: 0 0 60px rgba(212, 175, 55, 0.6);
+            opacity: 0;
+        }
+
+        .title-main {
+            font-size: clamp(48px, 10vw, 120px);
+            color: var(--text);
+            letter-spacing: 0.2em;
+            margin-top: 20px;
+            text-shadow: 0 0 40px rgba(236, 229, 216, 0.3);
+            opacity: 0;
+        }
+
+        .title-sub {
+            font-size: clamp(14px, 2vw, 24px);
+            color: rgba(236, 229, 216, 0.7);
+            letter-spacing: 0.5em;
+            margin-top: 30px;
+            text-transform: uppercase;
+            opacity: 0;
+        }
+
+        /* Scene 5: Press Start */
+        #scene-start {
+            background: radial-gradient(ellipse at center, #151520 0%, #0a0a10 100%);
+        }
+
+        .start-prompt {
+            font-size: clamp(16px, 2.5vw, 28px);
+            color: var(--gold);
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            animation: pulse 2s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Particles */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* Skip button */
+        .skip-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: var(--gold-light);
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            transition: all 0.3s;
+        }
+
+        .skip-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: var(--gold);
+        }
+
+        /* Progress dots */
+        .progress-dots {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.3);
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: var(--gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Scene 1: Studio Logo -->
+    <div class="scene" id="scene-studio">
+        <div class="studio-logo">Divine Games</div>
+        <div class="studio-tagline">Presents</div>
+    </div>
+
+    <!-- Scene 2: Sanskrit Verse -->
+    <div class="scene" id="scene-verse">
+        <div class="verse-container">
+            <div class="verse-sanskrit">
+                ॐ असतो मा सद्गमय।<br>
+                तमसो मा ज्योतिर्गमय।
+            </div>
+            <div class="verse-translation">
+                "Lead me from the unreal to the real.<br>
+                Lead me from darkness to light."
+            </div>
+            <div class="verse-source">— Brihadaranyaka Upanishad</div>
+        </div>
+    </div>
+
+    <!-- Scene 3: Mandala Intro -->
+    <div class="scene" id="scene-mandala">
+        <div class="mandala-container">
+            <div class="mandala-ring mandala-ring-1"></div>
+            <div class="mandala-ring mandala-ring-2"></div>
+            <div class="mandala-ring mandala-ring-3"></div>
+            <div class="mandala-ring mandala-ring-4"></div>
+            <div class="mandala-ring mandala-ring-5"></div>
+            <div class="mandala-center"></div>
+            <div class="mandala-text">MANDALA I</div>
+        </div>
+    </div>
+
+    <!-- Scene 4: Title -->
+    <div class="scene" id="scene-title">
+        <div class="title-om">ॐ</div>
+        <div class="title-main">RIGVEDA</div>
+        <div class="title-sub">The Book of Divine Hymns</div>
+    </div>
+
+    <!-- Scene 5: Press Start -->
+    <div class="scene" id="scene-start">
+        <div class="start-prompt">Press Any Key to Begin</div>
+    </div>
+
+    <!-- Progress Dots -->
+    <div class="progress-dots">
+        <div class="dot" id="dot-1"></div>
+        <div class="dot" id="dot-2"></div>
+        <div class="dot" id="dot-3"></div>
+        <div class="dot" id="dot-4"></div>
+        <div class="dot" id="dot-5"></div>
+    </div>
+
+    <!-- Skip Button -->
+    <button class="skip-btn" onclick="skipIntro()">SKIP →</button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let introTimeline;
+        let currentScene = 0;
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        // Particle system
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = -Math.random() * 0.5 - 0.1;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (this.y < -10) this.reset();
+                if (this.y > canvas.height) this.y = -10;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(212, 175, 55, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 80; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Update progress dots
+        function updateDots(sceneNum) {
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i < sceneNum);
+            });
+        }
+
+        // Create intro sequence
+        function createIntroSequence() {
+            introTimeline = gsap.timeline({
+                onComplete: () => console.log('Intro Complete')
+            });
+
+            // Scene 1: Studio Logo (0-4s)
+            introTimeline
+                .set('#scene-studio', { opacity: 1 })
+                .call(() => { currentScene = 1; updateDots(1); })
+                .to('.studio-logo', { opacity: 1, duration: 1.5, ease: 'power2.out' })
+                .to('.studio-tagline', { opacity: 1, duration: 1 }, '-=0.5')
+                .to('.studio-logo, .studio-tagline', { opacity: 0, duration: 1 }, '+=1.5')
+                .set('#scene-studio', { opacity: 0 })
+
+            // Scene 2: Sanskrit Verse (4-12s)
+            introTimeline
+                .set('#scene-verse', { opacity: 1 })
+                .call(() => { currentScene = 2; updateDots(2); })
+                .to('.verse-sanskrit', { opacity: 1, duration: 2, ease: 'power2.out' })
+                .to('.verse-translation', { opacity: 1, duration: 1.5 }, '-=1')
+                .to('.verse-source', { opacity: 1, duration: 1 }, '-=0.5')
+                .to('.verse-sanskrit, .verse-translation, .verse-source', { opacity: 0, duration: 1 }, '+=2')
+                .set('#scene-verse', { opacity: 0 })
+
+            // Scene 3: Mandala (12-18s)
+            introTimeline
+                .set('#scene-mandala', { opacity: 1 })
+                .call(() => { currentScene = 3; updateDots(3); })
+                .to('.mandala-ring-1', { opacity: 1, rotation: 360, duration: 1.5, ease: 'power2.out' })
+                .to('.mandala-ring-2', { opacity: 1, rotation: -360, duration: 1.5, ease: 'power2.out' }, '-=1.2')
+                .to('.mandala-ring-3', { opacity: 1, rotation: 360, duration: 1.5, ease: 'power2.out' }, '-=1.2')
+                .to('.mandala-ring-4', { opacity: 1, rotation: -360, duration: 1.5, ease: 'power2.out' }, '-=1.2')
+                .to('.mandala-ring-5', { opacity: 1, rotation: 360, duration: 1.5, ease: 'power2.out' }, '-=1.2')
+                .to('.mandala-center', { opacity: 1, scale: 1.5, duration: 0.5 }, '-=0.5')
+                .to('.mandala-text', { opacity: 1, y: -20, duration: 1 }, '-=0.3')
+                .to('#scene-mandala', { opacity: 0, duration: 1 }, '+=1')
+
+            // Scene 4: Title (18-24s)
+            introTimeline
+                .set('#scene-title', { opacity: 1 })
+                .call(() => { currentScene = 4; updateDots(4); })
+                .from('.title-om', { scale: 3, duration: 1.5, ease: 'power3.out' })
+                .to('.title-om', { opacity: 1, duration: 1 }, '<')
+                .to('.title-main', { opacity: 1, letterSpacing: '0.2em', duration: 1.5 }, '-=0.5')
+                .from('.title-main', { letterSpacing: '1em' }, '<')
+                .to('.title-sub', { opacity: 1, duration: 1 }, '-=0.5')
+                .to('#scene-title', { opacity: 0, duration: 1 }, '+=2')
+
+            // Scene 5: Press Start (24s+)
+            introTimeline
+                .set('#scene-start', { opacity: 1 })
+                .call(() => { currentScene = 5; updateDots(5); })
+                .to('.start-prompt', { opacity: 1, duration: 1 });
+        }
+
+        function skipIntro() {
+            if (introTimeline) {
+                introTimeline.progress(1);
+            }
+        }
+
+        // Start on click/key
+        document.addEventListener('keydown', () => {
+            if (currentScene === 5) {
+                alert('Game would start here!');
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('skip-btn')) return;
+            if (currentScene === 5) {
+                alert('Game would start here!');
+            }
+        });
+
+        // Initialize
+        createIntroSequence();
+    </script>
+</body>
+
+</html>

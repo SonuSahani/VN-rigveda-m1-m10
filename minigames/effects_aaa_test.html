@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divine Effects - AAA Quality</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BA;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #000;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        /* Main Canvas Layers */
+        .effect-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #bgCanvas {
+            z-index: 1;
+        }
+
+        #mainCanvas {
+            z-index: 10;
+        }
+
+        #overlayCanvas {
+            z-index: 20;
+        }
+
+        #postProcessCanvas {
+            z-index: 30;
+        }
+
+        /* Screen Effects */
+        .screen-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* Vignette */
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center,
+                    transparent 40%,
+                    rgba(0, 0, 0, 0.4) 100%);
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Chromatic Aberration (simulated) */
+        .chromatic-aberration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 45;
+            opacity: 0;
+            mix-blend-mode: screen;
+            transition: opacity 0.1s;
+        }
+
+        /* Bloom Effect Overlay */
+        .bloom-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 35;
+            filter: blur(20px);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        /* Flash Effect */
+        .flash-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.05s;
+        }
+
+        /* Control Panel */
+        .control-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            backdrop-filter: blur(20px);
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .control-section {
+            margin-bottom: 12px;
+        }
+
+        .control-section h3 {
+            color: var(--gold);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .control-btn {
+            background: linear-gradient(180deg,
+                    rgba(40, 40, 50, 0.9) 0%,
+                    rgba(25, 25, 35, 0.9) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--gold-light);
+            padding: 12px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .control-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(212, 175, 55, 0.1),
+                    transparent);
+            transition: left 0.5s;
+        }
+
+        .control-btn:hover::before {
+            left: 100%;
+        }
+
+        .control-btn:hover {
+            border-color: var(--gold);
+            transform: translateX(-4px);
+            box-shadow:
+                0 0 20px rgba(212, 175, 55, 0.2),
+                inset 0 0 20px rgba(212, 175, 55, 0.05);
+        }
+
+        .control-btn.active {
+            background: linear-gradient(180deg,
+                    rgba(212, 175, 55, 0.3) 0%,
+                    rgba(139, 115, 85, 0.3) 100%);
+            border-color: var(--gold);
+            box-shadow:
+                0 0 30px rgba(212, 175, 55, 0.3),
+                inset 0 0 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .btn-icon {
+            font-size: 18px;
+            filter: drop-shadow(0 0 3px currentColor);
+        }
+
+        .intensity-slider {
+            width: 100%;
+            margin-top: 8px;
+            -webkit-appearance: none;
+            height: 4px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 2px;
+            outline: none;
+        }
+
+        .intensity-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            background: var(--gold);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .stop-btn {
+            background: linear-gradient(180deg,
+                    rgba(80, 30, 30, 0.9) 0%,
+                    rgba(50, 20, 20, 0.9) 100%);
+            border-color: rgba(255, 100, 100, 0.5);
+            color: #ffaaaa;
+            margin-top: 10px;
+        }
+
+        .stop-btn:hover {
+            border-color: #ff6666;
+            box-shadow: 0 0 20px rgba(255, 100, 100, 0.2);
+        }
+
+        /* Info Display */
+        .effect-info {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 200;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            backdrop-filter: blur(20px);
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .effect-info.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .effect-info h2 {
+            color: var(--gold);
+            font-size: 20px;
+            margin-bottom: 5px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .effect-info p {
+            color: rgba(236, 229, 216, 0.7);
+            font-size: 12px;
+        }
+
+        /* FPS Counter */
+        .fps-counter {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 200;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            color: #88ff88;
+            font-family: monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Canvas Layers -->
+    <canvas id="bgCanvas" class="effect-canvas"></canvas>
+    <canvas id="mainCanvas" class="effect-canvas"></canvas>
+    <canvas id="overlayCanvas" class="effect-canvas"></canvas>
+
+    <!-- Post Processing -->
+    <div class="screen-effects">
+        <div class="bloom-overlay" id="bloomOverlay"></div>
+        <div class="chromatic-aberration" id="chromaticAberration"></div>
+        <div class="flash-overlay" id="flashOverlay"></div>
+    </div>
+    <div class="vignette"></div>
+
+    <!-- Effect Info -->
+    <div class="effect-info" id="effectInfo">
+        <h2 id="effectName">Effect Name</h2>
+        <p id="effectDeity">Associated Deity</p>
+    </div>
+
+    <!-- Control Panel -->
+    <div class="control-panel">
+        <div class="control-section">
+            <h3>⚡ Weather</h3>
+            <button class="control-btn" onclick="toggleEffect('rain')">
+                <span class="btn-icon">🌧️</span> Rain Storm
+            </button>
+            <button class="control-btn" onclick="triggerLightning()">
+                <span class="btn-icon">⚡</span> Lightning Strike
+            </button>
+            <button class="control-btn" onclick="toggleEffect('snow')">
+                <span class="btn-icon">❄️</span> Snow Fall
+            </button>
+        </div>
+
+        <div class="control-section">
+            <h3>🔥 Elements</h3>
+            <button class="control-btn" onclick="toggleEffect('fire')">
+                <span class="btn-icon">🔥</span> Sacred Fire
+            </button>
+            <button class="control-btn" onclick="toggleEffect('embers')">
+                <span class="btn-icon">✨</span> Floating Embers
+            </button>
+            <button class="control-btn" onclick="toggleEffect('smoke')">
+                <span class="btn-icon">🌫️</span> Mystic Smoke
+            </button>
+        </div>
+
+        <div class="control-section">
+            <h3>✨ Divine</h3>
+            <button class="control-btn" onclick="toggleEffect('divineLight')">
+                <span class="btn-icon">☀️</span> Divine Light
+            </button>
+            <button class="control-btn" onclick="triggerBlessing()">
+                <span class="btn-icon">🙏</span> Blessing Beam
+            </button>
+            <button class="control-btn" onclick="toggleEffect('aurora')">
+                <span class="btn-icon">🌌</span> Divine Aurora
+            </button>
+        </div>
+
+        <div class="control-section">
+            <h3>🌙 Cosmic</h3>
+            <button class="control-btn" onclick="toggleEffect('stars')">
+                <span class="btn-icon">⭐</span> Starfield
+            </button>
+            <button class="control-btn" onclick="toggleEffect('nebula')">
+                <span class="btn-icon">🌀</span> Nebula
+            </button>
+            <button class="control-btn" onclick="triggerBlackhole()">
+                <span class="btn-icon">🕳️</span> Cosmic Void
+            </button>
+        </div>
+
+        <div class="control-section">
+            <h3>⚔️ Impact</h3>
+            <button class="control-btn" onclick="triggerShockwave()">
+                <span class="btn-icon">💥</span> Shockwave
+            </button>
+            <button class="control-btn" onclick="triggerEarthquake()">
+                <span class="btn-icon">🌍</span> Earthquake
+            </button>
+            <button class="control-btn" onclick="triggerExplosion()">
+                <span class="btn-icon">💫</span> Divine Explosion
+            </button>
+        </div>
+
+        <div class="control-section">
+            <h3>🎚️ Intensity</h3>
+            <input type="range" class="intensity-slider" id="intensitySlider" min="0.2" max="2" step="0.1" value="1"
+                oninput="setIntensity(this.value)">
+        </div>
+
+        <button class="control-btn stop-btn" onclick="stopAllEffects()">
+            <span class="btn-icon">⏹️</span> Stop All Effects
+        </button>
+    </div>
+
+    <!-- FPS Counter -->
+    <div class="fps-counter" id="fpsCounter">60 FPS</div>
+
+    <script>
+        // ========================================
+        // AAA QUALITY PARTICLE SYSTEM
+        // ========================================
+
+        const bgCanvas = document.getElementById('bgCanvas');
+        const mainCanvas = document.getElementById('mainCanvas');
+        const overlayCanvas = document.getElementById('overlayCanvas');
+
+        const bgCtx = bgCanvas.getContext('2d');
+        const mainCtx = mainCanvas.getContext('2d');
+        const overlayCtx = overlayCanvas.getContext('2d');
+
+        let width, height;
+        let animationId;
+        let lastTime = 0;
+        let deltaTime = 0;
+        let fps = 60;
+        let frameCount = 0;
+        let fpsTime = 0;
+
+        let intensity = 1.0;
+        const activeEffects = new Set();
+        const particles = {
+            rain: [],
+            snow: [],
+            fire: [],
+            embers: [],
+            smoke: [],
+            stars: [],
+            nebula: [],
+            aurora: [],
+            divineLight: [],
+            shockwave: [],
+            blessing: []
+        };
+
+        // Resize handler
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+
+            [bgCanvas, mainCanvas, overlayCanvas].forEach(canvas => {
+                canvas.width = width;
+                canvas.height = height;
+            });
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        // ========================================
+        // PARTICLE CLASSES
+        // ========================================
+
+        class RainDrop {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width * 1.2 - width * 0.1;
+                this.y = -20;
+                this.length = 15 + Math.random() * 25;
+                this.speed = 800 + Math.random() * 400;
+                this.opacity = 0.3 + Math.random() * 0.4;
+                this.wind = -2;
+            }
+
+            update(dt) {
+                this.y += this.speed * dt * intensity;
+                this.x += this.wind * this.speed * 0.1 * dt;
+
+                if (this.y > height + 20) {
+                    this.reset();
+                }
+            }
+
+            draw(ctx) {
+                const gradient = ctx.createLinearGradient(
+                    this.x, this.y,
+                    this.x + this.wind * 2, this.y + this.length
+                );
+                gradient.addColorStop(0, `rgba(180, 200, 255, 0)`);
+                gradient.addColorStop(0.3, `rgba(180, 200, 255, ${this.opacity})`);
+                gradient.addColorStop(1, `rgba(200, 220, 255, ${this.opacity * 0.5})`);
+
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y);
+                ctx.lineTo(this.x + this.wind * 2, this.y + this.length);
+                ctx.stroke();
+            }
+        }
+
+        class SnowFlake {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = -10;
+                this.size = 2 + Math.random() * 4;
+                this.speed = 50 + Math.random() * 100;
+                this.wobble = Math.random() * Math.PI * 2;
+                this.wobbleSpeed = 1 + Math.random() * 2;
+                this.opacity = 0.5 + Math.random() * 0.5;
+            }
+
+            update(dt) {
+                this.y += this.speed * dt * intensity;
+                this.wobble += this.wobbleSpeed * dt;
+                this.x += Math.sin(this.wobble) * 30 * dt;
+
+                if (this.y > height + 10) {
+                    this.reset();
+                }
+            }
+
+            draw(ctx) {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = '#fff';
+                ctx.shadowColor = '#fff';
+                ctx.shadowBlur = this.size * 2;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class FireParticle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = width * 0.3 + Math.random() * width * 0.4;
+                this.y = height + 20;
+                this.size = 5 + Math.random() * 15;
+                this.originalSize = this.size;
+                this.speed = 150 + Math.random() * 200;
+                this.life = 1;
+                this.decay = 0.3 + Math.random() * 0.4;
+                this.wobble = Math.random() * Math.PI * 2;
+                this.hue = 20 + Math.random() * 30;
+            }
+
+            update(dt) {
+                this.y -= this.speed * dt * intensity;
+                this.wobble += 5 * dt;
+                this.x += Math.sin(this.wobble) * 50 * dt;
+                this.life -= this.decay * dt;
+                this.size = this.originalSize * this.life;
+                this.hue -= 20 * dt;
+
+                if (this.life <= 0) {
+                    this.reset();
+                }
+            }
+
+            draw(ctx) {
+                const gradient = ctx.createRadialGradient(
+                    this.x, this.y, 0,
+                    this.x, this.y, this.size
+                );
+                gradient.addColorStop(0, `hsla(${this.hue}, 100%, 70%, ${this.life})`);
+                gradient.addColorStop(0.4, `hsla(${this.hue - 10}, 100%, 50%, ${this.life * 0.8})`);
+                gradient.addColorStop(1, `hsla(${this.hue - 20}, 100%, 30%, 0)`);
+
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        class Ember {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = height + 10;
+                this.size = 1 + Math.random() * 3;
+                this.speed = 30 + Math.random() * 80;
+                this.life = 1;
+                this.decay = 0.1 + Math.random() * 0.15;
+                this.drift = (Math.random() - 0.5) * 100;
+                this.glow = 5 + Math.random() * 10;
+                this.flicker = Math.random() * Math.PI * 2;
+            }
+
+            update(dt) {
+                this.y -= this.speed * dt * intensity;
+                this.x += this.drift * dt + Math.sin(this.flicker) * 20 * dt;
+                this.flicker += 10 * dt;
+                this.life -= this.decay * dt;
+
+                if (this.life <= 0 || this.y < -20) {
+                    this.reset();
+                }
+            }
+
+            draw(ctx) {
+                const flickerAlpha = 0.7 + Math.sin(this.flicker) * 0.3;
+                ctx.save();
+                ctx.globalAlpha = this.life * flickerAlpha;
+                ctx.shadowColor = '#ff6600';
+                ctx.shadowBlur = this.glow;
+                ctx.fillStyle = '#ffaa44';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class SmokeParticle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = width * 0.4 + Math.random() * width * 0.2;
+                this.y = height * 0.8;
+                this.size = 30 + Math.random() * 50;
+                this.speed = 30 + Math.random() * 50;
+                this.life = 1;
+                this.decay = 0.15 + Math.random() * 0.1;
+                this.drift = (Math.random() - 0.5) * 30;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.5;
+            }
+
+            update(dt) {
+                this.y -= this.speed * dt * intensity;
+                this.x += this.drift * dt;
+                this.rotation += this.rotationSpeed * dt;
+                this.life -= this.decay * dt;
+                this.size += 30 * dt;
+
+                if (this.life <= 0) {
+                    this.reset();
+                }
+            }
+
+            draw(ctx) {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = this.life * 0.3;
+
+                const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size);
+                gradient.addColorStop(0, 'rgba(100, 100, 120, 0.5)');
+                gradient.addColorStop(0.5, 'rgba(80, 80, 100, 0.3)');
+                gradient.addColorStop(1, 'rgba(60, 60, 80, 0)');
+
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Star {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = 0.5 + Math.random() * 2;
+                this.twinkle = Math.random() * Math.PI * 2;
+                this.twinkleSpeed = 1 + Math.random() * 3;
+                this.baseOpacity = 0.3 + Math.random() * 0.7;
+            }
+
+            update(dt) {
+                this.twinkle += this.twinkleSpeed * dt;
+            }
+
+            draw(ctx) {
+                const opacity = this.baseOpacity * (0.5 + Math.sin(this.twinkle) * 0.5);
+                ctx.save();
+                ctx.globalAlpha = opacity * intensity;
+                ctx.fillStyle = '#fff';
+                ctx.shadowColor = '#fff';
+                ctx.shadowBlur = this.size * 3;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class NebulaCloud {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = 100 + Math.random() * 200;
+                this.hue = Math.random() * 60 + 240; // Purple to blue
+                this.drift = (Math.random() - 0.5) * 10;
+                this.pulse = Math.random() * Math.PI * 2;
+            }
+
+            update(dt) {
+                this.x += this.drift * dt;
+                this.pulse += 0.3 * dt;
+
+                if (this.x < -this.size) this.x = width + this.size;
+                if (this.x > width + this.size) this.x = -this.size;
+            }
+
+            draw(ctx) {
+                const pulseSize = this.size * (1 + Math.sin(this.pulse) * 0.1);
+                const gradient = ctx.createRadialGradient(
+                    this.x, this.y, 0,
+                    this.x, this.y, pulseSize
+                );
+                gradient.addColorStop(0, `hsla(${this.hue}, 80%, 50%, ${0.3 * intensity})`);
+                gradient.addColorStop(0.5, `hsla(${this.hue + 20}, 70%, 40%, ${0.15 * intensity})`);
+                gradient.addColorStop(1, 'transparent');
+
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, pulseSize, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        class AuroraWave {
+            constructor(index, total) {
+                this.index = index;
+                this.y = height * 0.2 + (index / total) * height * 0.3;
+                this.amplitude = 30 + Math.random() * 50;
+                this.frequency = 0.002 + Math.random() * 0.003;
+                this.speed = 0.5 + Math.random() * 0.5;
+                this.phase = Math.random() * Math.PI * 2;
+                this.hue = 120 + index * 20 + Math.random() * 40;
+                this.opacity = 0.1 + Math.random() * 0.2;
+            }
+
+            update(dt) {
+                this.phase += this.speed * dt;
+            }
+
+            draw(ctx) {
+                ctx.save();
+                ctx.globalAlpha = this.opacity * intensity;
+
+                const gradient = ctx.createLinearGradient(0, this.y - 100, 0, this.y + 100);
+                gradient.addColorStop(0, 'transparent');
+                gradient.addColorStop(0.5, `hsla(${this.hue}, 80%, 60%, 0.8)`);
+                gradient.addColorStop(1, 'transparent');
+
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = 40;
+                ctx.lineCap = 'round';
+                ctx.filter = 'blur(10px)';
+
+                ctx.beginPath();
+                for (let x = 0; x <= width; x += 5) {
+                    const y = this.y + Math.sin(x * this.frequency + this.phase) * this.amplitude;
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        class DivineLightRay {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.angle = -Math.PI / 2 + (Math.random() - 0.5) * 0.5;
+                this.length = height * 1.5;
+                this.width = 20 + Math.random() * 60;
+                this.opacity = 0;
+                this.targetOpacity = 0.1 + Math.random() * 0.2;
+                this.fadeSpeed = 0.5 + Math.random() * 0.5;
+                this.pulse = Math.random() * Math.PI * 2;
+            }
+
+            update(dt) {
+                this.pulse += 2 * dt;
+                const pulseOpacity = this.targetOpacity * (0.7 + Math.sin(this.pulse) * 0.3);
+                this.opacity += (pulseOpacity - this.opacity) * this.fadeSpeed * dt * 5;
+            }
+
+            draw(ctx) {
+                ctx.save();
+                ctx.translate(this.x, 0);
+                ctx.rotate(this.angle + Math.PI / 2);
+
+                const gradient = ctx.createLinearGradient(0, 0, 0, this.length);
+                gradient.addColorStop(0, `rgba(255, 220, 150, ${this.opacity * intensity})`);
+                gradient.addColorStop(0.5, `rgba(255, 200, 100, ${this.opacity * 0.5 * intensity})`);
+                gradient.addColorStop(1, 'transparent');
+
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.moveTo(-this.width / 2, 0);
+                ctx.lineTo(this.width / 2, 0);
+                ctx.lineTo(this.width * 2, this.length);
+                ctx.lineTo(-this.width * 2, this.length);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Shockwave {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.radius = 0;
+                this.maxRadius = Math.max(width, height);
+                this.speed = 1500;
+                this.life = 1;
+                this.lineWidth = 8;
+            }
+
+            update(dt) {
+                this.radius += this.speed * dt;
+                this.life = 1 - (this.radius / this.maxRadius);
+                this.lineWidth = 8 * this.life;
+            }
+
+            draw(ctx) {
+                if (this.life <= 0) return;
+
+                ctx.save();
+                ctx.strokeStyle = `rgba(255, 255, 255, ${this.life * 0.8})`;
+                ctx.lineWidth = this.lineWidth;
+                ctx.shadowColor = '#fff';
+                ctx.shadowBlur = 20;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            isDead() {
+                return this.life <= 0;
+            }
+        }
+
+        class BlessingParticle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = width / 2 + (Math.random() - 0.5) * 200;
+                this.y = -50;
+                this.size = 3 + Math.random() * 5;
+                this.speed = 200 + Math.random() * 300;
+                this.life = 1;
+                this.wobble = Math.random() * Math.PI * 2;
+                this.trail = [];
+            }
+
+            update(dt) {
+                this.trail.unshift({ x: this.x, y: this.y, size: this.size });
+                if (this.trail.length > 10) this.trail.pop();
+
+                this.y += this.speed * dt;
+                this.wobble += 5 * dt;
+                this.x += Math.sin(this.wobble) * 30 * dt;
+
+                if (this.y > height + 50) {
+                    this.reset();
+                }
+            }
+
+            draw(ctx) {
+                // Trail
+                this.trail.forEach((pos, i) => {
+                    const alpha = (1 - i / this.trail.length) * 0.5;
+                    ctx.save();
+                    ctx.globalAlpha = alpha;
+                    ctx.fillStyle = '#ffd700';
+                    ctx.shadowColor = '#ffd700';
+                    ctx.shadowBlur = 10;
+                    ctx.beginPath();
+                    ctx.arc(pos.x, pos.y, pos.size * (1 - i / this.trail.length), 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                // Main particle
+                ctx.save();
+                ctx.fillStyle = '#fff';
+                ctx.shadowColor = '#ffd700';
+                ctx.shadowBlur = 20;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // ========================================
+        // EFFECT INITIALIZATION
+        // ========================================
+
+        function initRain() {
+            particles.rain = [];
+            for (let i = 0; i < 400; i++) {
+                const drop = new RainDrop();
+                drop.y = Math.random() * height;
+                particles.rain.push(drop);
+            }
+        }
+
+        function initSnow() {
+            particles.snow = [];
+            for (let i = 0; i < 200; i++) {
+                const flake = new SnowFlake();
+                flake.y = Math.random() * height;
+                particles.snow.push(flake);
+            }
+        }
+
+        function initFire() {
+            particles.fire = [];
+            for (let i = 0; i < 100; i++) {
+                const p = new FireParticle();
+                p.life = Math.random();
+                particles.fire.push(p);
+            }
+        }
+
+        function initEmbers() {
+            particles.embers = [];
+            for (let i = 0; i < 80; i++) {
+                const e = new Ember();
+                e.y = Math.random() * height;
+                particles.embers.push(e);
+            }
+        }
+
+        function initSmoke() {
+            particles.smoke = [];
+            for (let i = 0; i < 20; i++) {
+                const s = new SmokeParticle();
+                s.life = Math.random();
+                particles.smoke.push(s);
+            }
+        }
+
+        function initStars() {
+            particles.stars = [];
+            for (let i = 0; i < 300; i++) {
+                particles.stars.push(new Star());
+            }
+        }
+
+        function initNebula() {
+            particles.nebula = [];
+            for (let i = 0; i < 5; i++) {
+                particles.nebula.push(new NebulaCloud());
+            }
+        }
+
+        function initAurora() {
+            particles.aurora = [];
+            for (let i = 0; i < 5; i++) {
+                particles.aurora.push(new AuroraWave(i, 5));
+            }
+        }
+
+        function initDivineLight() {
+            particles.divineLight = [];
+            for (let i = 0; i < 8; i++) {
+                particles.divineLight.push(new DivineLightRay());
+            }
+        }
+
+        // ========================================
+        // TOGGLE EFFECTS
+        // ========================================
+
+        function toggleEffect(effect) {
+            const btn = event?.target?.closest('.control-btn');
+
+            if (activeEffects.has(effect)) {
+                activeEffects.delete(effect);
+                particles[effect] = [];
+                if (btn) btn.classList.remove('active');
+                if (activeEffects.size === 0) hideEffectInfo();
+            } else {
+                activeEffects.add(effect);
+
+                switch (effect) {
+                    case 'rain': initRain(); break;
+                    case 'snow': initSnow(); break;
+                    case 'fire': initFire(); break;
+                    case 'embers': initEmbers(); break;
+                    case 'smoke': initSmoke(); break;
+                    case 'stars': initStars(); break;
+                    case 'nebula': initNebula(); break;
+                    case 'aurora': initAurora(); break;
+                    case 'divineLight': initDivineLight(); break;
+                }
+
+                if (btn) btn.classList.add('active');
+                showEffectInfo(effect);
+            }
+        }
+
+        // ========================================
+        // TRIGGER EFFECTS
+        // ========================================
+
+        function triggerLightning() {
+            showEffectInfo('lightning');
+
+            // Flash
+            const flash = document.getElementById('flashOverlay');
+            flash.style.opacity = '0.9';
+            setTimeout(() => flash.style.opacity = '0', 50);
+            setTimeout(() => flash.style.opacity = '0.5', 100);
+            setTimeout(() => flash.style.opacity = '0', 150);
+
+            // Draw lightning bolt
+            drawLightningBolt();
+
+            // Screen shake
+            shakeScreen(10, 500);
+
+            // Chromatic aberration
+            triggerChromaticAberration();
+
+            setTimeout(hideEffectInfo, 1500);
+        }
+
+        function drawLightningBolt() {
+            const ctx = overlayCtx;
+            const startX = width * 0.3 + Math.random() * width * 0.4;
+            let x = startX;
+            let y = 0;
+
+            ctx.save();
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 4;
+            ctx.shadowColor = '#88aaff';
+            ctx.shadowBlur = 30;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+
+            while (y < height) {
+                const segmentLength = 20 + Math.random() * 40;
+                x += (Math.random() - 0.5) * 60;
+                y += segmentLength;
+                ctx.lineTo(x, y);
+
+                // Branches
+                if (Math.random() < 0.3) {
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.lineWidth = 2;
+                    ctx.moveTo(x, y);
+                    let bx = x, by = y;
+                    for (let i = 0; i < 3; i++) {
+                        bx += (Math.random() - 0.5) * 40 + (bx > startX ? 20 : -20);
+                        by += 15 + Math.random() * 25;
+                        ctx.lineTo(bx, by);
+                    }
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.lineWidth = 4;
+                    ctx.moveTo(x, y);
+                }
+            }
+
+            ctx.stroke();
+            ctx.restore();
+
+            // Fade out
+            setTimeout(() => {
+                overlayCtx.clearRect(0, 0, width, height);
+            }, 100);
+        }
+
+        function triggerShockwave() {
+            showEffectInfo('shockwave');
+            particles.shockwave.push(new Shockwave(width / 2, height / 2));
+            shakeScreen(15, 300);
+
+            // Bloom effect
+            const bloom = document.getElementById('bloomOverlay');
+            bloom.style.background = 'radial-gradient(circle at center, rgba(255,255,255,0.3), transparent 50%)';
+            bloom.style.opacity = '1';
+            setTimeout(() => bloom.style.opacity = '0', 300);
+
+            setTimeout(hideEffectInfo, 1000);
+        }
+
+        function triggerBlessing() {
+            showEffectInfo('blessing');
+
+            // Initialize blessing particles
+            particles.blessing = [];
+            for (let i = 0; i < 50; i++) {
+                const p = new BlessingParticle();
+                p.y = Math.random() * height * 0.3;
+                particles.blessing.push(p);
+            }
+
+            // Divine light beam
+            const ctx = overlayCtx;
+            const drawBeam = () => {
+                const gradient = ctx.createLinearGradient(width / 2, 0, width / 2, height);
+                gradient.addColorStop(0, 'rgba(255, 215, 100, 0.8)');
+                gradient.addColorStop(0.3, 'rgba(255, 200, 50, 0.4)');
+                gradient.addColorStop(1, 'transparent');
+
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.moveTo(width / 2 - 100, 0);
+                ctx.lineTo(width / 2 + 100, 0);
+                ctx.lineTo(width / 2 + 300, height);
+                ctx.lineTo(width / 2 - 300, height);
+                ctx.closePath();
+                ctx.fill();
+            };
+
+            drawBeam();
+
+            // Screen glow
+            document.body.style.filter = 'brightness(1.3) saturate(1.2)';
+
+            setTimeout(() => {
+                overlayCtx.clearRect(0, 0, width, height);
+                particles.blessing = [];
+                document.body.style.filter = '';
+                hideEffectInfo();
+            }, 3000);
+        }
+
+        function triggerBlackhole() {
+            showEffectInfo('blackhole');
+
+            let radius = 0;
+            const maxRadius = 200;
+            const centerX = width / 2;
+            const centerY = height / 2;
+
+            const draw = () => {
+                if (radius < maxRadius) {
+                    radius += 5;
+
+                    overlayCtx.clearRect(0, 0, width, height);
+
+                    // Accretion disk
+                    for (let i = 5; i > 0; i--) {
+                        const diskRadius = radius + i * 30;
+                        const gradient = overlayCtx.createRadialGradient(
+                            centerX, centerY, radius,
+                            centerX, centerY, diskRadius
+                        );
+                        gradient.addColorStop(0, `rgba(100, 50, 200, ${0.3 / i})`);
+                        gradient.addColorStop(0.5, `rgba(200, 100, 50, ${0.2 / i})`);
+                        gradient.addColorStop(1, 'transparent');
+
+                        overlayCtx.fillStyle = gradient;
+                        overlayCtx.beginPath();
+                        overlayCtx.arc(centerX, centerY, diskRadius, 0, Math.PI * 2);
+                        overlayCtx.fill();
+                    }
+
+                    // Event horizon
+                    overlayCtx.fillStyle = '#000';
+                    overlayCtx.beginPath();
+                    overlayCtx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+                    overlayCtx.fill();
+
+                    requestAnimationFrame(draw);
+                } else {
+                    // Collapse
+                    setTimeout(() => {
+                        triggerShockwave();
+                        overlayCtx.clearRect(0, 0, width, height);
+                        hideEffectInfo();
+                    }, 1000);
+                }
+            };
+
+            draw();
+        }
+
+        function triggerEarthquake() {
+            showEffectInfo('earthquake');
+            shakeScreen(20, 1500);
+
+            // Dust effect
+            document.body.style.filter = 'sepia(0.3) brightness(0.9)';
+
+            setTimeout(() => {
+                document.body.style.filter = '';
+                hideEffectInfo();
+            }, 2000);
+        }
+
+        function triggerExplosion() {
+            showEffectInfo('explosion');
+
+            // Flash
+            const flash = document.getElementById('flashOverlay');
+            flash.style.background = 'radial-gradient(circle at center, white, rgba(255, 200, 100, 0.8))';
+            flash.style.opacity = '1';
+
+            setTimeout(() => flash.style.opacity = '0.5', 50);
+            setTimeout(() => {
+                flash.style.opacity = '0';
+                flash.style.background = 'white';
+            }, 200);
+
+            // Multiple shockwaves
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    particles.shockwave.push(new Shockwave(
+                        width / 2 + (Math.random() - 0.5) * 100,
+                        height / 2 + (Math.random() - 0.5) * 100
+                    ));
+                }, i * 100);
+            }
+
+            // Intense shake
+            shakeScreen(25, 800);
+
+            // Chromatic aberration
+            triggerChromaticAberration();
+
+            setTimeout(hideEffectInfo, 1500);
+        }
+
+        // ========================================
+        // SCREEN EFFECTS
+        // ========================================
+
+        function shakeScreen(intensity, duration) {
+            const startTime = Date.now();
+
+            const shake = () => {
+                const elapsed = Date.now() - startTime;
+                if (elapsed < duration) {
+                    const decay = 1 - (elapsed / duration);
+                    const x = (Math.random() - 0.5) * intensity * decay;
+                    const y = (Math.random() - 0.5) * intensity * decay;
+                    document.body.style.transform = `translate(${x}px, ${y}px)`;
+                    requestAnimationFrame(shake);
+                } else {
+                    document.body.style.transform = '';
+                }
+            };
+
+            shake();
+        }
+
+        function triggerChromaticAberration() {
+            const ca = document.getElementById('chromaticAberration');
+            ca.style.boxShadow = `
+                -3px 0 0 rgba(255, 0, 0, 0.3),
+                3px 0 0 rgba(0, 0, 255, 0.3)
+            `;
+            ca.style.opacity = '1';
+
+            setTimeout(() => {
+                ca.style.opacity = '0';
+            }, 200);
+        }
+
+        // ========================================
+        // UI HELPERS
+        // ========================================
+
+        const effectLabels = {
+            rain: { name: 'Rain Storm', deity: 'Parjanya - God of Rain' },
+            snow: { name: 'Sacred Snow', deity: 'Himalaya - Mountain King' },
+            fire: { name: 'Sacred Fire', deity: 'Agni - God of Fire' },
+            embers: { name: 'Floating Embers', deity: 'Agni\'s Sparks' },
+            smoke: { name: 'Mystic Smoke', deity: 'Yajna Offering' },
+            stars: { name: 'Starfield', deity: 'Nakshatra - Star Gods' },
+            nebula: { name: 'Cosmic Nebula', deity: 'Dyaus Pita - Sky Father' },
+            aurora: { name: 'Divine Aurora', deity: 'Ushas - Goddess of Dawn' },
+            divineLight: { name: 'Divine Light', deity: 'Surya - Sun God' },
+            lightning: { name: 'Lightning Strike', deity: 'Indra - King of Gods' },
+            shockwave: { name: 'Shockwave', deity: 'Maruts - Storm Gods' },
+            blessing: { name: 'Divine Blessing', deity: 'All Devas' },
+            blackhole: { name: 'Cosmic Void', deity: 'Kala - Time' },
+            earthquake: { name: 'Earthquake', deity: 'Prithvi - Earth Goddess' },
+            explosion: { name: 'Divine Explosion', deity: 'Rudra - Storm God' }
+        };
+
+        function showEffectInfo(key) {
+            const info = effectLabels[key];
+            if (info) {
+                document.getElementById('effectName').textContent = info.name;
+                document.getElementById('effectDeity').textContent = info.deity;
+                document.getElementById('effectInfo').classList.add('visible');
+            }
+        }
+
+        function hideEffectInfo() {
+            document.getElementById('effectInfo').classList.remove('visible');
+        }
+
+        function setIntensity(value) {
+            intensity = parseFloat(value);
+        }
+
+        function stopAllEffects() {
+            activeEffects.clear();
+            Object.keys(particles).forEach(key => particles[key] = []);
+            document.querySelectorAll('.control-btn').forEach(btn => btn.classList.remove('active'));
+            overlayCtx.clearRect(0, 0, width, height);
+            document.body.style.filter = '';
+            document.body.style.transform = '';
+            hideEffectInfo();
+        }
+
+        // ========================================
+        // MAIN ANIMATION LOOP
+        // ========================================
+
+        function animate(currentTime) {
+            animationId = requestAnimationFrame(animate);
+
+            // Delta time calculation
+            deltaTime = (currentTime - lastTime) / 1000;
+            lastTime = currentTime;
+
+            // Cap delta time to prevent large jumps
+            if (deltaTime > 0.1) deltaTime = 0.016;
+
+            // FPS counter
+            frameCount++;
+            fpsTime += deltaTime;
+            if (fpsTime >= 1) {
+                fps = Math.round(frameCount / fpsTime);
+                document.getElementById('fpsCounter').textContent = fps + ' FPS';
+                frameCount = 0;
+                fpsTime = 0;
+            }
+
+            // Clear canvases
+            bgCtx.fillStyle = 'rgba(10, 10, 20, 1)';
+            bgCtx.fillRect(0, 0, width, height);
+            mainCtx.clearRect(0, 0, width, height);
+
+            // Update and draw all active particles
+
+            // Background layer (stars, nebula)
+            if (activeEffects.has('nebula')) {
+                particles.nebula.forEach(p => { p.update(deltaTime); p.draw(bgCtx); });
+            }
+            if (activeEffects.has('stars')) {
+                particles.stars.forEach(p => { p.update(deltaTime); p.draw(bgCtx); });
+            }
+            if (activeEffects.has('aurora')) {
+                particles.aurora.forEach(p => { p.update(deltaTime); p.draw(bgCtx); });
+            }
+
+            // Main layer
+            if (activeEffects.has('smoke')) {
+                particles.smoke.forEach(p => { p.update(deltaTime); p.draw(mainCtx); });
+            }
+            if (activeEffects.has('fire')) {
+                particles.fire.forEach(p => { p.update(deltaTime); p.draw(mainCtx); });
+            }
+            if (activeEffects.has('embers')) {
+                particles.embers.forEach(p => { p.update(deltaTime); p.draw(mainCtx); });
+            }
+            if (activeEffects.has('rain')) {
+                particles.rain.forEach(p => { p.update(deltaTime); p.draw(mainCtx); });
+            }
+            if (activeEffects.has('snow')) {
+                particles.snow.forEach(p => { p.update(deltaTime); p.draw(mainCtx); });
+            }
+            if (activeEffects.has('divineLight')) {
+                particles.divineLight.forEach(p => { p.update(deltaTime); p.draw(mainCtx); });
+            }
+
+            // Blessing particles
+            if (particles.blessing.length > 0) {
+                particles.blessing.forEach(p => { p.update(deltaTime); p.draw(mainCtx); });
+            }
+
+            // Shockwaves
+            particles.shockwave = particles.shockwave.filter(sw => {
+                sw.update(deltaTime);
+                sw.draw(overlayCtx);
+                return !sw.isDead();
+            });
+        }
+
+        // Start animation
+        animate(0);
+
+        console.log('AAA Effects System Initialized');
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divine Panorama - Rigveda VN</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BA;
+            --gold-dark: #8B7355;
+            --text: #ECE5D8;
+            --sprite-total: 75vh;
+            --sprite-hidden-below: 0px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #0a0a15;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        /* ========================================
+           CANVAS CONTAINER
+           ======================================== */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            transition: filter 0.8s ease;
+        }
+
+        #canvas-container.blurred {
+            filter: blur(8px) brightness(0.6);
+        }
+
+        /* ========================================
+           BLUR OVERLAY (Genshin style)
+           ======================================== */
+        .blur-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 45;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(ellipse at center bottom,
+                    rgba(212, 175, 55, 0.15) 0%,
+                    rgba(10, 10, 21, 0.7) 60%,
+                    rgba(10, 10, 21, 0.9) 100%);
+            transition: opacity 0.8s ease;
+        }
+
+        .blur-overlay.active {
+            opacity: 1;
+        }
+
+        /* ========================================
+           CHARACTER SPRITES - Same as original game
+           ======================================== */
+        .sprite {
+            position: absolute;
+            bottom: calc(0px - var(--sprite-hidden-below));
+            z-index: 50;
+            transition: all 0.6s ease;
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            filter: brightness(0.7);
+            height: var(--sprite-total);
+            width: auto;
+        }
+
+        .sprite.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sprite.player {
+            left: 28px;
+        }
+
+        .sprite.apsara {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .sprite.gandharva {
+            right: 28px;
+        }
+
+        /* Breathing animation */
+        @keyframes breathing {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-5px) scale(1.02);
+            }
+
+            100% {
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes breathingCentered {
+            0% {
+                transform: translateX(-50%) translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-5px) scale(1.02);
+            }
+
+            100% {
+                transform: translateX(-50%) translateY(0) scale(1);
+            }
+        }
+
+        .sprite.breathing {
+            animation: breathing 4s ease-in-out infinite;
+        }
+
+        .sprite.apsara.breathing {
+            animation: breathingCentered 4s ease-in-out infinite;
+        }
+
+        /* Speaking highlight */
+        .sprite.speaking {
+            filter: brightness(1);
+        }
+
+        .sprite.non-speaking {
+            filter: brightness(0.5);
+        }
+
+        /* ========================================
+           CONTROL PANEL
+           ======================================== */
+        .control-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .control-btn {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(139, 115, 85, 0.3));
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .control-btn:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.5), rgba(139, 115, 85, 0.5));
+            transform: translateX(-5px);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ========================================
+           INFO PANEL
+           ======================================== */
+        .info-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(10, 10, 21, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 15px 20px;
+            backdrop-filter: blur(10px);
+            font-size: 12px;
+            color: rgba(236, 229, 216, 0.7);
+        }
+
+        .info-label {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        /* ========================================
+           DIALOGUE SYSTEM
+           ======================================== */
+        .dialogue-overlay {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 60;
+            padding: 20px;
+            pointer-events: auto;
+        }
+
+        .dialogue-box {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(135deg,
+                    rgba(25, 25, 40, 0.95),
+                    rgba(15, 12, 30, 0.98));
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            border-radius: 20px;
+            padding: 25px 30px;
+            backdrop-filter: blur(16px);
+            box-shadow:
+                0 -10px 40px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .speaker-name {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            color: var(--gold);
+            margin-bottom: 12px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .dialogue-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text);
+            min-height: 60px;
+        }
+
+        .dialogue-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .dialogue-btn {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(139, 115, 85, 0.2));
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: var(--gold-light);
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .dialogue-btn:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.4), rgba(139, 115, 85, 0.4));
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ========================================
+           LOADING SCREEN
+           ======================================== */
+        #loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, #1a1520 0%, #0a0a15 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 1s;
+        }
+
+        #loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(212, 175, 55, 0.2);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            margin-top: 20px;
+            color: var(--gold);
+            font-size: 14px;
+            letter-spacing: 0.2em;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loading">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">AWAKENING THE DIVINE VISTA...</div>
+    </div>
+
+    <!-- 3D Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Blur overlay for dialogue (Genshin style) -->
+    <div class="blur-overlay" id="blurOverlay"></div>
+
+    <!-- Control Panel -->
+    <div class="control-panel">
+        <button class="control-btn" onclick="toggleEffect('mountains')">Toggle Mountains</button>
+        <button class="control-btn" onclick="toggleEffect('temples')">Toggle Temples</button>
+        <button class="control-btn" onclick="toggleEffect('aurora')">Toggle Aurora</button>
+        <button class="control-btn" onclick="toggleEffect('birds')">Toggle Birds</button>
+        <button class="control-btn" onclick="changeTimeOfDay()">Change Time</button>
+        <button class="control-btn" onclick="startDialogue()">Play Dialogue</button>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="info-panel">
+        <div class="info-label">Divine Panorama</div>
+        <div>Scroll: Zoom</div>
+        <div>Space: Toggle Time</div>
+    </div>
+
+    <!-- Character Sprites (same structure as original game) -->
+    <img id="apsaraSprite" class="sprite apsara breathing" src="sprite/apa/apsara_guiding_glow.png" alt="Apsara">
+    <img id="gandharvaSprite" class="sprite gandharva breathing" src="sprite/gan/gandharva_Explaining Pose.png"
+        alt="Gandharva">
+
+    <!-- Dialogue Overlay -->
+    <div class="dialogue-overlay" id="dialogueOverlay" style="display: none;">
+        <div class="dialogue-box">
+            <div class="speaker-name" id="speakerName">Speaker</div>
+            <div class="dialogue-text" id="dialogueText">Dialogue text appears here...</div>
+            <div class="dialogue-controls">
+                <button class="dialogue-btn" onclick="previousDialogue()">← Back</button>
+                <button class="dialogue-btn" onclick="nextDialogue()">Continue →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        // ========================================
+        // THREE.JS DIVINE PANORAMA - FAR VIEW SCENERY
+        // ========================================
+        let scene, camera, renderer;
+        let mountainRanges = [], distantTemples = [], floatingIslands = [];
+        let auroraParticles, starField, sunMoon, clouds = [], birds = [];
+        let timeOfDay = 'sunset'; // 'dawn', 'day', 'sunset', 'night'
+
+        let effectsVisible = {
+            mountains: true,
+            temples: true,
+            aurora: true,
+            birds: true
+        };
+
+        // Color palettes for different times
+        const timePalettes = {
+            dawn: {
+                sky: [0x1a0a2e, 0x4a1942, 0xff6b6b, 0xffd93d],
+                fog: 0x2d1b4e,
+                ambient: 0xffb6c1,
+                sun: 0xff8c42
+            },
+            day: {
+                sky: [0x1e3c72, 0x2a5298, 0x87ceeb, 0xffffff],
+                fog: 0xb8d4e8,
+                ambient: 0xffffff,
+                sun: 0xfffacd
+            },
+            sunset: {
+                sky: [0x0d0221, 0x4a1942, 0xff6b35, 0xffd700],
+                fog: 0x2a1f4e,
+                ambient: 0xffa07a,
+                sun: 0xff4500
+            },
+            night: {
+                sky: [0x000011, 0x0a0a2e, 0x1a1a4e, 0x0d0d30],
+                fog: 0x0a0a20,
+                ambient: 0x4169e1,
+                sun: 0xf0f8ff
+            }
+        };
+
+        function init() {
+            // Scene
+            scene = new THREE.Scene();
+            updateSceneColors();
+
+            // Camera - Fixed position looking at the panorama
+            camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 1, 5000);
+            camera.position.set(0, 50, 0);
+            camera.lookAt(0, 30, -500);
+
+            // Renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.0;
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+            // Create panoramic scene elements
+            createSkyDome();
+            createStarField();
+            createSunMoon();
+            createDistantMountains();
+            createFloatingIslands();
+            createDistantTemples();
+            createAurora();
+            createVolumetricClouds();
+            createFlyingBirds();
+            createGroundMist();
+            createLighting();
+
+            // Events
+            window.addEventListener('resize', onResize);
+            window.addEventListener('keydown', onKeyDown);
+            window.addEventListener('wheel', onWheel);
+
+            // Hide loading
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+            }, 1500);
+
+            // Animate
+            animate();
+        }
+
+        function updateSceneColors() {
+            const palette = timePalettes[timeOfDay];
+            scene.fog = new THREE.FogExp2(palette.fog, 0.0008);
+        }
+
+        // ========================================
+        // SKY DOME (Gradient background)
+        // ========================================
+        function createSkyDome() {
+            const skyGeo = new THREE.SphereGeometry(2000, 32, 32);
+
+            // Create gradient texture
+            const canvas = document.createElement('canvas');
+            canvas.width = 2;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+
+            const palette = timePalettes[timeOfDay];
+            const gradient = ctx.createLinearGradient(0, 0, 0, 512);
+            gradient.addColorStop(0, '#' + palette.sky[0].toString(16).padStart(6, '0'));
+            gradient.addColorStop(0.3, '#' + palette.sky[1].toString(16).padStart(6, '0'));
+            gradient.addColorStop(0.6, '#' + palette.sky[2].toString(16).padStart(6, '0'));
+            gradient.addColorStop(1, '#' + palette.sky[3].toString(16).padStart(6, '0'));
+
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 2, 512);
+
+            const skyTexture = new THREE.CanvasTexture(canvas);
+            const skyMat = new THREE.MeshBasicMaterial({
+                map: skyTexture,
+                side: THREE.BackSide
+            });
+
+            const sky = new THREE.Mesh(skyGeo, skyMat);
+            sky.name = 'skyDome';
+            scene.add(sky);
+        }
+
+        // ========================================
+        // STAR FIELD (For night/twilight)
+        // ========================================
+        function createStarField() {
+            const starCount = 8000;
+            const positions = new Float32Array(starCount * 3);
+            const colors = new Float32Array(starCount * 3);
+            const sizes = new Float32Array(starCount);
+
+            for (let i = 0; i < starCount; i++) {
+                const i3 = i * 3;
+
+                // Distribute on upper hemisphere
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.random() * Math.PI * 0.5; // Upper half only
+                const radius = 1800 + Math.random() * 100;
+
+                positions[i3] = radius * Math.sin(phi) * Math.cos(theta);
+                positions[i3 + 1] = radius * Math.cos(phi) + 100;
+                positions[i3 + 2] = radius * Math.sin(phi) * Math.sin(theta);
+
+                // Star colors
+                const colorChoice = Math.random();
+                if (colorChoice < 0.7) {
+                    colors[i3] = 1; colors[i3 + 1] = 1; colors[i3 + 2] = 1;
+                } else if (colorChoice < 0.85) {
+                    colors[i3] = 1; colors[i3 + 1] = 0.9; colors[i3 + 2] = 0.7;
+                } else {
+                    colors[i3] = 0.8; colors[i3 + 1] = 0.9; colors[i3 + 2] = 1;
+                }
+
+                sizes[i] = Math.random() * 2 + 0.5;
+            }
+
+            const geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const material = new THREE.PointsMaterial({
+                size: 2,
+                vertexColors: true,
+                transparent: true,
+                opacity: timeOfDay === 'night' ? 1 : (timeOfDay === 'day' ? 0 : 0.5),
+                blending: THREE.AdditiveBlending
+            });
+
+            starField = new THREE.Points(geometry, material);
+            starField.name = 'starField';
+            scene.add(starField);
+        }
+
+        // ========================================
+        // SUN / MOON
+        // ========================================
+        function createSunMoon() {
+            const sunGeo = new THREE.SphereGeometry(50, 32, 32);
+            const palette = timePalettes[timeOfDay];
+
+            const sunMat = new THREE.MeshBasicMaterial({
+                color: palette.sun,
+                transparent: true,
+                opacity: 0.9
+            });
+
+            sunMoon = new THREE.Mesh(sunGeo, sunMat);
+
+            // Position based on time of day
+            updateSunMoonPosition();
+
+            scene.add(sunMoon);
+
+            // Sun glow
+            const glowGeo = new THREE.SphereGeometry(80, 32, 32);
+            const glowMat = new THREE.MeshBasicMaterial({
+                color: palette.sun,
+                transparent: true,
+                opacity: 0.3
+            });
+            const glow = new THREE.Mesh(glowGeo, glowMat);
+            sunMoon.add(glow);
+        }
+
+        function updateSunMoonPosition() {
+            const positions = {
+                dawn: { x: -800, y: 100, z: -1000 },
+                day: { x: 0, y: 600, z: -800 },
+                sunset: { x: 600, y: 150, z: -1000 },
+                night: { x: 300, y: 500, z: -1000 }
+            };
+            const pos = positions[timeOfDay];
+            sunMoon.position.set(pos.x, pos.y, pos.z);
+        }
+
+        // ========================================
+        // DISTANT MOUNTAIN RANGES
+        // ========================================
+        function createDistantMountains() {
+            // Multiple layers of mountains for depth
+            const layers = [
+                { distance: -1200, height: 400, count: 8, color: 0x1a1a3e, opacity: 0.9 },
+                { distance: -900, height: 300, count: 10, color: 0x2d2d5e, opacity: 0.8 },
+                { distance: -600, height: 200, count: 12, color: 0x3d3d7e, opacity: 0.7 },
+                { distance: -400, height: 150, count: 15, color: 0x4d4d8e, opacity: 0.6 }
+            ];
+
+            layers.forEach(layer => {
+                const mountainGroup = new THREE.Group();
+
+                for (let i = 0; i < layer.count; i++) {
+                    // Create mountain as a cone
+                    const height = layer.height * (0.5 + Math.random() * 0.8);
+                    const radius = height * (0.4 + Math.random() * 0.3);
+
+                    const mountainGeo = new THREE.ConeGeometry(radius, height, 6);
+                    const mountainMat = new THREE.MeshBasicMaterial({
+                        color: layer.color,
+                        transparent: true,
+                        opacity: layer.opacity
+                    });
+
+                    const mountain = new THREE.Mesh(mountainGeo, mountainMat);
+
+                    // Spread across the horizon
+                    const x = (i - layer.count / 2) * 250 + (Math.random() - 0.5) * 100;
+                    mountain.position.set(x, height / 2 - 50, layer.distance + Math.random() * 100);
+
+                    // Slight random rotation for variety
+                    mountain.rotation.y = Math.random() * 0.3;
+
+                    mountainGroup.add(mountain);
+                }
+
+                // Snow caps for distant mountains
+                if (layer.distance < -800) {
+                    mountainGroup.children.forEach(mountain => {
+                        const snowGeo = new THREE.ConeGeometry(
+                            mountain.geometry.parameters.radius * 0.4,
+                            mountain.geometry.parameters.height * 0.2,
+                            6
+                        );
+                        const snowMat = new THREE.MeshBasicMaterial({
+                            color: 0xffffff,
+                            transparent: true,
+                            opacity: 0.8
+                        });
+                        const snow = new THREE.Mesh(snowGeo, snowMat);
+                        snow.position.y = mountain.geometry.parameters.height * 0.4;
+                        mountain.add(snow);
+                    });
+                }
+
+                scene.add(mountainGroup);
+                mountainRanges.push(mountainGroup);
+            });
+        }
+
+        // ========================================
+        // FLOATING ISLANDS (Fantasy element)
+        // ========================================
+        function createFloatingIslands() {
+            const islandCount = 5;
+
+            for (let i = 0; i < islandCount; i++) {
+                const islandGroup = new THREE.Group();
+
+                // Main island body (inverted cone + dome)
+                const topGeo = new THREE.SphereGeometry(40 + Math.random() * 30, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+                const bottomGeo = new THREE.ConeGeometry(30 + Math.random() * 20, 60 + Math.random() * 40, 8);
+
+                const islandMat = new THREE.MeshBasicMaterial({
+                    color: 0x3d5a3d,
+                    transparent: true,
+                    opacity: 0.8
+                });
+
+                const top = new THREE.Mesh(topGeo, islandMat);
+                const bottom = new THREE.Mesh(bottomGeo, islandMat);
+                bottom.rotation.x = Math.PI;
+                bottom.position.y = -30;
+
+                islandGroup.add(top);
+                islandGroup.add(bottom);
+
+                // Small temple/structure on top
+                const templeGeo = new THREE.BoxGeometry(15, 25, 15);
+                const templeMat = new THREE.MeshBasicMaterial({
+                    color: 0xD4AF37,
+                    transparent: true,
+                    opacity: 0.7
+                });
+                const temple = new THREE.Mesh(templeGeo, templeMat);
+                temple.position.y = 20;
+                islandGroup.add(temple);
+
+                // Temple roof
+                const roofGeo = new THREE.ConeGeometry(12, 15, 4);
+                const roof = new THREE.Mesh(roofGeo, templeMat);
+                roof.position.y = 40;
+                roof.rotation.y = Math.PI / 4;
+                islandGroup.add(roof);
+
+                // Position in sky
+                islandGroup.position.set(
+                    (Math.random() - 0.5) * 1500,
+                    200 + Math.random() * 300,
+                    -500 - Math.random() * 500
+                );
+
+                islandGroup.userData = {
+                    originalY: islandGroup.position.y,
+                    floatSpeed: 0.1 + Math.random() * 0.1,
+                    floatOffset: Math.random() * Math.PI * 2
+                };
+
+                scene.add(islandGroup);
+                floatingIslands.push(islandGroup);
+            }
+        }
+
+        // ========================================
+        // DISTANT TEMPLES (Silhouettes on horizon)
+        // ========================================
+        function createDistantTemples() {
+            const templeCount = 3;
+
+            for (let i = 0; i < templeCount; i++) {
+                const templeGroup = new THREE.Group();
+
+                // Main temple structure
+                const baseGeo = new THREE.BoxGeometry(80, 120, 60);
+                const baseMat = new THREE.MeshBasicMaterial({
+                    color: 0x1a1a1a,
+                    transparent: true,
+                    opacity: 0.9
+                });
+                const base = new THREE.Mesh(baseGeo, baseMat);
+                templeGroup.add(base);
+
+                // Temple spire/shikhara
+                const spireGeo = new THREE.ConeGeometry(30, 100, 8);
+                const spire = new THREE.Mesh(spireGeo, baseMat);
+                spire.position.y = 110;
+                templeGroup.add(spire);
+
+                // Smaller spires on sides
+                for (let j = 0; j < 4; j++) {
+                    const smallSpireGeo = new THREE.ConeGeometry(15, 50, 6);
+                    const smallSpire = new THREE.Mesh(smallSpireGeo, baseMat);
+                    const angle = (j / 4) * Math.PI * 2;
+                    smallSpire.position.set(
+                        Math.cos(angle) * 35,
+                        80,
+                        Math.sin(angle) * 25
+                    );
+                    templeGroup.add(smallSpire);
+                }
+
+                // Golden glow at spire top
+                const glowGeo = new THREE.SphereGeometry(8, 16, 16);
+                const glowMat = new THREE.MeshBasicMaterial({
+                    color: 0xD4AF37,
+                    transparent: true,
+                    opacity: 0.8
+                });
+                const glow = new THREE.Mesh(glowGeo, glowMat);
+                glow.position.y = 165;
+                templeGroup.add(glow);
+
+                // Position on distant mountains
+                templeGroup.position.set(
+                    (i - 1) * 600,
+                    150,
+                    -1000 - Math.random() * 200
+                );
+
+                templeGroup.userData = { glowMesh: glow };
+
+                scene.add(templeGroup);
+                distantTemples.push(templeGroup);
+            }
+        }
+
+        // ========================================
+        // AURORA BOREALIS
+        // ========================================
+        function createAurora() {
+            const auroraCount = 5000;
+            const positions = new Float32Array(auroraCount * 3);
+            const colors = new Float32Array(auroraCount * 3);
+
+            for (let i = 0; i < auroraCount; i++) {
+                const i3 = i * 3;
+
+                // Wavy curtain shape
+                const x = (Math.random() - 0.5) * 2000;
+                const baseY = 400 + Math.random() * 300;
+                const z = -800 - Math.random() * 400;
+
+                positions[i3] = x;
+                positions[i3 + 1] = baseY + Math.sin(x * 0.005) * 50;
+                positions[i3 + 2] = z;
+
+                // Aurora colors (green, blue, purple, pink)
+                const colorChoice = Math.random();
+                if (colorChoice < 0.4) {
+                    colors[i3] = 0.2; colors[i3 + 1] = 1; colors[i3 + 2] = 0.3;
+                } else if (colorChoice < 0.7) {
+                    colors[i3] = 0.3; colors[i3 + 1] = 0.5; colors[i3 + 2] = 1;
+                } else if (colorChoice < 0.9) {
+                    colors[i3] = 0.8; colors[i3 + 1] = 0.2; colors[i3 + 2] = 1;
+                } else {
+                    colors[i3] = 1; colors[i3 + 1] = 0.4; colors[i3 + 2] = 0.7;
+                }
+            }
+
+            const geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const material = new THREE.PointsMaterial({
+                size: 4,
+                vertexColors: true,
+                transparent: true,
+                opacity: timeOfDay === 'night' ? 0.8 : (timeOfDay === 'day' ? 0 : 0.4),
+                blending: THREE.AdditiveBlending
+            });
+
+            auroraParticles = new THREE.Points(geometry, material);
+            scene.add(auroraParticles);
+        }
+
+        // ========================================
+        // VOLUMETRIC CLOUDS
+        // ========================================
+        function createVolumetricClouds() {
+            const cloudCount = 30;
+
+            for (let i = 0; i < cloudCount; i++) {
+                const cloudGroup = new THREE.Group();
+
+                const puffCount = 8 + Math.floor(Math.random() * 8);
+                for (let j = 0; j < puffCount; j++) {
+                    const puffGeo = new THREE.SphereGeometry(30 + Math.random() * 40, 8, 8);
+                    const puffMat = new THREE.MeshBasicMaterial({
+                        color: timeOfDay === 'sunset' ? 0xffccaa : 0xffffff,
+                        transparent: true,
+                        opacity: 0.3 + Math.random() * 0.2
+                    });
+                    const puff = new THREE.Mesh(puffGeo, puffMat);
+                    puff.position.set(
+                        (Math.random() - 0.5) * 100,
+                        (Math.random() - 0.5) * 20,
+                        (Math.random() - 0.5) * 60
+                    );
+                    cloudGroup.add(puff);
+                }
+
+                cloudGroup.position.set(
+                    (Math.random() - 0.5) * 2500,
+                    150 + Math.random() * 250,
+                    -300 - Math.random() * 800
+                );
+
+                cloudGroup.userData = {
+                    speed: 0.5 + Math.random() * 0.5,
+                    originalX: cloudGroup.position.x
+                };
+
+                scene.add(cloudGroup);
+                clouds.push(cloudGroup);
+            }
+        }
+
+        // ========================================
+        // FLYING BIRDS (Distant silhouettes)
+        // ========================================
+        function createFlyingBirds() {
+            const flockCount = 3;
+
+            for (let f = 0; f < flockCount; f++) {
+                const flock = new THREE.Group();
+                const birdCount = 5 + Math.floor(Math.random() * 10);
+
+                for (let i = 0; i < birdCount; i++) {
+                    // Simple bird shape (two triangles for wings)
+                    const birdGeo = new THREE.BufferGeometry();
+                    const vertices = new Float32Array([
+                        0, 0, 0, -3, 0, 2, -1, 0, 0,
+                        0, 0, 0, 3, 0, 2, 1, 0, 0
+                    ]);
+                    birdGeo.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+
+                    const birdMat = new THREE.MeshBasicMaterial({
+                        color: 0x000000,
+                        side: THREE.DoubleSide
+                    });
+
+                    const bird = new THREE.Mesh(birdGeo, birdMat);
+                    bird.position.set(
+                        (Math.random() - 0.5) * 50,
+                        (Math.random() - 0.5) * 20,
+                        (Math.random() - 0.5) * 30
+                    );
+
+                    bird.userData = {
+                        flapOffset: Math.random() * Math.PI * 2,
+                        flapSpeed: 5 + Math.random() * 3
+                    };
+
+                    flock.add(bird);
+                }
+
+                flock.position.set(
+                    (Math.random() - 0.5) * 1000,
+                    200 + Math.random() * 200,
+                    -400 - Math.random() * 400
+                );
+
+                flock.userData = {
+                    speed: 2 + Math.random() * 2,
+                    direction: Math.random() > 0.5 ? 1 : -1
+                };
+
+                scene.add(flock);
+                birds.push(flock);
+            }
+        }
+
+        // ========================================
+        // GROUND MIST
+        // ========================================
+        function createGroundMist() {
+            const mistGeo = new THREE.PlaneGeometry(4000, 2000);
+            const mistMat = new THREE.MeshBasicMaterial({
+                color: timePalettes[timeOfDay].fog,
+                transparent: true,
+                opacity: 0.6,
+                side: THREE.DoubleSide
+            });
+            const mist = new THREE.Mesh(mistGeo, mistMat);
+            mist.rotation.x = -Math.PI / 2;
+            mist.position.set(0, -20, -500);
+            mist.name = 'groundMist';
+            scene.add(mist);
+        }
+
+        // ========================================
+        // LIGHTING
+        // ========================================
+        function createLighting() {
+            const palette = timePalettes[timeOfDay];
+
+            const ambientLight = new THREE.AmbientLight(palette.ambient, 0.5);
+            ambientLight.name = 'ambientLight';
+            scene.add(ambientLight);
+
+            const dirLight = new THREE.DirectionalLight(palette.sun, 0.8);
+            dirLight.position.copy(sunMoon.position);
+            dirLight.name = 'dirLight';
+            scene.add(dirLight);
+        }
+
+        // ========================================
+        // ANIMATION LOOP
+        // ========================================
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const time = Date.now() * 0.001;
+
+            // Animate floating islands
+            floatingIslands.forEach(island => {
+                island.position.y = island.userData.originalY +
+                    Math.sin(time * island.userData.floatSpeed + island.userData.floatOffset) * 15;
+            });
+
+            // Animate clouds drifting
+            clouds.forEach(cloud => {
+                cloud.position.x += cloud.userData.speed * 0.1;
+                if (cloud.position.x > 1500) cloud.position.x = -1500;
+            });
+
+            // Animate birds
+            birds.forEach(flock => {
+                flock.position.x += flock.userData.speed * flock.userData.direction * 0.3;
+
+                // Reset position when off screen
+                if (flock.position.x > 800) flock.position.x = -800;
+                if (flock.position.x < -800) flock.position.x = 800;
+
+                // Animate wing flapping
+                flock.children.forEach(bird => {
+                    const flapAngle = Math.sin(time * bird.userData.flapSpeed + bird.userData.flapOffset) * 0.3;
+                    bird.rotation.z = flapAngle;
+                });
+            });
+
+            // Animate aurora shimmer
+            if (auroraParticles && auroraParticles.visible) {
+                const positions = auroraParticles.geometry.attributes.position.array;
+                for (let i = 0; i < positions.length; i += 3) {
+                    positions[i + 1] += Math.sin(time * 2 + positions[i] * 0.01) * 0.3;
+                }
+                auroraParticles.geometry.attributes.position.needsUpdate = true;
+            }
+
+            // Animate temple glows
+            distantTemples.forEach((temple, index) => {
+                if (temple.userData.glowMesh) {
+                    const scale = 1 + Math.sin(time * 2 + index) * 0.2;
+                    temple.userData.glowMesh.scale.set(scale, scale, scale);
+                }
+            });
+
+            // Subtle star twinkle
+            if (starField && starField.material.opacity > 0) {
+                starField.rotation.y += 0.00005;
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        // ========================================
+        // CONTROLS & INTERACTIONS
+        // ========================================
+        function toggleEffect(effect) {
+            effectsVisible[effect] = !effectsVisible[effect];
+
+            switch (effect) {
+                case 'mountains':
+                    mountainRanges.forEach(m => m.visible = effectsVisible.mountains);
+                    break;
+                case 'temples':
+                    distantTemples.forEach(t => t.visible = effectsVisible.temples);
+                    floatingIslands.forEach(i => i.visible = effectsVisible.temples);
+                    break;
+                case 'aurora':
+                    if (auroraParticles) auroraParticles.visible = effectsVisible.aurora;
+                    break;
+                case 'birds':
+                    birds.forEach(b => b.visible = effectsVisible.birds);
+                    break;
+            }
+        }
+
+        function changeTimeOfDay() {
+            const times = ['dawn', 'day', 'sunset', 'night'];
+            const currentIndex = times.indexOf(timeOfDay);
+            timeOfDay = times[(currentIndex + 1) % times.length];
+
+            // Update scene (simplified - in production you'd transition smoothly)
+            updateSceneColors();
+
+            // Update star visibility
+            if (starField) {
+                starField.material.opacity = timeOfDay === 'night' ? 1 : (timeOfDay === 'day' ? 0 : 0.5);
+            }
+
+            // Update aurora visibility
+            if (auroraParticles) {
+                auroraParticles.material.opacity = timeOfDay === 'night' ? 0.8 : (timeOfDay === 'day' ? 0 : 0.4);
+            }
+
+            // Update sun position
+            updateSunMoonPosition();
+
+            console.log('Time of day:', timeOfDay);
+        }
+
+        function onResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        function onKeyDown(event) {
+            if (event.code === 'Space') {
+                event.preventDefault();
+                changeTimeOfDay();
+            }
+        }
+
+        function onWheel(event) {
+            // Zoom with scroll
+            camera.position.z += event.deltaY * 0.1;
+            camera.position.z = Math.max(-100, Math.min(200, camera.position.z));
+        }
+
+        // ========================================
+        // DIALOGUE SYSTEM
+        // ========================================
+        const dialogues = [
+            {
+                speaker: "Apsara",
+                text: "Behold, Seeker... the Divine Panorama stretches before you. Mountains that touch the heavens, temples that honor the eternal.",
+                showApsara: true,
+                showGandharva: false
+            },
+            {
+                speaker: "Gandharva",
+                text: "These peaks have witnessed the birth of countless hymns. Each stone carries the echoes of ancient prayers.",
+                showApsara: true,
+                showGandharva: true
+            },
+            {
+                speaker: "Apsara",
+                text: "The floating islands above are Vimanas - celestial abodes where the gods themselves reside.",
+                showApsara: true,
+                showGandharva: true
+            },
+            {
+                speaker: "Gandharva",
+                text: "See how the aurora dances? It is the breath of Vayu, the wind god, painting the sky with divine light.",
+                showApsara: true,
+                showGandharva: true
+            },
+            {
+                speaker: "Apsara",
+                text: "The distant temples you see have stood for ages beyond counting, keeping vigil over sacred knowledge.",
+                showApsara: true,
+                showGandharva: true
+            },
+            {
+                speaker: "Gandharva",
+                text: "Those birds... they are not ordinary creatures. They carry messages between the three worlds.",
+                showApsara: true,
+                showGandharva: true
+            },
+            {
+                speaker: "Apsara",
+                text: "As the light changes, so too does the nature of this realm. Dawn, day, dusk, and night - each reveals different truths.",
+                showApsara: true,
+                showGandharva: true
+            },
+            {
+                speaker: "Gandharva",
+                text: "Remember this vista, Seeker. It is a glimpse of what awaits those who walk the path of the Vedas with pure heart.",
+                showApsara: true,
+                showGandharva: true
+            }
+        ];
+
+        let currentDialogueIndex = -1;
+        let isDialogueActive = false;
+
+        function startDialogue() {
+            currentDialogueIndex = 0;
+            isDialogueActive = true;
+            document.getElementById('dialogueOverlay').style.display = 'block';
+
+            // Genshin-style background blur
+            document.getElementById('canvas-container').classList.add('blurred');
+            document.getElementById('blurOverlay').classList.add('active');
+
+            showDialogue();
+        }
+
+        function showDialogue() {
+            if (currentDialogueIndex < 0 || currentDialogueIndex >= dialogues.length) {
+                endDialogue();
+                return;
+            }
+
+            const d = dialogues[currentDialogueIndex];
+            document.getElementById('speakerName').textContent = d.speaker;
+            typeText(d.text);
+
+            const apsara = document.getElementById('apsaraSprite');
+            const gandharva = document.getElementById('gandharvaSprite');
+
+            if (d.showApsara) {
+                apsara.classList.add('show');
+                apsara.classList.toggle('speaking', d.speaker === 'Apsara');
+                apsara.classList.toggle('non-speaking', d.speaker === 'Gandharva');
+            } else {
+                apsara.classList.remove('show', 'speaking', 'non-speaking');
+            }
+
+            if (d.showGandharva) {
+                gandharva.classList.add('show');
+                gandharva.classList.toggle('speaking', d.speaker === 'Gandharva');
+                gandharva.classList.toggle('non-speaking', d.speaker === 'Apsara');
+            } else {
+                gandharva.classList.remove('show', 'speaking', 'non-speaking');
+            }
+        }
+
+        function typeText(text) {
+            const textEl = document.getElementById('dialogueText');
+            textEl.textContent = '';
+            let i = 0;
+
+            const interval = setInterval(() => {
+                if (i < text.length) {
+                    textEl.textContent += text[i];
+                    i++;
+                } else {
+                    clearInterval(interval);
+                }
+            }, 30);
+        }
+
+        function nextDialogue() {
+            currentDialogueIndex++;
+            if (currentDialogueIndex >= dialogues.length) {
+                endDialogue();
+            } else {
+                showDialogue();
+            }
+        }
+
+        function previousDialogue() {
+            if (currentDialogueIndex > 0) {
+                currentDialogueIndex--;
+                showDialogue();
+            }
+        }
+
+        function endDialogue() {
+            isDialogueActive = false;
+            document.getElementById('dialogueOverlay').style.display = 'none';
+            document.getElementById('apsaraSprite').classList.remove('show', 'speaking', 'non-speaking');
+            document.getElementById('gandharvaSprite').classList.remove('show', 'speaking', 'non-speaking');
+
+            document.getElementById('canvas-container').classList.remove('blurred');
+            document.getElementById('blurOverlay').classList.remove('active');
+
+            currentDialogueIndex = -1;
+        }
+
+        // ========================================
+        // INITIALIZE
+        // ========================================
+        init();
+    </script>
+</body>
+
+</html>

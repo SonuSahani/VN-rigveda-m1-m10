@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandala 2 Mini-Games Test</title>
+    <link rel="stylesheet" href="mandala2_minigames.css">
+    <link rel="stylesheet" href="mandala_minigames.css">
+    <style>
+        body {
+            background: #111;
+            color: #fff;
+            font-family: sans-serif;
+            text-align: center;
+        }
+
+        .game-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: #222;
+            padding: 20px;
+            width: 250px;
+            cursor: pointer;
+            border: 1px solid #444;
+        }
+
+        .card:hover {
+            border-color: #ffd700;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🔥 Mandala 2: Gṛtsamada's Ritual Flames</h1>
+
+    <div class="game-grid">
+        <div class="card" onclick="Mandala2Games.fireForge.start()">
+            <h3>🔥 Fire Forge</h3>
+            <p>Timing Rhythm Hook</p>
+        </div>
+        <div class="card" onclick="Mandala2Games.ritualThunder.start()">
+            <h3>⚡ Ritual Thunder</h3>
+            <p>Arena Shooter</p>
+        </div>
+        <div class="card" onclick="Mandala2Games.pillarAscent.start()">
+            <h3>🧱 Pillar Ascent</h3>
+            <p>Vertical Platformer</p>
+        </div>
+        <div class="card" onclick="Mandala2Games.steedSprint.start()">
+            <h3>🐎 Bay Steed Sprint</h3>
+            <p>Endless Runner</p>
+        </div>
+        <div class="card" onclick="Mandala2Games.wealthCascade.start()">
+            <h3>💰 Wealth Cascade</h3>
+            <p>Match-3 Wealth</p>
+        </div>
+    </div>
+
+    <script src="mandala2_minigames.js"></script>
+    <script>
+        var MandalaHUD = { fitToScreen: () => { } }; // Mock
+    </script>
+</body>
+
+</html>

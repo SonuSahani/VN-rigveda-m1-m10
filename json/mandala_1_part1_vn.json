@@ -1,0 +1,914 @@
+{
+  "part": {
+    "id": "1.part1",
+    "label": "Mandala 1 Chapter 1 Part 1",
+    "startHymn": 1,
+    "endHymn": 39,
+    "completion": {
+      "bgId": "bgTransition",
+      "atmosphere": "ether",
+      "lines": [
+        {
+          "who": "Narrator",
+          "text": "Mandala I, Chapter 1 Part 1 comes to a quiet pause. The verses remain active within you, but the first passage has closed."
+        },
+        {
+          "who": "Apsara",
+          "text": "\"You stayed with the verses instead of hurrying past them. That patience is itself a sacred discipline.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"Now let the hymns settle. Curiosity may continue, but this first part has earned its stillness.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"Take rest, open the codex, or return to the first hymn when you are ready to hear them again.\""
+        }
+      ]
+    }
+  },
+  "hymns": {
+    "1.1": {
+      "hymnId": "1.1",
+      "bgId": "bgAgni",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"We begin with the first hymn, the spark that ignites all others. Agni, the divine priest.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"`Agnim īḷe purohitam...` I praise Agni, the chosen priest, the minister of sacrifice.\""
+        },
+        {
+          "who": "You",
+          "text": "\"What makes Agni the ‘chosen priest’?\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"He is the herald between worlds — the carrier of offerings. Without him, no prayer reaches the gods.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"He transforms the material into the spiritual. The physical offering becomes divine food.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"Do you feel his warmth?\""
+      },
+      "choiceMode": "hymn"
+    },
+    "1.2": {
+      "hymnId": "1.2",
+      "bgId": "bgSkyOfWinds",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraListeningSerene",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"Now the wind stirs — Vayu, bearer of breath and prayer.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"`Vāyoṃ śūcīnā śucayo na ā gahi...` Come, Vayu, pure one, to our praise.\""
+        },
+        {
+          "who": "You",
+          "text": "\"Wind carries prayer?\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"Yes. The air carries the offering upward. Breath, speech, and wind are one.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"In this verse, purity meets speed. What stirs in you — the rush of wind or the calm it brings?\""
+      },
+      "choiceMode": "hymn"
+    },
+    "1.3": {
+      "hymnId": "1.3",
+      "bgId": "bgRiverOfDeities",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraBlessingPeace",
+      "gandharvaSprite": "gandharvaContemplativeCalm",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"The twins arrive — Aśvins, healers on golden chariots.\""
+        },
+        {
+          "who": "You",
+          "text": "\"Why twins?\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"They represent duality in healing — body and spirit, night and dawn. 'Aśvinā vājinīvasū... ye Aśvins, rich in horses, come to us.'\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"They mend what is broken. One wound, two hands. How do you call upon them?\""
+      },
+      "choiceMode": "asvins"
+    },
+    "1.4": {
+      "hymnId": "1.4",
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"Now we call upon Indra — the maker of fair forms, the helper in our daily battles.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"`Surūpakṛtnum ūtaye...` We call the doer of fair deeds for our assistance, as one calls a cow for milk.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"He provides the nourishment of strength. What support do you seek?\""
+      },
+      "choiceMode": "indra"
+    },
+    "1.5": {
+      "hymnId": "1.5",
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"Indra, the Soma-drinker, arrives to partake in the offering.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"`Ā tvetā ni ṣīdatendra...` Come, O Indra, and sit with us. The chants strengthen you.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"We offer our best to the highest power. What do you offer?\""
+      },
+      "choiceMode": "indra"
+    },
+    "1.6": {
+      "hymnId": "1.6",
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"Indra of the yoked steeds — ready for the journey, ready for the fight.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"They harness his reddish horses, the sun-bright coursers. He brings light to the darkness.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"Mobility and power combined. Where will your chariot take you?\""
+      },
+      "choiceMode": "indra"
+    },
+    "1.7": {
+      "hymnId": "1.7",
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"Indra the thunder-armed — whom the singers praise aloud.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"He is the one who bursts the mountain for the kine, who raises the sun in the sky.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"He breaks open the enclosures. What walls need breaking in your life?\""
+      },
+      "choiceMode": "indra"
+    },
+    "1.8": {
+      "hymnId": "1.8",
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"Indra the victor — bringer of wealth that gives delight.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"Mighty is Indra, supreme. His power fulfills our wishes like a ripe branch bearing fruit.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"Victory brings abundance. What fruits do you seek?\""
+      },
+      "choiceMode": "indra"
+    },
+    "1.9": {
+      "hymnId": "1.9",
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"Indra, come to the Soma feast! Delight in the offering.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"Our songs have outpoured themselves to him. He is the vast ocean that accepts all rivers.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"The divine listens. What message do your songs carry?\""
+      },
+      "choiceMode": "indra"
+    },
+    "1.10": {
+      "hymnId": "1.10",
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"Indra the Pillar — raised on high by the singers.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"As he climbed from ridge to ridge, he observed the task. He hears our cry in the battle.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"He supports the cosmos. What do you support?\""
+      },
+      "choiceMode": "indra"
+    },
+    "1.11": {
+      "hymnId": "1.11",
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"Indra, expansive as the sea — protector of the virtuous.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"He burst the cave of Vala, freeing the light and the cows. The breaker of forts.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"He liberates what is trapped. What do you need to set free?\""
+      },
+      "choiceMode": "indra"
+    },
+    "1.12": {
+      "hymnId": "1.12",
+      "bgId": "bgAgni",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"Agni as lord of the house — the domestic fire that nourishes family and community.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"He dwells in every home, the center of daily life, the witness to both ordinary and sacred moments.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"The sacred is found in the ordinary. What rituals mark your days?\""
+      },
+      "choiceMode": "hymn"
+    },
+    "1.13": {
+      "hymnId": "1.13",
+      "bgId": "bgIgnite",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"Agni in sacrifices — the essence of ritual, the fire that transforms offerings into divine essence.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"Without Agni, sacrifice is incomplete. He is the mouth that consumes, the messenger that delivers.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"True sacrifice transforms the giver. What are you willing to offer?\""
+      },
+      "choiceMode": "hymn"
+    },
+    "1.14": {
+      "hymnId": "1.14",
+      "bgId": "bgRiverOfDeities",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"Now we turn to the Viśvedevas — all the gods together, the collective divine presence.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"They come as a company, each with unique gifts, united in purpose. The harmony of many voices.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"Unity in multiplicity. How do you honor the many aspects of the divine?\""
+      },
+      "choiceMode": "hymn"
+    },
+    "1.15": {
+      "hymnId": "1.15",
+      "bgId": "bgCosmicBalance",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"To Ṛta itself — cosmic order, the fundamental principle that upholds the universe.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"Not a god, but the law that gods follow. The rhythm of sun and moon, the pattern of seasons.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"Order is not rigidity but dynamic balance. Where do you find Ṛta in your life?\""
+      },
+      "choiceMode": "hymn"
+    },
+    "1.16": {
+      "hymnId": "1.16",
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"Indra appears — drinker of Soma, wielder of thunderbolt, slayer of Vṛtra.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"He releases the waters, frees the cows, conquers the forces that withhold life's abundance.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"Power requires responsibility. What would you liberate with your strength?\""
+      },
+      "choiceMode": "indra"
+    },
+    "1.17": {
+      "hymnId": "1.17",
+      "bgId": "bgUniversalBalanceRoom",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"Indra and Varuṇa together — the Sovereign Kings.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"Indra conquers, Varuṇa rules. Power and Order combined in perfect kingship.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"Authority requires both strength and law. How do you govern yourself?\""
+      },
+      "choiceMode": "varuna"
+    },
+    "1.18": {
+      "hymnId": "1.18",
+      "bgId": "bgLibraryOfHymns",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"Brahmaṇaspati — Lord of the Sacred Word, the Poet of Poets.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"He heals with prayer, he creates with speech. Through him, the sun was brought to light.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"The word is a weapon and a tool. How do you use your voice?\""
+      },
+      "choiceMode": "hymn"
+    },
+    "1.19": {
+      "hymnId": "1.19",
+      "bgId": "bgAgni",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"Agni and the Maruts — fire and storm, the elemental forces that shape existence.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"The Maruts are Indra's companions, the storm gods who ride the winds, fierce yet life-giving.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"Destruction and creation are two faces of the same process. What storms have shaped you?\""
+      },
+      "choiceMode": "maruts"
+    },
+    "1.20": {
+      "hymnId": "1.20",
+      "bgId": "bgLibraryOfHymns",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"The Ṛbhus appear — the mortal artisans who attained godhood through their skill.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"They fashioned four cups from one, renewed their parents' youth. Work made sacred becomes immortality.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"Perfection in craft is a path to the divine. What is your masterpiece?\""
+      },
+      "choiceMode": "hymn"
+    },
+    "1.21": {
+      "hymnId": "1.21",
+      "bgId": "bgAgni",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"Indra and Agni again — the eternal pair, action and transformation in harmony.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"Together they perform great deeds — Indra provides the power, Agni the means of expression.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"Partnership amplifies potential. Who are your divine companions?\""
+      },
+      "choiceMode": "hymn"
+    },
+    "1.22": {
+      "hymnId": "1.22",
+      "bgId": "bgGoldenHorizonHalo",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"Viṣṇu appears — the wide-strider who measured the worlds in three steps.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"He establishes order, pervades all existence, the guardian of cosmic law.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"True power establishes and maintains. What foundations do you build?\""
+      },
+      "choiceMode": "hymn"
+    },
+    "1.23": {
+      "hymnId": "1.23",
+      "bgId": "bgRiverOfDeities",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"To the Waters — Apas, the life-givers, purifiers, bearers of healing essence.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"They flow from heaven to earth, carrying blessings, removing impurities, sustaining all life.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"Water adapts to any container yet wears away stone. What is your nature?\""
+      },
+      "choiceMode": "hymn"
+    },
+    "1.24": {
+      "hymnId": "1.24",
+      "bgId": "bgUniversalBalanceRoom",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"Varuṇa the remover of sin — the cosmic judge who upholds moral order.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"He binds the guilty with his noose, releases the penitent. Justice tempered with mercy.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"True accountability is liberating. What binds you that needs release?\""
+      },
+      "choiceMode": "varuna"
+    },
+    "1.25": {
+      "hymnId": "1.25",
+      "bgId": "bgUniversalBalanceRoom",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"Varuṇa again, but now as upholder of Ṛta — the cosmic order that sustains existence.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"He observes all actions through the stars, maintains the paths of the winds, the flow of rivers.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"Order is not constraint but the condition for freedom. How do you align with Ṛta?\""
+      },
+      "choiceMode": "varuna"
+    },
+    "1.26": {
+      "hymnId": "1.26",
+      "bgId": "bgIgnite",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"Agni as Hotar — the priest who invokes the gods, the first voice of the sacrifice.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"He calls the deities by name, invites them to the offering, makes the sacrifice effective.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"Invocation is recognition. What do you call forth in your life?\""
+      },
+      "choiceMode": "hymn"
+    },
+    "1.27": {
+      "hymnId": "1.27",
+      "bgId": "bgAgni",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"Agni adorned as a horse — symbol of power, speed, and sacrificial essence.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"He carries the gods to the sacrifice, bears the offerings to them, swift as a steed.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"True service carries both ways. What do you transport between worlds?\""
+      },
+      "choiceMode": "hymn"
+    },
+    "1.28": {
+      "hymnId": "1.28",
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"Indra the crusher of foes — who defeats enemies that obstruct cosmic flow.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"He shatters those who withhold the waters, who hoard abundance, who disrupt sacrifice.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"Obstruction takes many forms. What internal foes do you battle?\""
+      },
+      "choiceMode": "hymn"
+    },
+    "1.29": {
+      "hymnId": "1.29",
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"Indra the giver of wealth — not material riches, but spiritual abundance and vital force.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"He bestows horses, gold, sons, and victory — symbols of life's fullness and creative power.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"True wealth is circulation, not accumulation. What do you generously share?\""
+      },
+      "choiceMode": "indra"
+    },
+    "1.30": {
+      "hymnId": "1.30",
+      "bgId": "bgRiverOfDeities",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"Indra and the Aśvins together — power and healing, conquest and restoration.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"They complement each other: Indra creates conditions for abundance, Aśvins mend what is broken.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"After victory comes healing. What in your life needs restoration?\""
+      },
+      "choiceMode": "indra"
+    },
+    "1.31": {
+      "hymnId": "1.31",
+      "bgId": "bgAgniBirth",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"Agni the firstborn — primordial fire, emerging from the waters, the original light.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"He was born before time, established the cosmos, the foundation of all subsequent creation.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"Origin contains the pattern of all that follows. What is your source?\""
+      },
+      "choiceMode": "hymn"
+    },
+    "1.32": {
+      "hymnId": "1.32",
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"Indra the slayer of Vṛtra — his greatest deed, releasing the waters that were imprisoned.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"Vṛtra represents obstruction, stagnation, the withholding of life's flow. Indra shatters this prison.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"Liberation requires courage. What inner dragon do you face?\""
+      },
+      "choiceMode": "indra"
+    },
+    "1.33": {
+      "hymnId": "1.33",
+      "bgId": "bgIndraThunder1",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"Indra victorious — the triumphant hero who overcomes all obstacles and adversaries.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"He never accepts defeat, finds new strength in challenge, turns setbacks into victories.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"True victory is not domination but liberation. What battles have you won?\""
+      },
+      "choiceMode": "indra"
+    },
+    "1.34": {
+      "hymnId": "1.34",
+      "bgId": "bgRiverOfDeities",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"The Aśvins as swift rescuers — who arrive in moments of crisis, bringing salvation.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"They save the drowning, restore the trapped, heal the afflicted — divine emergency responders.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"Help comes when least expected. What rescues have you experienced?\""
+      },
+      "choiceMode": "asvins"
+    },
+    "1.35": {
+      "hymnId": "1.35",
+      "bgId": "bgGoldenHorizonHalo",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"Savitṛ the impeller — who stimulates all beings to action, the awakener of potential.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"He urges the sun to rise, inspires the poet to sing, motivates the sacrificer to offer.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"Inspiration is divine impulsion. What moves you to create?\""
+      },
+      "choiceMode": "hymn"
+    },
+    "1.36": {
+      "hymnId": "1.36",
+      "bgId": "bgAgni",
+      "atmosphere": "fire",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"Agni as friend of humanity — the divine companion who walks with mortals.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"He dwells in every home, shares in human joys and sorrows, the most approachable of gods.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"Friendship bridges worlds. Who are your divine companions?\""
+      },
+      "choiceMode": "hymn"
+    },
+    "1.37": {
+      "hymnId": "1.37",
+      "bgId": "bgSkyOfWinds",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"The Maruts appear — storm gods, sons of Rudra, fierce yet benevolent forces of nature.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"They ride the winds, wield lightning, bring rain — destructive yet life-giving, chaotic yet ordered.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"Nature's power is both beautiful and terrible. How do you relate to wild forces?\""
+      },
+      "choiceMode": "maruts"
+    },
+    "1.38": {
+      "hymnId": "1.38",
+      "bgId": "bgSkyOfWinds",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Gandharva",
+          "text": "\"The Maruts as rain-bringers — who end drought, nourish the earth, ensure abundance.\""
+        },
+        {
+          "who": "Apsara",
+          "text": "\"Their storms renew the land, their lightning fertilizes, their thunder announces transformation.\""
+        }
+      ],
+      "closing": {
+        "who": "Gandharva",
+        "text": "\"Renewal requires disruption. What storms bring growth to your life?\""
+      },
+      "choiceMode": "maruts"
+    },
+    "1.39": {
+      "hymnId": "1.39",
+      "bgId": "bgSkyOfWinds",
+      "atmosphere": "ether",
+      "apsaraSprite": "apsaraTeachingPose",
+      "gandharvaSprite": "gandharvaExplainingPose",
+      "prelude": [
+        {
+          "who": "Apsara",
+          "text": "\"The Maruts as sons of Rudra — fierce deities connected to Shiva, destroyers and creators.\""
+        },
+        {
+          "who": "Gandharva",
+          "text": "\"They inherit their father's dual nature — both terrifying and compassionate, wild yet disciplined.\""
+        }
+      ],
+      "closing": {
+        "who": "Apsara",
+        "text": "\"Duality is the nature of existence. How do you hold opposites?\""
+      },
+      "choiceMode": "maruts"
+    }
+  }
+}

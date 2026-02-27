@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rigveda - Unified Trailers Test</title>
+    <link rel="stylesheet" href="../rigveda_trailers.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0a0a15;
+            font-family: 'Cinzel', serif;
+            color: #ECE5D8;
+            min-height: 100vh;
+        }
+
+        .test-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .test-page h1 {
+            color: #D4AF37;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .test-page p {
+            color: rgba(236, 229, 216, 0.7);
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .trailer-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .trailer-btn {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #D4AF37;
+            color: #F4E4BA;
+            padding: 20px 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        .trailer-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .trailer-btn .btn-title {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .trailer-btn .btn-desc {
+            display: block;
+            font-size: 0.8rem;
+            color: rgba(236, 229, 216, 0.6);
+            font-style: italic;
+        }
+
+        .status {
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: rgba(236, 229, 216, 0.7);
+        }
+
+        .status.playing {
+            color: #55ff55;
+            border: 1px solid #55ff55;
+        }
+
+        /* Trailer container (initially hidden) */
+        #trailerContainer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9000;
+            background: #000;
+        }
+
+        #trailerContainer.hidden {
+            display: none;
+        }
+
+        /* Back to menu button */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 10000;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #D4AF37;
+            color: #F4E4BA;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .back-btn.hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Test Page Menu -->
+    <div class="test-page" id="testPage">
+        <h1>🕉️ Rigveda Trailers</h1>
+        <p>
+            This unified test page contains all trailer modes for the Rigveda game.
+            Select a trailer to preview. After approval, these can be integrated into the main game.
+        </p>
+
+        <div class="trailer-buttons">
+            <button class="trailer-btn" onclick="playTrailer('intro')">
+                <span class="btn-title">🎬 Game Intro</span>
+                <span class="btn-desc">Studio logo, Sanskrit verse, Mandala</span>
+            </button>
+
+            <button class="trailer-btn" onclick="playTrailer('cinematic')">
+                <span class="btn-title">🎥 Cinematic Trailer</span>
+                <span class="btn-desc">Full trailer with characters & deities</span>
+            </button>
+        </div>
+
+        <div class="status" id="status">
+            Select a trailer to begin
+        </div>
+    </div>
+
+    <!-- Trailer Container -->
+    <div id="trailerContainer" class="trailer-container hidden"></div>
+
+    <!-- Back Button (shown during trailer) -->
+    <button class="back-btn hidden" id="backBtn" onclick="stopTrailer()">← Back to Menu</button>
+
+    <!-- Dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- Unified Trailer System -->
+    <script src="../rigveda_trailers.js"></script>
+
+    <script>
+        const testPage = document.getElementById('testPage');
+        const trailerContainer = document.getElementById('trailerContainer');
+        const backBtn = document.getElementById('backBtn');
+        const status = document.getElementById('status');
+
+        function playTrailer(mode) {
+            // Hide test page
+            testPage.style.display = 'none';
+
+            // Show back button
+            backBtn.classList.remove('hidden');
+
+            // Update status
+            status.textContent = `Playing: ${mode}`;
+            status.classList.add('playing');
+
+            // Play trailer
+            RigvedaTrailers.Manager.play(mode, 'trailerContainer', () => {
+                console.log(`${mode} trailer completed!`);
+                status.textContent = `${mode} completed! Click to replay or go back.`;
+            });
+        }
+
+        function stopTrailer() {
+            // Stop current trailer
+            RigvedaTrailers.stop();
+
+            // Show test page
+            testPage.style.display = 'flex';
+
+            // Hide back button
+            backBtn.classList.add('hidden');
+
+            // Reset status
+            status.textContent = 'Select a trailer to begin';
+            status.classList.remove('playing');
+        }
+
+        // Keyboard shortcut to go back
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace' && !trailerContainer.classList.contains('hidden')) {
+                e.preventDefault();
+                stopTrailer();
+            }
+        });
+    </script>
+</body>
+
+</html>
