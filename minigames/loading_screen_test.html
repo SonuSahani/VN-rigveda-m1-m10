@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rigveda - Loading Screen</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BA;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #0a0a12;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        .loading-container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* Rotating Mandala */
+        .mandala-loader {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .mandala-ring {
+            position: absolute;
+            border: 2px solid;
+            border-radius: 50%;
+            border-color: var(--gold) transparent var(--gold) transparent;
+        }
+
+        .ring-1 {
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            animation: spin 4s linear infinite;
+        }
+
+        .ring-2 {
+            width: 80%;
+            height: 80%;
+            top: 10%;
+            left: 10%;
+            animation: spin 3s linear infinite reverse;
+        }
+
+        .ring-3 {
+            width: 60%;
+            height: 60%;
+            top: 20%;
+            left: 20%;
+            animation: spin 2s linear infinite;
+        }
+
+        .ring-4 {
+            width: 40%;
+            height: 40%;
+            top: 30%;
+            left: 30%;
+            animation: spin 1.5s linear infinite reverse;
+        }
+
+        .ring-center {
+            position: absolute;
+            width: 25%;
+            height: 25%;
+            top: 37.5%;
+            left: 37.5%;
+            background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Title */
+        .load-title {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 48px;
+            color: var(--gold);
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .load-subtitle {
+            font-size: 18px;
+            color: rgba(236, 229, 216, 0.6);
+            letter-spacing: 0.3em;
+            margin-bottom: 50px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 300px;
+            margin: 0 auto;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+            border-radius: 2px;
+            transition: width 0.3s;
+        }
+
+        .progress-text {
+            margin-top: 15px;
+            font-size: 14px;
+            color: rgba(236, 229, 216, 0.7);
+        }
+
+        .progress-percent {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Tips */
+        .tip-container {
+            margin-top: 60px;
+            max-width: 400px;
+        }
+
+        .tip {
+            font-size: 14px;
+            color: rgba(236, 229, 216, 0.5);
+            font-style: italic;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .tip.visible {
+            opacity: 1;
+        }
+
+        /* Particles */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Fade out */
+        .loading-complete {
+            animation: fadeOut 1s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="particles"></canvas>
+    <div class="loading-container" id="loader">
+        <div class="mandala-loader">
+            <div class="mandala-ring ring-1"></div>
+            <div class="mandala-ring ring-2"></div>
+            <div class="mandala-ring ring-3"></div>
+            <div class="mandala-ring ring-4"></div>
+            <div class="ring-center"></div>
+        </div>
+        <div class="load-title">ऋग्वेद</div>
+        <div class="load-subtitle">RIGVEDA</div>
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text">Loading... <span class="progress-percent" id="progressPercent">0%</span></div>
+        </div>
+        <div class="tip-container">
+            <div class="tip" id="tip">The Rigveda contains 1,028 hymns dedicated to the gods.</div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+        resize(); window.addEventListener('resize', resize);
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + 10;
+                this.size = Math.random() * 2 + 0.5;
+                this.speed = Math.random() * 1 + 0.5;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            update() { this.y -= this.speed; if (this.y < -10) this.reset(); }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(212,175,55,${this.opacity})`;
+                ctx.fill();
+            }
+        }
+        for (let i = 0; i < 60; i++) { const p = new Particle(); p.y = Math.random() * canvas.height; particles.push(p); }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(10,10,18,0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Loading simulation
+        const tips = [
+            'The Rigveda contains 1,028 hymns dedicated to the gods.',
+            'Agni, the fire god, is invoked in the very first verse.',
+            'Indra is the most praised deity in the Rigveda.',
+            'The hymns were composed between 1500-1200 BCE.',
+            'Mandala means "circle" or "collection" in Sanskrit.',
+            'The Rigveda was transmitted orally for millennia.'
+        ];
+        let progress = 0;
+        let tipIndex = 0;
+
+        function updateProgress() {
+            progress += Math.random() * 3 + 1;
+            if (progress > 100) progress = 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressPercent').textContent = Math.floor(progress) + '%';
+
+            if (progress < 100) {
+                setTimeout(updateProgress, 100 + Math.random() * 200);
+            } else {
+                setTimeout(() => {
+                    document.getElementById('loader').classList.add('loading-complete');
+                    setTimeout(() => alert('Game would start here!'), 1000);
+                }, 500);
+            }
+        }
+
+        function cycleTips() {
+            const tipEl = document.getElementById('tip');
+            tipEl.classList.remove('visible');
+            setTimeout(() => {
+                tipEl.textContent = tips[tipIndex];
+                tipEl.classList.add('visible');
+                tipIndex = (tipIndex + 1) % tips.length;
+            }, 500);
+        }
+
+        setTimeout(updateProgress, 500);
+        cycleTips();
+        setInterval(cycleTips, 4000);
+    </script>
+</body>
+
+</html>
