@@ -1,0 +1,132 @@
+/*
+This file: CSS for the rigveda-trailers scene.
+What this code styles: This stylesheet styles the Unified Trailer Launcher screen layout, its overlays, controls, and visual presentation.
+When to use it: Use this CSS whenever the matching rigveda-trailers scene is mounted from the intro/trailer launcher or inside the game.
+Use with: The matching rigveda-trailers.asset.js file and the markup from intros_and_trailers/index.html or intro_trailer_assets.js.
+*/
+body {
+            margin: 0;
+            padding: 0;
+            background: #0a0a15;
+            font-family: 'Cinzel', serif;
+            color: #ECE5D8;
+            min-height: 100vh;
+        }
+
+        .test-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .test-page h1 {
+            color: #D4AF37;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .test-page p {
+            color: rgba(236, 229, 216, 0.7);
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .trailer-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .trailer-btn {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #D4AF37;
+            color: #F4E4BA;
+            padding: 20px 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        .trailer-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .trailer-btn .btn-title {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .trailer-btn .btn-desc {
+            display: block;
+            font-size: 0.8rem;
+            color: rgba(236, 229, 216, 0.6);
+            font-style: italic;
+        }
+
+        .status {
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: rgba(236, 229, 216, 0.7);
+        }
+
+        .status.playing {
+            color: #55ff55;
+            border: 1px solid #55ff55;
+        }
+
+        /* Trailer container (initially hidden) */
+        #trailerContainer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9000;
+            background: #000;
+        }
+
+        #trailerContainer.hidden {
+            display: none;
+        }
+
+        /* Back to menu button */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 10000;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #D4AF37;
+            color: #F4E4BA;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .back-btn.hidden {
+            display: none;
+        }
