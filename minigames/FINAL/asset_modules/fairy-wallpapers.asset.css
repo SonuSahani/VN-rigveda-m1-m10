@@ -1,0 +1,75 @@
+﻿/*
+This file: CSS for the fairy-wallpapers scene. What this code styles: This CSS file styles the Fairy Wallpapers scene. It handles the full-screen fantasy wallpaper look and the floating fairy theme button panel. When to use it: Use this stylesheet whenever the matching scene JS or markup is mounted in the game. Use with: The matching fairy-wallpapers.asset.js file and the manifest markup from FINAL/final_assets.js. Quick load example: FinalAssetsHub.mount('fairy-wallpapers', target)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #000;
+            overflow: hidden;
+        }
+
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 250, 255, 0.08);
+            padding: 18px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 200, 255, 0.2);
+            backdrop-filter: blur(15px);
+        }
+
+        .panel h3 {
+            color: rgba(255, 220, 255, 0.9);
+            font-size: 12px;
+            margin-bottom: 12px;
+            letter-spacing: 0.2em;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(255, 200, 255, 0.1), rgba(200, 150, 255, 0.05));
+            border: 1px solid rgba(255, 200, 255, 0.15);
+            color: rgba(255, 240, 255, 0.9);
+            padding: 8px 14px;
+            margin-bottom: 5px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 11px;
+            text-align: left;
+            transition: all 0.4s;
+            font-weight: 400;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, rgba(255, 200, 255, 0.2), rgba(200, 150, 255, 0.1));
+            border-color: rgba(255, 200, 255, 0.4);
+            box-shadow: 0 0 20px rgba(255, 150, 255, 0.15);
+        }
+
+        .btn.active {
+            background: linear-gradient(135deg, rgba(255, 200, 255, 0.25), rgba(200, 150, 255, 0.15));
+            border-color: rgba(255, 180, 255, 0.5);
+            box-shadow: 0 0 25px rgba(255, 150, 255, 0.2);
+        }
+
