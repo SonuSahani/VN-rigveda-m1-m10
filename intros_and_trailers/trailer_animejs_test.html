@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rigveda - Anime.js Trailer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BA;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #000;
+            min-height: 100vh;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        /* Scene 1: Studio */
+        .studio-text {
+            font-size: 32px;
+            color: var(--gold);
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+        }
+
+        /* Scene 2: Sanskrit Quote */
+        .sanskrit-verse {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(36px, 6vw, 72px);
+            color: var(--gold);
+            text-align: center;
+            line-height: 1.6;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .verse-translation {
+            font-size: clamp(16px, 2.5vw, 24px);
+            color: var(--text);
+            margin-top: 30px;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        /* Scene 3: Title */
+        .main-title {
+            text-align: center;
+        }
+
+        .title-om {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(80px, 15vw, 180px);
+            color: var(--gold);
+            text-shadow: 0 0 60px rgba(212, 175, 55, 0.6);
+        }
+
+        .title-sanskrit {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(48px, 10vw, 120px);
+            color: var(--gold);
+            margin-top: 20px;
+        }
+
+        .title-english {
+            font-size: clamp(24px, 5vw, 60px);
+            color: var(--text);
+            letter-spacing: 0.3em;
+            margin-top: 15px;
+        }
+
+        .title-tagline {
+            font-size: clamp(12px, 2vw, 20px);
+            color: rgba(236, 229, 216, 0.6);
+            letter-spacing: 0.4em;
+            margin-top: 30px;
+            text-transform: uppercase;
+        }
+
+        /* Scene 4: Deities */
+        .deities-grid {
+            display: flex;
+            gap: 60px;
+            justify-content: center;
+        }
+
+        .deity-card {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .deity-symbol {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 80px;
+            color: var(--gold);
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .deity-name {
+            font-size: 18px;
+            color: var(--text);
+            margin-top: 15px;
+            letter-spacing: 0.2em;
+        }
+
+        /* Scene 5: Features */
+        .feature-list {
+            text-align: center;
+        }
+
+        .feature-item {
+            font-size: clamp(18px, 3vw, 32px);
+            color: var(--gold);
+            margin: 20px 0;
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        /* Scene 6: Final */
+        .final-cta {
+            font-size: clamp(16px, 2.5vw, 28px);
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Overlays */
+        .letterbox {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: 10%;
+            background: #000;
+            z-index: 100;
+        }
+
+        .letterbox-top {
+            top: -10%;
+        }
+
+        .letterbox-bottom {
+            bottom: -10%;
+        }
+
+        .flash-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            opacity: 0;
+            z-index: 200;
+            pointer-events: none;
+        }
+
+        .fade-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            opacity: 1;
+            z-index: 150;
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.6) 100%);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* Progress */
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            z-index: 300;
+        }
+
+        /* Controls */
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 300;
+            display: flex;
+            gap: 10px;
+        }
+
+        .ctrl-btn {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="particles"></canvas>
+    <div class="vignette"></div>
+
+    <div class="letterbox letterbox-top" id="lbTop"></div>
+    <div class="letterbox letterbox-bottom" id="lbBottom"></div>
+
+    <div class="fade-overlay" id="fadeOverlay"></div>
+    <div class="flash-overlay" id="flashOverlay"></div>
+
+    <!-- Scene 1: Studio -->
+    <div class="scene" id="scene1">
+        <div class="studio-text" id="studioText">Divine Games Presents</div>
+    </div>
+
+    <!-- Scene 2: Sanskrit Quote -->
+    <div class="scene" id="scene2">
+        <div class="sanskrit-verse" id="sanskritVerse">अग्निमीळे पुरोहितं<br>यज्ञस्य देवमृत्विजम्</div>
+        <div class="verse-translation" id="verseTranslation">"I praise Agni, the chosen priest..."</div>
+    </div>
+
+    <!-- Scene 3: Title -->
+    <div class="scene" id="scene3">
+        <div class="main-title">
+            <div class="title-om" id="titleOm">ॐ</div>
+            <div class="title-sanskrit" id="titleSanskrit">ऋग्वेद</div>
+            <div class="title-english" id="titleEnglish">RIGVEDA</div>
+            <div class="title-tagline" id="titleTagline">The Book of Divine Hymns</div>
+        </div>
+    </div>
+
+    <!-- Scene 4: Deities -->
+    <div class="scene" id="scene4">
+        <div class="deities-grid">
+            <div class="deity-card" id="deity1">
+                <div class="deity-symbol">🔥</div>
+                <div class="deity-name">AGNI</div>
+            </div>
+            <div class="deity-card" id="deity2">
+                <div class="deity-symbol">⚡</div>
+                <div class="deity-name">INDRA</div>
+            </div>
+            <div class="deity-card" id="deity3">
+                <div class="deity-symbol">🌊</div>
+                <div class="deity-name">VARUNA</div>
+            </div>
+            <div class="deity-card" id="deity4">
+                <div class="deity-symbol">☀️</div>
+                <div class="deity-name">SURYA</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scene 5: Features -->
+    <div class="scene" id="scene5">
+        <div class="feature-list">
+            <div class="feature-item" id="feat1">✦ 1,028 Sacred Hymns</div>
+            <div class="feature-item" id="feat2">✦ 10 Divine Mandalas</div>
+            <div class="feature-item" id="feat3">✦ Ancient Wisdom Revealed</div>
+            <div class="feature-item" id="feat4">✦ Your Journey Awaits</div>
+        </div>
+    </div>
+
+    <!-- Scene 6: Final -->
+    <div class="scene" id="scene6">
+        <div class="main-title">
+            <div class="title-sanskrit" id="finalSanskrit">ऋग्वेद</div>
+            <div class="title-english" id="finalEnglish">RIGVEDA</div>
+            <div class="final-cta" id="finalCta">Coming Soon</div>
+        </div>
+    </div>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="controls">
+        <button class="ctrl-btn" id="playBtn" onclick="togglePlay()">▶ PLAY</button>
+        <button class="ctrl-btn" onclick="skipTrailer()">⏭ SKIP</button>
+    </div>
+
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script>
+        // Particle system
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + 10;
+                this.size = Math.random() * 2 + 0.5;
+                this.speed = Math.random() * 1 + 0.5;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.y -= this.speed;
+                if (this.y < -10) this.reset();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(212,175,55,${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 80; i++) {
+            const p = new Particle();
+            p.y = Math.random() * canvas.height;
+            particles.push(p);
+        }
+
+        function animateParticles() {
+            ctx.fillStyle = 'rgba(0,0,0,0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Trailer timeline
+        let timeline;
+        let isPlaying = false;
+        let startTime = 0;
+        const TOTAL_DURATION = 30000; // 30 seconds
+
+        function createTrailer() {
+            timeline = anime.timeline({
+                easing: 'easeOutExpo',
+                autoplay: false,
+                update: function (anim) {
+                    document.getElementById('progressBar').style.width = anim.progress + '%';
+                },
+                complete: function () {
+                    isPlaying = false;
+                    document.getElementById('playBtn').textContent = '↺ REPLAY';
+                }
+            });
+
+            // Fade in + Letterbox
+            timeline
+                .add({ targets: '#fadeOverlay', opacity: 0, duration: 1500 }, 0)
+                .add({ targets: '#lbTop', translateY: '100%', duration: 1000 }, 0)
+                .add({ targets: '#lbBottom', translateY: '-100%', duration: 1000 }, 0)
+
+                // Scene 1: Studio (0-4s)
+                .add({ targets: '#scene1', opacity: 1, duration: 500 }, 500)
+                .add({ targets: '#studioText', opacity: [0, 1], letterSpacing: ['1em', '0.5em'], duration: 1500 }, 1000)
+                .add({ targets: '#scene1', opacity: 0, duration: 500 }, 3500)
+
+                // Scene 2: Sanskrit Quote (4-10s)
+                .add({ targets: '#scene2', opacity: 1, duration: 500 }, 4000)
+                .add({ targets: '#sanskritVerse', opacity: [0, 1], scale: [0.9, 1], duration: 2000 }, 4500)
+                .add({ targets: '#verseTranslation', opacity: [0, 0.8], translateY: [20, 0], duration: 1000 }, 6000)
+                .add({ targets: '#scene2', opacity: 0, duration: 500 }, 9500)
+
+                // Scene 3: Title (10-16s)
+                .add({ targets: '#flashOverlay', opacity: [0, 0.8, 0], duration: 400, easing: 'easeInOutQuad' }, 10000)
+                .add({ targets: '#scene3', opacity: 1, duration: 300 }, 10200)
+                .add({ targets: '#titleOm', opacity: [0, 1], scale: [2, 1], duration: 1500 }, 10300)
+                .add({ targets: '#titleSanskrit', opacity: [0, 1], translateY: [-30, 0], duration: 1000 }, 11500)
+                .add({ targets: '#titleEnglish', opacity: [0, 1], letterSpacing: ['0.8em', '0.3em'], duration: 1000 }, 12500)
+                .add({ targets: '#titleTagline', opacity: [0, 1], duration: 800 }, 13500)
+                .add({ targets: '#scene3', opacity: 0, duration: 500 }, 15500)
+
+                // Scene 4: Deities (16-21s)
+                .add({ targets: '#scene4', opacity: 1, duration: 300 }, 16000)
+                .add({ targets: '.deity-card', opacity: [0, 1], translateY: [50, 0], delay: anime.stagger(300), duration: 800 }, 16300)
+                .add({ targets: '#scene4', opacity: 0, duration: 500 }, 20500)
+
+                // Scene 5: Features (21-26s)
+                .add({ targets: '#scene5', opacity: 1, duration: 300 }, 21000)
+                .add({ targets: '.feature-item', opacity: [0, 1], translateX: [-30, 0], delay: anime.stagger(400), duration: 600 }, 21300)
+                .add({ targets: '#scene5', opacity: 0, duration: 500 }, 25500)
+
+                // Scene 6: Final (26-30s)
+                .add({ targets: '#flashOverlay', opacity: [0, 1, 0], duration: 600, easing: 'easeInOutQuad' }, 26000)
+                .add({ targets: '#scene6', opacity: 1, duration: 300 }, 26300)
+                .add({ targets: '#finalSanskrit', opacity: [0, 1], scale: [1.5, 1], duration: 1500 }, 26500)
+                .add({ targets: '#finalEnglish', opacity: [0, 1], duration: 1000 }, 27500)
+                .add({ targets: '#finalCta', opacity: [0, 1], duration: 800 }, 28500);
+        }
+
+        function togglePlay() {
+            if (!timeline) createTrailer();
+
+            if (!isPlaying) {
+                if (timeline.completed) {
+                    timeline.restart();
+                } else {
+                    timeline.play();
+                }
+                isPlaying = true;
+                document.getElementById('playBtn').textContent = '⏸ PAUSE';
+            } else {
+                timeline.pause();
+                isPlaying = false;
+                document.getElementById('playBtn').textContent = '▶ PLAY';
+            }
+        }
+
+        function skipTrailer() {
+            if (!timeline) createTrailer();
+            timeline.seek(timeline.duration);
+        }
+
+        // Keyboard controls
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+            if (e.code === 'Escape') skipTrailer();
+        });
+
+        // Initialize
+        createTrailer();
+    </script>
+</body>
+
+</html>
