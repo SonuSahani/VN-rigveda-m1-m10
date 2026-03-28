@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rigveda - Save/Load</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: linear-gradient(180deg, #0a0a15 0%, #151020 100%);
+            min-height: 100vh;
+            color: var(--text);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: var(--gold);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 20px;
+        }
+
+        .tab {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--text);
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .save-slot {
+            background: linear-gradient(135deg, rgba(25, 22, 35, 0.9), rgba(18, 15, 28, 0.95));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .save-slot:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .slot-header {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .slot-number {
+            color: var(--gold);
+            font-size: 14px;
+        }
+
+        .slot-date {
+            color: rgba(236, 229, 216, 0.5);
+            font-size: 12px;
+        }
+
+        .slot-content {
+            padding: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .slot-thumbnail {
+            width: 100px;
+            height: 60px;
+            background: linear-gradient(135deg, #2a2540, #1a1530);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 24px;
+        }
+
+        .slot-info {
+            flex: 1;
+        }
+
+        .slot-title {
+            color: var(--text);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .slot-chapter {
+            color: rgba(236, 229, 216, 0.6);
+            font-size: 12px;
+        }
+
+        .slot-progress {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 2px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        .progress-text {
+            font-size: 11px;
+            color: rgba(236, 229, 216, 0.5);
+        }
+
+        .slot-empty {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .slot-empty-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            opacity: 0.3;
+        }
+
+        .slot-empty-text {
+            color: rgba(236, 229, 216, 0.4);
+            font-size: 14px;
+        }
+
+        .auto-save {
+            border-color: rgba(100, 200, 100, 0.4);
+        }
+
+        .auto-save .slot-number {
+            color: #6c6;
+        }
+
+        .back-btn {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Save & Load</h1>
+            <div class="tabs">
+                <button class="tab active" onclick="setMode('save')">Save Game</button>
+                <button class="tab" onclick="setMode('load')">Load Game</button>
+            </div>
+        </div>
+
+        <div class="slots" id="slots"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        let mode = 'save';
+        const saves = [
+            { slot: 0, auto: true, title: 'Auto Save', chapter: 'Mandala III - Hymn 62', date: 'Today, 3:45 PM', progress: 32, thumbnail: '🔥' },
+            { slot: 1, title: 'Temple Gates', chapter: 'Mandala II - Hymn 12', date: 'Yesterday, 8:20 PM', progress: 25, thumbnail: '⚡' },
+            { slot: 2, title: 'Meeting Apsara', chapter: 'Mandala I - Hymn 1', date: 'Dec 9, 2024', progress: 10, thumbnail: '💫' },
+            { slot: 3, empty: true },
+            { slot: 4, empty: true },
+            { slot: 5, empty: true }
+        ];
+
+        function renderSlots() {
+            const container = document.getElementById('slots');
+            container.innerHTML = '';
+
+            saves.forEach(save => {
+                const slot = document.createElement('div');
+                slot.className = 'save-slot' + (save.auto ? ' auto-save' : '');
+
+                if (save.empty) {
+                    slot.innerHTML = `
+                        <div class="slot-header">
+                            <span class="slot-number">Slot ${save.slot}</span>
+                        </div>
+                        <div class="slot-empty">
+                            <div class="slot-empty-icon">📝</div>
+                            <div class="slot-empty-text">${mode === 'save' ? 'Empty Slot - Click to Save' : 'No Save Data'}</div>
+                        </div>
+                    `;
+                } else {
+                    slot.innerHTML = `
+                        <div class="slot-header">
+                            <span class="slot-number">${save.auto ? '🔄 Auto Save' : 'Slot ' + save.slot}</span>
+                            <span class="slot-date">${save.date}</span>
+                        </div>
+                        <div class="slot-content">
+                            <div class="slot-thumbnail">${save.thumbnail}</div>
+                            <div class="slot-info">
+                                <div class="slot-title">${save.title}</div>
+                                <div class="slot-chapter">${save.chapter}</div>
+                                <div class="slot-progress">
+                                    <div class="progress-bar"><div class="progress-fill" style="width: ${save.progress}%"></div></div>
+                                    <span class="progress-text">${save.progress}%</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                slot.onclick = () => slotAction(save);
+                container.appendChild(slot);
+            });
+
+            gsap.from('.save-slot', { opacity: 0, y: 20, duration: 0.4, stagger: 0.08 });
+        }
+
+        function setMode(m) {
+            mode = m;
+            document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', (i === 0 && m === 'save') || (i === 1 && m === 'load')));
+            renderSlots();
+        }
+
+        function slotAction(save) {
+            if (mode === 'save') {
+                if (save.empty) alert('Saving to Slot ' + save.slot + '...');
+                else if (confirm('Overwrite "' + save.title + '"?')) alert('Saved!');
+            } else {
+                if (!save.empty) alert('Loading "' + save.title + '"...');
+            }
+        }
+
+        renderSlots();
+    </script>
+</body>
+
+</html>
