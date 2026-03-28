@@ -1,0 +1,314 @@
+/*
+This file: CSS for the intro and trailer launcher UI.
+What this code styles: It styles the fullscreen preview area, overlay heading, meta pills, and the bottom dock that switches between converted intro/trailer scenes.
+When to use it: Use this when you want the page to look like the single intro/trailer launcher.
+Use with: intros_and_trailers/index.html and intro_trailer_assets.js.
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+    --bg-0: #03050c;
+    --bg-1: rgba(7, 9, 18, 0.78);
+    --bg-2: rgba(255, 255, 255, 0.06);
+    --line: rgba(212, 175, 55, 0.16);
+    --line-strong: rgba(212, 175, 55, 0.5);
+    --text: #efe6d2;
+    --muted: rgba(239, 230, 210, 0.66);
+    --gold: #f0ca71;
+    --red: rgba(197, 80, 72, 0.24);
+    --blue: rgba(89, 111, 196, 0.18);
+    --shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at top, rgba(212, 175, 55, 0.14), transparent 24%),
+        radial-gradient(circle at 82% 18%, rgba(105, 123, 199, 0.16), transparent 24%),
+        radial-gradient(circle at 20% 30%, rgba(180, 74, 64, 0.12), transparent 28%),
+        linear-gradient(180deg, #04060d 0%, #090d18 52%, #04050a 100%);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+body {
+    position: relative;
+}
+
+.media-app {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.media-stage {
+    position: absolute;
+    inset: 0;
+    padding: 16px 16px 160px;
+}
+
+.media-frame-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: rgba(0, 0, 0, 0.55);
+    box-shadow: var(--shadow);
+}
+
+#mediaPreview {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #000;
+}
+
+.media-overlay {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    pointer-events: none;
+}
+
+.media-copy {
+    max-width: min(580px, calc(100% - 140px));
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(8, 10, 18, 0.84), rgba(28, 18, 24, 0.56));
+    backdrop-filter: blur(18px);
+}
+
+.media-copy h1 {
+    margin: 6px 0 0;
+    color: var(--gold);
+    font-size: clamp(1.25rem, 2vw, 2rem);
+    line-height: 1.04;
+}
+
+.media-kicker {
+    margin: 0;
+    color: rgba(240, 202, 113, 0.84);
+    font-size: 0.68rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+}
+
+.media-btn {
+    pointer-events: auto;
+    border: 1px solid rgba(240, 202, 113, 0.3);
+    border-radius: 999px;
+    background: rgba(8, 11, 20, 0.84);
+    color: var(--text);
+    padding: 11px 16px;
+    font: inherit;
+    cursor: pointer;
+    backdrop-filter: blur(18px);
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.media-btn:hover,
+.media-btn:focus-visible {
+    background: rgba(25, 29, 42, 0.94);
+    border-color: rgba(240, 202, 113, 0.7);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.media-meta {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 118px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.media-pill {
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(8, 10, 18, 0.74);
+    color: rgba(239, 230, 210, 0.84);
+    font-size: 0.8rem;
+    backdrop-filter: blur(14px);
+}
+
+.media-dock {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    display: grid;
+    grid-template-columns: minmax(240px, 340px) minmax(180px, 240px) 1fr;
+    gap: 14px;
+    align-items: center;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    background: linear-gradient(135deg, rgba(6, 8, 15, 0.92), rgba(18, 15, 24, 0.84));
+    backdrop-filter: blur(24px);
+    box-shadow: var(--shadow);
+}
+
+.media-brand,
+.media-toolbar {
+    min-width: 0;
+}
+
+.media-subline {
+    margin: 6px 0 0;
+    color: var(--muted);
+    line-height: 1.45;
+    font-size: 0.9rem;
+}
+
+.media-search {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--bg-2);
+    color: var(--text);
+    padding: 12px 14px;
+    font: inherit;
+}
+
+.media-search::placeholder {
+    color: rgba(239, 230, 210, 0.38);
+}
+
+.media-search:focus-visible {
+    outline: none;
+    border-color: var(--line-strong);
+}
+
+.media-list {
+    display: flex;
+    gap: 10px;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(240, 202, 113, 0.4) transparent;
+}
+
+.media-card {
+    flex: 0 0 220px;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text);
+    text-align: left;
+    padding: 13px 14px;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.media-card:hover,
+.media-card:focus-visible {
+    transform: translateY(-1px);
+    border-color: rgba(240, 202, 113, 0.48);
+    background: rgba(255, 255, 255, 0.08);
+    outline: none;
+}
+
+.media-card.is-active {
+    border-color: rgba(240, 202, 113, 0.84);
+    background: linear-gradient(135deg, rgba(240, 202, 113, 0.18), var(--blue), var(--red));
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.26);
+}
+
+.media-card-title {
+    display: block;
+    color: var(--gold);
+    font-size: 0.98rem;
+    line-height: 1.2;
+}
+
+.media-card-meta {
+    display: block;
+    margin-top: 6px;
+    color: rgba(239, 230, 210, 0.58);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 1080px) {
+    .media-stage {
+        padding-bottom: 228px;
+    }
+
+    .media-meta {
+        bottom: 186px;
+    }
+
+    .media-dock {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 720px) {
+    .media-stage {
+        padding: 10px 10px 238px;
+    }
+
+    .media-frame-wrap {
+        border-radius: 20px;
+    }
+
+    .media-overlay {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .media-copy {
+        max-width: none;
+    }
+
+    .media-btn {
+        align-self: flex-end;
+    }
+
+    .media-meta {
+        left: 14px;
+        right: 14px;
+        bottom: 196px;
+    }
+
+    .media-dock {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        padding: 12px;
+        border-radius: 20px;
+    }
+
+    .media-card {
+        flex-basis: 180px;
+    }
+}
