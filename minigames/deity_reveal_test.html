@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rigveda - Deity Reveals</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: radial-gradient(ellipse at center, #1a1520 0%, #0a0a10 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .deity-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 10;
+            opacity: 0;
+        }
+
+        .deity-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0;
+        }
+
+        .deity-symbol {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 150px;
+            color: var(--gold);
+            text-shadow: 0 0 60px rgba(212, 175, 55, 0.8);
+            opacity: 0;
+            transform: scale(2);
+        }
+
+        .deity-name {
+            font-size: 60px;
+            color: var(--text);
+            letter-spacing: 0.3em;
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .deity-title {
+            font-size: 18px;
+            color: rgba(236, 229, 216, 0.6);
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            margin-top: 15px;
+            opacity: 0;
+        }
+
+        .deity-verse {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 24px;
+            color: var(--gold);
+            margin-top: 40px;
+            opacity: 0;
+            text-align: center;
+        }
+
+        .flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            opacity: 0;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--gold);
+            color: var(--text);
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="particles"></canvas>
+    <div class="flash" id="flash"></div>
+
+    <div class="deity-container" id="deity">
+        <div class="deity-glow" id="glow"></div>
+        <div class="deity-symbol" id="symbol">अ</div>
+        <div class="deity-name" id="name">AGNI</div>
+        <div class="deity-title" id="title">God of Fire</div>
+        <div class="deity-verse" id="verse">अग्निमीळे पुरोहितं</div>
+    </div>
+
+    <div class="controls">
+        <button class="btn" onclick="reveal('agni')">🔥 Agni</button>
+        <button class="btn" onclick="reveal('indra')">⚡ Indra</button>
+        <button class="btn" onclick="reveal('varuna')">🌊 Varuna</button>
+        <button class="btn" onclick="reveal('surya')">☀️ Surya</button>
+        <button class="btn" onclick="reveal('soma')">🌙 Soma</button>
+        <button class="btn" onclick="reveal('vayu')">💨 Vayu</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+        resize(); window.addEventListener('resize', resize);
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = innerWidth / 2 + (Math.random() - 0.5) * 200;
+                this.y = innerHeight;
+                this.size = Math.random() * 3 + 1;
+                this.speed = Math.random() * 2 + 1;
+                this.opacity = Math.random() * 0.5 + 0.3;
+            }
+            update() {
+                this.y -= this.speed;
+                this.x += (Math.random() - 0.5) * 0.5;
+                if (this.y < -10) this.reset();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(212,175,55,${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 60; i++) { const p = new Particle(); p.y = Math.random() * innerHeight; particles.push(p); }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(10,10,16,0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        const deities = {
+            agni: { symbol: 'अ', name: 'AGNI', title: 'God of Fire', verse: 'अग्निमीळे पुरोहितं' },
+            indra: { symbol: 'इ', name: 'INDRA', title: 'King of Gods', verse: 'इन्द्रं मित्रं वरुणम्' },
+            varuna: { symbol: 'व', name: 'VARUNA', title: 'Lord of Waters', verse: 'वरुणस्य नाभिम्' },
+            surya: { symbol: 'सू', name: 'SURYA', title: 'The Sun God', verse: 'सूर्यो देवी उदगात्' },
+            soma: { symbol: 'सो', name: 'SOMA', title: 'Lord of the Moon', verse: 'सोमः पवते जनिता' },
+            vayu: { symbol: 'वा', name: 'VAYU', title: 'God of Wind', verse: 'वाय उक्थेभिर्जरन्ते' }
+        };
+
+        function reveal(deity) {
+            const d = deities[deity];
+            document.getElementById('symbol').textContent = d.symbol;
+            document.getElementById('name').textContent = d.name;
+            document.getElementById('title').textContent = d.title;
+            document.getElementById('verse').textContent = d.verse;
+
+            gsap.set('#deity', { opacity: 1 });
+            gsap.set(['#symbol', '#name', '#title', '#verse', '#glow'], { opacity: 0 });
+            gsap.set('#symbol', { scale: 2 });
+            gsap.set('#name', { y: 30 });
+
+            const tl = gsap.timeline();
+            tl.to('#flash', { opacity: 0.8, duration: 0.1 })
+                .to('#flash', { opacity: 0, duration: 0.3 })
+                .to('#glow', { opacity: 1, scale: 1.2, duration: 1 }, 0.1)
+                .to('#symbol', { opacity: 1, scale: 1, duration: 1, ease: 'back.out(1.5)' }, 0.2)
+                .to('#name', { opacity: 1, y: 0, duration: 0.8 }, 0.5)
+                .to('#title', { opacity: 1, duration: 0.5 }, 0.8)
+                .to('#verse', { opacity: 1, duration: 0.8 }, 1)
+                .to('#glow', { scale: 1, duration: 2 }, 1);
+        }
+
+        reveal('agni');
+    </script>
+</body>
+
+</html>
