@@ -1,0 +1,77 @@
+﻿/*
+This file: CSS for the text-effects scene. What this code styles: This CSS file styles the Text Effects scene. It controls the demo text display area, the effect buttons, and the visual styling for the text animations. When to use it: Use this stylesheet whenever the matching scene JS or markup is mounted in the game. Use with: The matching text-effects.asset.js file and the manifest markup from FINAL/final_assets.js. Quick load example: FinalAssetsHub.mount('text-effects', target)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #0a0a15;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: var(--text);
+        }
+
+        .demo-area {
+            width: 80%;
+            max-width: 900px;
+            text-align: center;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .demo-text {
+            font-size: clamp(32px, 6vw, 72px);
+            color: var(--gold);
+        }
+
+        .demo-text.sanskrit {
+            font-family: 'Noto Serif Devanagari', serif;
+        }
+
+        .demo-text span {
+            display: inline-block;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .btn {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--gold);
+            color: var(--text);
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: rgba(212, 175, 55, 0.3);
+            transform: translateY(-2px);
+        }
+
