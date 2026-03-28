@@ -1,0 +1,299 @@
+/**
+ * Mandala 3 Genshin-Style Mini-Games CSS
+ * High fidelity visual effects
+ */
+
+/* ===== HUD OVERRIDES ===== */
+.vn-game-hud.gayatri-theme {
+    background: linear-gradient(135deg, #2d1b0e 0%, #4a2c17 100%);
+    border: 2px solid #ffd700;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.4);
+}
+
+.vn-game-hud.visve-theme {
+    background: linear-gradient(135deg, #0e2d1b 0%, #174a2c 100%);
+    border: 2px solid #00ff7f;
+    box-shadow: 0 0 50px rgba(0, 255, 127, 0.4);
+}
+
+.vn-game-hud.star-theme {
+    background: linear-gradient(135deg, #0b1026 0%, #2b3a67 100%);
+    border: 2px solid #a4b0f5;
+    box-shadow: 0 0 50px rgba(164, 176, 245, 0.4);
+}
+
+.vn-game-hud.patrol-theme {
+    background: linear-gradient(135deg, #2f4f4f 0%, #5f9ea0 100%);
+    border: 2px solid #afeeee;
+}
+
+.vn-game-hud.radiance-theme {
+    background: linear-gradient(135deg, #001f3f 0%, #0074d9 100%);
+    border: 2px solid #7fdbff;
+    box-shadow: 0 0 50px rgba(127, 219, 255, 0.4);
+}
+
+/* ===== SHARED ===== */
+.no-padding {
+    padding: 0 !important;
+}
+
+/* ===== GAME 1: GAYATRI CHANT ===== */
+.solar-mandala {
+    width: 100%;
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at center, rgba(255, 215, 0, 0.2), transparent);
+}
+
+.sun-core {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 4rem;
+    z-index: 10;
+    border-radius: 50%;
+    box-shadow: 0 0 40px #ffd700;
+}
+
+.sun-core.pulse {
+    animation: sunPulse 0.2s;
+}
+
+@keyframes sunPulse {
+    0% {
+        transform: translateX(-50%) scale(1);
+    }
+
+    50% {
+        transform: translateX(-50%) scale(1.2);
+        box-shadow: 0 0 80px #ffd700;
+    }
+
+    100% {
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+.solar-note {
+    position: absolute;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #ffaa00;
+    transform: translateX(-50%);
+}
+
+.solar-note.hit {
+    opacity: 0;
+    transform: translateX(-50%) scale(2);
+    transition: all 0.2s;
+}
+
+.solar-note.missed {
+    background: #555;
+    box-shadow: none;
+}
+
+.hit-zone {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    border: 3px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+}
+
+.hit-zone.flash {
+    border-color: #ffd700;
+    box-shadow: 0 0 30px #ffd700;
+}
+
+.chant-ui {
+    display: flex;
+    gap: 40px;
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: #ffd700;
+    margin-top: 10px;
+}
+
+/* ===== GAME 2: VISVEDEVAS HARMONY ===== */
+.visve-theme .hud-content {
+    overflow: hidden;
+}
+
+.harmony-wheel {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.harmony-wheel.flash-success {
+    border-color: #00ff00;
+    box-shadow: 0 0 50px #00ff00;
+}
+
+.wheel-orb {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    box-shadow: 0 0 15px currentColor;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.incoming-orbs {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    margin-top: -150px;
+    /* Overlap wheel center */
+    z-index: 10;
+    box-shadow: 0 0 20px #fff;
+    transition: transform 0.3s;
+}
+
+.wheel-controls {
+    margin-top: 140px;
+    display: flex;
+    gap: 20px;
+}
+
+.harmony-score {
+    position: absolute;
+    top: 80px;
+    right: 50px;
+    font-size: 1.5rem;
+    color: #00ff7f;
+}
+
+/* ===== GAME 3: STARFORGE ===== */
+.star-canvas {
+    width: 400px;
+    height: 400px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    border: 1px solid rgba(164, 176, 245, 0.3);
+}
+
+.star-point {
+    fill: #fff;
+    cursor: pointer;
+    transition: r 0.2s;
+}
+
+.star-point:hover {
+    r: 15;
+    fill: #a4b0f5;
+}
+
+.star-point.active {
+    fill: #ffd700;
+    filter: drop-shadow(0 0 10px #ffd700);
+}
+
+.star-line {
+    stroke: #ffd700;
+    stroke-width: 3;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    animation: drawLine 0.5s ease-out;
+}
+
+@keyframes drawLine {
+    from {
+        stroke-dashoffset: 1000;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* ===== GAME 4: DAWN PATROL ===== */
+.sky-field {
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(180deg, #87CEEB 0%, #E0F7FA 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.patrol-player {
+    position: absolute;
+    left: 20%;
+    font-size: 3rem;
+    transition: top 0.1s linear;
+    filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.2));
+    z-index: 10;
+}
+
+.storm-cloud {
+    position: absolute;
+    width: 60px;
+    background: #555;
+    border: 2px solid #333;
+    border-radius: 10px;
+}
+
+.patrol-score {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 1.2rem;
+    color: #000;
+}
+
+/* ===== GAME 5: UNIVERSAL RADIANCE ===== */
+.surf-canvas {
+    width: 100%;
+    height: 300px;
+    background: #001f3f;
+    position: relative;
+    overflow: hidden;
+}
+
+.wave-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 100px;
+    /* Visual block for demo */
+    background: rgba(0, 116, 217, 0.5);
+    border-top: 3px solid #7fdbff;
+    box-shadow: 0 0 20px #7fdbff;
+    transition: top 0.1s linear;
+}
+
+.surfer {
+    position: absolute;
+    left: 20%;
+    font-size: 3rem;
+    transform: translate(-50%, -50%);
+    transition: top 0.05s linear;
+}
+
+.surfer.glowing {
+    filter: drop-shadow(0 0 20px #fff) brightness(1.5);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.rad-score {
+    margin-top: 10px;
+    font-size: 1.5rem;
+    color: #7fdbff;
+}
