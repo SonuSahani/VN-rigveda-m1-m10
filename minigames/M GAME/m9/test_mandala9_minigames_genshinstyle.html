@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandala 9: Soma Pavamana's Pure Ecstasy</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="all_minigames.css">
+    <style>
+        body {
+            background: #f57f17;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #fff59d;
+            font-size: 2.5rem;
+            text-shadow: 0 0 20px rgba(255, 245, 157, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            color: #fff9c4;
+            margin-bottom: 40px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .card.soma {
+            border-color: #fff176;
+        }
+
+        .card.flow {
+            border-color: #64b5f6;
+        }
+
+        .card.fire {
+            border-color: #ff7043;
+        }
+
+        .card h3 {
+            font-family: 'Cinzel', serif;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🍯 Mandala 9: Pure Ecstasy</h1>
+    <p class="subtitle">Soma Pavamana's Genshin-Style Trials</p>
+    <div class="game-grid">
+        <div class="card flow" onclick="Mandala9Games.pavamanaStream.start()">
+            <h3>🍯 Pavamana's Stream</h3>
+            <p>Filter Channel Puzzle</p>
+            <span class="tag">Puzzle</span>
+        </div>
+        <div class="card soma" onclick="Mandala9Games.frenzyPress.start()">
+            <h3>🔨 Soma Frenzy Press</h3>
+            <p>Rapid Button Mash</p>
+            <span class="tag">Clicker</span>
+        </div>
+        <div class="card soma" onclick="Mandala9Games.strainInfusion.start()">
+            <h3>⚗️ Radiant Strain Infusion</h3>
+            <p>Color Mixing Alchemy</p>
+            <span class="tag">Puzzle</span>
+        </div>
+        <div class="card flow" onclick="Mandala9Games.rapidsFlow.start()">
+            <h3>🚣 Pavamana Rapids Flow</h3>
+            <p>River Obstacle Dodge</p>
+            <span class="tag">Action</span>
+        </div>
+        <div class="card fire" onclick="Mandala9Games.somaOffering.start()">
+            <h3>🔥 Climactic Soma Offering</h3>
+            <p>Charge Hold Release</p>
+            <span class="tag">Timing</span>
+        </div>
+    </div>
+    <script src="all_minigames.js"></script>
+    <script>
+        var MandalaHUD = {
+            fitToScreen: function () {
+                const hud = document.querySelector('.vn-game-hud');
+                if (!hud) return;
+                const scale = Math.min(window.innerWidth / 960, window.innerHeight / 600) * 0.9;
+                hud.style.transform = `scale(${scale})`;
+            }
+        };
+        window.onresize = MandalaHUD.fitToScreen;
+    </script>
+</body>
+
+</html>
