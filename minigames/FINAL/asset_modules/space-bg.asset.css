@@ -1,0 +1,300 @@
+﻿/*
+This file: CSS for the space-bg scene. What this code styles: This CSS file styles the Space Background scene. It controls the 3D canvas shell, loading screen, control panels, dialogue overlay, and cosmic UI framing. When to use it: Use this stylesheet whenever the matching scene JS or markup is mounted in the game. Use with: The matching space-bg.asset.js file and the manifest markup from FINAL/final_assets.js. Quick load example: FinalAssetsHub.mount('space-bg', target)
+*/
+
+:root {
+            --gold: #D4AF37;
+            --gold-light: #F4D79D;
+            --text-light: #ECE5D8;
+            --bg-dark: #0a0812;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            overflow: hidden;
+        }
+
+        #canvas-container {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            transition: filter 0.5s ease;
+        }
+
+        #canvas-container.blurred {
+            filter: blur(8px) brightness(0.6);
+        }
+
+        /* Blur overlay for Genshin style */
+        .blur-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            background: radial-gradient(ellipse at center bottom, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.6) 100%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .blur-overlay.active {
+            opacity: 1;
+        }
+
+        /* ========================================
+           DIALOGUE SYSTEM
+           ======================================== */
+        .dialogue-overlay {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px;
+            pointer-events: none;
+        }
+
+        .dialogue-box {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(25, 25, 40, 0.95), rgba(15, 12, 30, 0.98));
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            border-radius: 16px;
+            padding: 20px 30px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            pointer-events: auto;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .speaker-name {
+            color: var(--gold);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.1em;
+        }
+
+        .dialogue-text {
+            color: var(--text-light);
+            font-size: 16px;
+            line-height: 1.6;
+            min-height: 60px;
+        }
+
+        .dialogue-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .dialogue-btn {
+            background: linear-gradient(180deg, #F4D79D 0%, #E3BA71 100%);
+            border: 2px solid var(--gold);
+            padding: 10px 30px;
+            border-radius: 50px;
+            color: #3B4255;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .dialogue-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* ========================================
+           CHARACTER SPRITES - Same as original game
+           ======================================== */
+        :root {
+            --sprite-total: 75vh;
+            --sprite-hidden-below: 0px;
+        }
+
+        .sprite {
+            position: absolute;
+            bottom: calc(0px - var(--sprite-hidden-below));
+            z-index: 50;
+            transition: all 0.6s ease;
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            filter: brightness(0.7);
+            height: var(--sprite-total);
+            width: auto;
+        }
+
+        .sprite.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sprite.player {
+            left: 28px;
+        }
+
+        .sprite.apsara {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .sprite.gandharva {
+            right: 28px;
+        }
+
+        /* Breathing animation */
+        @keyframes breathing {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-5px) scale(1.02);
+            }
+
+            100% {
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes breathingCentered {
+            0% {
+                transform: translateX(-50%) translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-5px) scale(1.02);
+            }
+
+            100% {
+                transform: translateX(-50%) translateY(0) scale(1);
+            }
+        }
+
+        .sprite.breathing {
+            animation: breathing 4s ease-in-out infinite;
+        }
+
+        .sprite.apsara.breathing {
+            animation: breathingCentered 4s ease-in-out infinite;
+        }
+
+        /* Speaking highlight */
+        .sprite.speaking {
+            filter: brightness(1);
+        }
+
+        .sprite.non-speaking {
+            filter: brightness(0.5);
+        }
+
+        /* ========================================
+           CONTROL PANEL
+           ======================================== */
+        .control-panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .control-btn {
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--gold);
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: var(--gold);
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .control-btn:hover {
+            background: rgba(212, 175, 55, 0.4);
+        }
+
+        .control-btn.active {
+            background: var(--gold);
+            color: #1a1028;
+        }
+
+        /* ========================================
+           INFO PANEL
+           ======================================== */
+        .info-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 200;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            font-size: 12px;
+            color: rgba(236, 229, 216, 0.7);
+        }
+
+        .info-label {
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        /* ========================================
+           LOADING SCREEN
+           ======================================== */
+        #loading {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 1s;
+        }
+
+        #loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(212, 175, 55, 0.2);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            margin-top: 20px;
+            color: var(--gold);
+            font-size: 14px;
+            letter-spacing: 0.2em;
+        }
+
