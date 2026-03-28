@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandala 1 & 2 Mini-Games Test</title>
+    <link rel="stylesheet" href="mandala3_minigames.css">
+    <link rel="stylesheet" href="mandala1_2_minigames.css">
+    <style>
+        :root {
+            --primary: #5c9ce6;
+            --accent: #ffd700;
+            --bg-dark: #0a081c;
+            --bg-mid: #25204a;
+            --bg-light: #4a4575;
+            --text: #f0f0f5;
+            --game-text: #ECE5D8;
+            --game-gold: #D3BC8E;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(180deg, #0a081c 0%, #25204a 50%, #4a4575 100%);
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .test-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(25, 25, 40, 0.7), rgba(15, 12, 30, 0.8));
+            border-radius: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(16px);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--game-gold);
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(236, 229, 216, 0.8);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .mandala-section {
+            margin: 40px 0;
+            padding: 25px;
+            background: rgba(20, 22, 40, 0.4);
+            border-radius: 16px;
+            border: 1px solid rgba(211, 188, 142, 0.2);
+        }
+
+        .mandala-section h2 {
+            color: var(--game-gold);
+            font-family: 'Cinzel', serif;
+            margin: 0 0 20px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid rgba(211, 188, 142, 0.2);
+            padding-bottom: 12px;
+        }
+
+        .test-grid {
+            display: grid;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .game-card {
+            background: linear-gradient(90deg, rgba(30, 32, 50, 0.9), rgba(40, 42, 60, 0.95), rgba(30, 32, 50, 0.9));
+            border: 2px solid rgba(211, 188, 142, 0.3);
+            border-radius: 16px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(211, 188, 142, 0.2);
+            border-color: var(--game-gold);
+        }
+
+        .game-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            color: var(--game-gold);
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .game-desc {
+            color: rgba(236, 229, 216, 0.8);
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .game-hymn {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: rgba(211, 188, 142, 0.6);
+            font-style: italic;
+        }
+
+        .btn {
+            background: #ECE5D8;
+            border: 2px solid #D3BC8E;
+            padding: 10px 24px;
+            border-radius: 50px;
+            color: #3B4255;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .info-box {
+            background: rgba(74, 144, 226, 0.1);
+            border: 2px solid rgba(74, 144, 226, 0.3);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .info-box h3 {
+            color: #5c9ce6;
+            margin-top: 0;
+            font-family: 'Cinzel', serif;
+        }
+
+        .info-box ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .info-box li {
+            margin: 8px 0;
+            color: rgba(236, 229, 216, 0.9);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="test-container">
+        <h1>🕉️ Mandala 1 & 2 Mini-Games</h1>
+        <p class="subtitle">Interactive Vedic experiences with authentic themes</p>
+
+        <!-- MANDALA 1 SECTION -->
+        <div class="mandala-section">
+            <h2>📖 Mandala I — Madhuchchhandas</h2>
+            <p style="text-align:center;color:rgba(236,229,216,0.7);margin-bottom:20px">
+                First mandala, hymns to Agni, Indra, and the dawn
+            </p>
+
+            <div class="test-grid">
+                <!-- Game 1: Fire Kindling -->
+                <div class="game-card" onclick="window.startFireKindling()">
+                    <div class="game-icon">🔥</div>
+                    <div class="game-title">Fire Kindling Rhythm</div>
+                    <div class="game-desc">
+                        Strike the fire sticks in perfect rhythm to kindle Agni. Maintain steady tempo to build the
+                        sacred flame.
+                    </div>
+                    <div class="game-hymn">Hymn 1.1 • Agní Kindling</div>
+                </div>
+
+                <!-- Game 2: Soma Pressing -->
+                <div class="game-card" onclick="window.startSomaPressing()">
+                    <div class="game-icon">🍃</div>
+                    <div class="game-title">Soma Pressing Sequence</div>
+                    <div class="game-desc">
+                        Press the sacred stones in the correct order to extract the divine Soma nectar. Memory and
+                        precision required.
+                    </div>
+                    <div class="game-hymn">Hymn 1.91 • Soma Pavamāna</div>
+                </div>
+
+                <!-- Game 3: Dawn Welcoming -->
+                <div class="game-card" onclick="window.startDawnWelcoming()">
+                    <div class="game-icon">🌅</div>
+                    <div class="game-title">Dawn Welcoming</div>
+                    <div class="game-desc">
+                        Welcome Uṣas, the radiant dawn goddess. Summon her light to dispel the darkness of night.
+                    </div>
+                    <div class="game-hymn">Hymn 1.123 • Uṣas the Dawn</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MANDALA 2 SECTION -->
+        <div class="mandala-section">
+            <h2>📖 Mandala II — Gritsamada</h2>
+            <p style="text-align:center;color:rgba(236,229,216,0.7);margin-bottom:20px">
+                Hymns to the storm gods, waters, and cosmic forces
+            </p>
+
+            <div class="test-grid">
+                <!-- Game 4: Storm Calling -->
+                <div class="game-card" onclick="window.startStormCalling()">
+                    <div class="game-icon">⚡</div>
+                    <div class="game-title">Storm Calling</div>
+                    <div class="game-desc">
+                        Call the Maruts, storm gods who ride the winds. Hold to build wind power and release at peak
+                        strength!
+                    </div>
+                    <div class="game-hymn">Hymn 2.34 • The Maruts</div>
+                </div>
+
+                <!-- Game 5: Sacred Water Flow -->
+                <div class="game-card" onclick="window.startSacredWater()">
+                    <div class="game-icon">💧</div>
+                    <div class="game-title">Sacred Water Flow</div>
+                    <div class="game-desc">
+                        Guide the sacred waters (Āpas) through the channels. Quick reactions needed to purify the divine
+                        flow!
+                    </div>
+                    <div class="game-hymn">Hymn 2.35 • Āpas Waters</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>ℹ️ Integration Instructions</h3>
+            <ul>
+                <li><strong>Files Created:</strong> <code>mandala1_2_minigames.js</code> and
+                    <code>mandala1_2_minigames.css</code></li>
+                <li><strong>To Use in Game:</strong> Add these lines to <code>index.html</code>:
+                    <pre
+                        style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; margin-top: 10px; color: #ECE5D8;">
+&lt;link rel="stylesheet" href="mandala1_2_minigames.css"&gt;
+&lt;script src="mandala1_2_minigames.js"&gt;&lt;/script&gt;</pre>
+                </li>
+                <li><strong>Trigger Individual Games:</strong> Call functions in dialogue actions:
+                    <ul style="margin-top: 8px;">
+                        <li><code>startFireKindling()</code> - for Hymn 1.1 (Agni)</li>
+                        <li><code>startSomaPressing()</code> - for Hymn 1.91 (Soma)</li>
+                        <li><code>startDawnWelcoming()</code> - for Hymn 1.123 (Uṣas)</li>
+                        <li><code>startStormCalling()</code> - for Hymn 2.34 (Maruts)</li>
+                        <li><code>startSacredWater()</code> - for Hymn 2.35 (Āpas)</li>
+                    </ul>
+                </li>
+                <li><strong>Rewards:</strong> Games award Heart/Mind/Unity stats and unlock achievements & codex entries
+                </li>
+                <li><strong>Style:</strong> All games match your exact aesthetic (dark purples, beige/gold, pill
+                    buttons)</li>
+                <li><strong>Mobile Responsive:</strong> All games work on mobile devices</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Load the games -->
+    <script>
+        // Mock state object for testing
+        if (typeof state === 'undefined') {
+            window.state = {
+                achievements: {},
+                codex: {},
+                heart: 0,
+                mind: 0,
+                unity: 0
+            };
+        }
+
+        // Mock functions for testing
+        if (typeof playSound === 'undefined') {
+            window.playSound = (sound) => console.log('🔊 Sound:', sound);
+        }
+
+        if (typeof unlockAchievement === 'undefined') {
+            window.unlockAchievement = (id) => {
+                console.log('🏆 Achievement Unlocked:', id);
+            };
+        }
+    </script>
+    <script src="mandala1_2_minigames.js"></script>
+</body>
+
+</html>
