@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandala 7: Vasiṣṭha's Riverine Orders</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="all_minigames.css">
+    <style>
+        body {
+            background: #01579b;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #4fc3f7;
+            font-size: 2.5rem;
+            text-shadow: 0 0 20px rgba(79, 195, 247, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            color: #b3e5fc;
+            margin-bottom: 40px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .card.water {
+            border-color: #29b6f6;
+        }
+
+        .card.star {
+            border-color: #fff176;
+        }
+
+        .card.pact {
+            border-color: #ef5350;
+        }
+
+        .card h3 {
+            font-family: 'Cinzel', serif;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🌊 Mandala 7: Riverine Orders</h1>
+    <p class="subtitle">Vasiṣṭha's Genshin-Style Trials</p>
+    <div class="game-grid">
+        <div class="card water" onclick="Mandala7Games.sarasvatiFlow.start()">
+            <h3>🌊 Sarasvati's Eternal Flow</h3>
+            <p>River Pipe Connection</p>
+            <span class="tag">Puzzle</span>
+        </div>
+        <div class="card water" onclick="Mandala7Games.vishnuStrides.start()">
+            <h3>👣 Vishnu's Cosmic Strides</h3>
+            <p>Charge Jump Platformer</p>
+            <span class="tag">Action</span>
+        </div>
+        <div class="card water" onclick="Mandala7Games.varunaFlood.start()">
+            <h3>🧱 Varuna's Flood Mastery</h3>
+            <p>Dam Building Clicker</p>
+            <span class="tag">Strategy</span>
+        </div>
+        <div class="card star" onclick="Mandala7Games.starDescent.start()">
+            <h3>🌠 Vasiṣṭha's Star Descent</h3>
+            <p>Catch Falling Stars</p>
+            <span class="tag">Reaction</span>
+        </div>
+        <div class="card pact" onclick="Mandala7Games.thunderPact.start()">
+            <h3>⚡ Indra-Varuna Thunder Pact</h3>
+            <p>Duo Combat Switch</p>
+            <span class="tag">Combat</span>
+        </div>
+    </div>
+    <script src="all_minigames.js"></script>
+    <script>
+        var MandalaHUD = {
+            fitToScreen: function () {
+                const hud = document.querySelector('.vn-game-hud');
+                if (!hud) return;
+                const scale = Math.min(window.innerWidth / 960, window.innerHeight / 600) * 0.9;
+                hud.style.transform = `scale(${scale})`;
+            }
+        };
+        window.onresize = MandalaHUD.fitToScreen;
+    </script>
+</body>
+
+</html>
