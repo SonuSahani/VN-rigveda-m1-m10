@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rigveda - World Map</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Noto+Serif+Devanagari:wght@400&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #0a0a12;
+            min-height: 100vh;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .location-tooltip {
+            position: fixed;
+            background: rgba(10, 10, 20, 0.95);
+            border: 1px solid var(--gold);
+            padding: 15px 20px;
+            border-radius: 10px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 100;
+            max-width: 250px;
+        }
+
+        .location-tooltip.visible {
+            opacity: 1;
+        }
+
+        .tooltip-name {
+            color: var(--gold);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .tooltip-sanskrit {
+            font-family: 'Noto Serif Devanagari', serif;
+            color: rgba(212, 175, 55, 0.7);
+            font-size: 14px;
+        }
+
+        .tooltip-desc {
+            font-size: 12px;
+            color: rgba(236, 229, 216, 0.7);
+            margin-top: 10px;
+        }
+
+        .tooltip-status {
+            font-size: 11px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .tooltip-status.unlocked {
+            color: #6f6;
+        }
+
+        .tooltip-status.locked {
+            color: #f66;
+        }
+
+        .map-title {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            z-index: 50;
+            letter-spacing: 0.2em;
+        }
+
+        .legend {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(10, 10, 20, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 15px 20px;
+            border-radius: 10px;
+            z-index: 50;
+            font-size: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.available {
+            background: var(--gold);
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        .legend-dot.completed {
+            background: #6f6;
+            box-shadow: 0 0 10px #6f6;
+        }
+
+        .legend-dot.locked {
+            background: #666;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            z-index: 50;
+        }
+    </style>
+</head>
+
+<body>
+    <button class="back-btn" onclick="history.back()">← Back</button>
+    <div class="map-title">VEDIC REALMS</div>
+
+    <canvas id="canvas"></canvas>
+
+    <div class="location-tooltip" id="tooltip">
+        <div class="tooltip-name" id="tooltipName"></div>
+        <div class="tooltip-sanskrit" id="tooltipSanskrit"></div>
+        <div class="tooltip-desc" id="tooltipDesc"></div>
+        <div class="tooltip-status" id="tooltipStatus"></div>
+    </div>
+
+    <div class="legend">
+        <div class="legend-item">
+            <div class="legend-dot available"></div> Available
+        </div>
+        <div class="legend-item">
+            <div class="legend-dot completed"></div> Completed
+        </div>
+        <div class="legend-item">
+            <div class="legend-dot locked"></div> Locked
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        let connections = [];
+        let hoverLocation = null;
+
+        const locations = [
+            { id: 1, name: 'Mandala I', sanskrit: 'प्रथम मण्डल', x: 0.2, y: 0.3, status: 'completed', desc: 'Hymns to Agni and the sacred fire rituals.' },
+            { id: 2, name: 'Mandala II', sanskrit: 'द्वितीय मण्डल', x: 0.35, y: 0.25, status: 'completed', desc: 'The family book of sage Gritsamada.' },
+            { id: 3, name: 'Mandala III', sanskrit: 'तृतीय मण्डल', x: 0.5, y: 0.2, status: 'available', desc: 'Contains the sacred Gayatri Mantra.' },
+            { id: 4, name: 'Mandala IV', sanskrit: 'चतुर्थ मण्डल', x: 0.65, y: 0.25, status: 'locked', desc: 'Hymns by the sage Vamadeva.' },
+            { id: 5, name: 'Mandala V', sanskrit: 'पञ्चम मण्डल', x: 0.8, y: 0.35, status: 'locked', desc: 'The Atri family collection.' },
+            { id: 6, name: 'Mandala VI', sanskrit: 'षष्ठ मण्डल', x: 0.75, y: 0.5, status: 'locked', desc: 'Hymns of Bharadvaja.' },
+            { id: 7, name: 'Mandala VII', sanskrit: 'सप्तम मण्डल', x: 0.6, y: 0.6, status: 'locked', desc: 'The Vasishtha family book.' },
+            { id: 8, name: 'Mandala VIII', sanskrit: 'अष्टम मण्डल', x: 0.4, y: 0.65, status: 'locked', desc: 'Contains Kanva hymns.' },
+            { id: 9, name: 'Mandala IX', sanskrit: 'नवम मण्डल', x: 0.25, y: 0.55, status: 'locked', desc: 'Dedicated entirely to Soma.' },
+            { id: 10, name: 'Mandala X', sanskrit: 'दशम मण्डल', x: 0.5, y: 0.8, status: 'locked', desc: 'Contains the Nasadiya Sukta.' }
+        ];
+
+        // Create connections
+        for (let i = 0; i < locations.length - 1; i++) {
+            connections.push({ from: i, to: i + 1 });
+        }
+
+        function resize() {
+            width = canvas.width = innerWidth;
+            height = canvas.height = innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        // Particles
+        for (let i = 0; i < 50; i++) {
+            particles.push({
+                x: Math.random() * width, y: Math.random() * height,
+                size: Math.random() * 1.5 + 0.5, speed: Math.random() * 0.3 + 0.1,
+                opacity: Math.random() * 0.3 + 0.1
+            });
+        }
+
+        function getColor(status) {
+            if (status === 'completed') return '#6f6';
+            if (status === 'available') return '#D4AF37';
+            return '#666';
+        }
+
+        function draw() {
+            ctx.fillStyle = '#0a0a12';
+            ctx.fillRect(0, 0, width, height);
+
+            // Draw particles
+            particles.forEach(p => {
+                p.y -= p.speed;
+                if (p.y < 0) { p.y = height; p.x = Math.random() * width; }
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(212,175,55,${p.opacity})`;
+                ctx.fill();
+            });
+
+            // Draw connections
+            connections.forEach(c => {
+                const from = locations[c.from];
+                const to = locations[c.to];
+                const fromX = from.x * width, fromY = from.y * height;
+                const toX = to.x * width, toY = to.y * height;
+
+                ctx.beginPath();
+                ctx.moveTo(fromX, fromY);
+                ctx.lineTo(toX, toY);
+                ctx.strokeStyle = from.status !== 'locked' && to.status !== 'locked' ? 'rgba(212,175,55,0.4)' : 'rgba(100,100,100,0.3)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            });
+
+            // Draw locations
+            locations.forEach((loc, i) => {
+                const x = loc.x * width;
+                const y = loc.y * height;
+                const radius = hoverLocation === i ? 18 : 14;
+                const color = getColor(loc.status);
+
+                // Glow
+                if (loc.status !== 'locked') {
+                    ctx.beginPath();
+                    ctx.arc(x, y, radius + 10, 0, Math.PI * 2);
+                    const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius + 10);
+                    gradient.addColorStop(0, color + '40');
+                    gradient.addColorStop(1, 'transparent');
+                    ctx.fillStyle = gradient;
+                    ctx.fill();
+                }
+
+                // Circle
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fillStyle = color;
+                ctx.fill();
+
+                // Number
+                ctx.fillStyle = loc.status === 'locked' ? '#333' : '#000';
+                ctx.font = 'bold 12px Cinzel';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(loc.id, x, y);
+            });
+
+            requestAnimationFrame(draw);
+        }
+        draw();
+
+        // Mouse interaction
+        const tooltip = document.getElementById('tooltip');
+        canvas.addEventListener('mousemove', (e) => {
+            const mx = e.clientX, my = e.clientY;
+            hoverLocation = null;
+
+            locations.forEach((loc, i) => {
+                const x = loc.x * width, y = loc.y * height;
+                const dist = Math.hypot(mx - x, my - y);
+                if (dist < 25) hoverLocation = i;
+            });
+
+            if (hoverLocation !== null) {
+                const loc = locations[hoverLocation];
+                document.getElementById('tooltipName').textContent = loc.name;
+                document.getElementById('tooltipSanskrit').textContent = loc.sanskrit;
+                document.getElementById('tooltipDesc').textContent = loc.desc;
+                const statusEl = document.getElementById('tooltipStatus');
+                statusEl.textContent = loc.status.toUpperCase();
+                statusEl.className = 'tooltip-status ' + (loc.status === 'locked' ? 'locked' : 'unlocked');
+                tooltip.style.left = (mx + 20) + 'px';
+                tooltip.style.top = (my - 20) + 'px';
+                tooltip.classList.add('visible');
+                canvas.style.cursor = loc.status !== 'locked' ? 'pointer' : 'not-allowed';
+            } else {
+                tooltip.classList.remove('visible');
+                canvas.style.cursor = 'default';
+            }
+        });
+
+        canvas.addEventListener('click', () => {
+            if (hoverLocation !== null) {
+                const loc = locations[hoverLocation];
+                if (loc.status !== 'locked') alert(`Starting ${loc.name}!`);
+            }
+        });
+    </script>
+</body>
+
+</html>
