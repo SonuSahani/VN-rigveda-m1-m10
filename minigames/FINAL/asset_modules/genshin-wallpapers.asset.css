@@ -1,0 +1,79 @@
+﻿/*
+This file: CSS for the genshin-wallpapers scene. What this code styles: This CSS file styles the Genshin Wallpapers scene. It handles the wallpaper canvas presentation and the live-region selector panel. When to use it: Use this stylesheet whenever the matching scene JS or markup is mounted in the game. Use with: The matching genshin-wallpapers.asset.js file and the manifest markup from FINAL/final_assets.js. Quick load example: FinalAssetsHub.mount('genshin-wallpapers', target)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --cream: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #000;
+            overflow: hidden;
+        }
+
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(30, 25, 35, 0.95);
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .panel h3 {
+            color: var(--gold);
+            font-size: 11px;
+            margin-bottom: 12px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--cream);
+            padding: 8px 14px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 10px;
+            text-align: left;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.1));
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateX(3px);
+        }
+
+        .btn.active {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.35), rgba(212, 175, 55, 0.15));
+            border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
