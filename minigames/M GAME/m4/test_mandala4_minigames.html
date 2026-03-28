@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandala 4 Mini-Games Test</title>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Game Styles -->
+    <link rel="stylesheet" href="mandala4_minigames.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            font-family: 'Inter', sans-serif;
+            color: #ECE5D8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: #D3BC8E;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: rgba(236, 229, 216, 0.7);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .game-card {
+            background: linear-gradient(135deg, rgba(25, 25, 40, 0.9), rgba(15, 12, 30, 0.95));
+            border: 2px solid rgba(211, 188, 142, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .game-card:hover {
+            border-color: #D3BC8E;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .game-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: #D3BC8E;
+            margin-bottom: 10px;
+        }
+
+        .game-card .hymn-ref {
+            font-size: 0.85rem;
+            color: rgba(211, 188, 142, 0.7);
+            margin-bottom: 12px;
+        }
+
+        .game-card p {
+            font-size: 0.95rem;
+            color: rgba(236, 229, 216, 0.8);
+            line-height: 1.5;
+        }
+
+        .game-card .game-type {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 5px 12px;
+            background: rgba(211, 188, 142, 0.2);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: #D3BC8E;
+        }
+
+        .integration-note {
+            margin-top: 50px;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            border: 1px solid rgba(211, 188, 142, 0.2);
+            max-width: 800px;
+        }
+
+        .integration-note h4 {
+            font-family: 'Cinzel', serif;
+            color: #D3BC8E;
+            margin-bottom: 15px;
+        }
+
+        .integration-note code {
+            display: block;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+            color: #98c379;
+            white-space: pre-wrap;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🔥 Mandala 4 Mini-Games</h1>
+    <p class="subtitle">Vāmadeva Gautama's Hymns to Agni</p>
+
+    <div class="game-grid">
+        <div class="game-card" onclick="Mandala4Games.threeBirths.start()">
+            <h3>🔥 Agni's Three Births</h3>
+            <div class="hymn-ref">Hymn 4.1:7</div>
+            <p>Remember the sequence of sacred flames appearing in Earth, Atmosphere, and Heaven.</p>
+            <span class="game-type">Memory Sequence</span>
+        </div>
+
+        <div class="game-card" onclick="Mandala4Games.dawnLiberation.start()">
+            <h3>🌅 Dawn's Liberation</h3>
+            <div class="hymn-ref">Hymn 4.1:13-17</div>
+            <p>Click to extend Agni's light and free the sacred cows hidden in the mountain cave.</p>
+            <span class="game-type">Light Puzzle</span>
+        </div>
+
+        <div class="game-card" onclick="Mandala4Games.rakshasaSlayer.start()">
+            <h3>⚔️ Rakshasa Slayer</h3>
+            <div class="hymn-ref">Hymn 4.4</div>
+            <p>Strike the approaching demons with Agni's flames before they reach the sacred fire!</p>
+            <span class="game-type">Action / Reflex</span>
+        </div>
+
+        <div class="game-card" onclick="Mandala4Games.sacredOffering.start()">
+            <h3>🪔 Sacred Offering</h3>
+            <div class="hymn-ref">Hymn 4.2:6-8</div>
+            <p>Time your offering perfectly to feed the sacred fire and make it blaze bright.</p>
+            <span class="game-type">Timing</span>
+        </div>
+
+        <div class="game-card" onclick="Mandala4Games.vaisvanara.start()">
+            <h3>📜 Vaiśvānara's Name</h3>
+            <div class="hymn-ref">Hymn 4.5</div>
+            <p>Assemble the sacred syllables to spell Agni's holy epithet "Vaiśvānara."</p>
+            <span class="game-type">Word Puzzle</span>
+        </div>
+    </div>
+
+    <div class="integration-note">
+        <h4>📋 Integration Guide</h4>
+        <p>Add these to your game's HTML:</p>
+        <code>&lt;link rel="stylesheet" href="mandala4_minigames.css"&gt;
+&lt;script src="mandala4_minigames.js"&gt;&lt;/script&gt;
+
+// Then call from your dialogue:
+Mandala4Games.threeBirths.start();
+Mandala4Games.dawnLiberation.start();
+Mandala4Games.rakshasaSlayer.start();
+Mandala4Games.sacredOffering.start();
+Mandala4Games.vaisvanara.start();</code>
+    </div>
+
+    <!-- Mock game functions for testing -->
+    <script>
+        // Mock state object
+        const state = {
+            mandala4_threeBirths: false,
+            mandala4_dawnLiberation: false,
+            mandala4_rakshasaSlayer: false,
+            mandala4_sacredOffering: false,
+            mandala4_vaisvanara: false
+        };
+
+        // Mock sound function
+        function playSound(name) {
+            console.log('🔊 Playing sound:', name);
+        }
+    </script>
+
+    <!-- Mini-Games Script -->
+    <script src="mandala4_minigames.js"></script>
+</body>
+
+</html>
