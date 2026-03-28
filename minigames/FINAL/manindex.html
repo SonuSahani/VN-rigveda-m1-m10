@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mandala Mini-Games | Elemental Trials</title>
+    <link rel="stylesheet" href="mandala_minigames_merged.css">
+    <style>
+        /* Additional responsive scaling for 16:9 */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        #app-container {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        }
+        
+        #game-stage {
+            position: relative;
+            width: 100vw;
+            height: 56.25vw; /* 16:9 ratio */
+            max-height: 100vh;
+            max-width: 177.78vh; /* 16:9 ratio */
+            background: linear-gradient(180deg, #0a081c 0%, #25204a 50%, #4a4575 100%);
+            overflow: hidden;
+            box-shadow: 0 0 100px rgba(0, 0, 0, 0.8);
+        }
+        
+        @media (max-aspect-ratio: 16/9) {
+            #game-stage {
+                width: 100vw;
+                height: 56.25vw;
+            }
+        }
+        
+        @media (min-aspect-ratio: 16/9) {
+            #game-stage {
+                width: 177.78vh;
+                height: 100vh;
+            }
+        }
+        
+        /* Main Menu Styles */
+        .main-menu {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 3vh 2vw;
+            overflow-y: auto;
+        }
+        
+        .menu-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            color: #D3BC8E;
+            text-shadow: 0 0 20px rgba(211, 188, 142, 0.5);
+            margin-bottom: 1vh;
+            text-align: center;
+        }
+        
+        .menu-subtitle {
+            color: rgba(236, 229, 216, 0.7);
+            font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+            margin-bottom: 3vh;
+            text-align: center;
+        }
+        
+        .mandala-section {
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 2vh;
+        }
+        
+        .mandala-title {
+            font-family: 'Cinzel', serif;
+            color: #D3BC8E;
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            margin-bottom: 1.5vh;
+            padding-bottom: 0.5vh;
+            border-bottom: 2px solid rgba(211, 188, 142, 0.2);
+        }
+        
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1.5vh;
+        }
+        
+        @media (min-width: 768px) {
+            .game-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+        
+        .game-card {
+            background: linear-gradient(135deg, rgba(30, 32, 50, 0.9), rgba(40, 42, 60, 0.95));
+            border: 2px solid rgba(211, 188, 142, 0.2);
+            border-radius: 12px;
+            padding: 2vh 1vw;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: #D3BC8E;
+            box-shadow: 0 10px 30px rgba(211, 188, 142, 0.2);
+        }
+        
+        .game-icon {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1vh;
+        }
+        
+        .game-name {
+            font-family: 'Cinzel', serif;
+            color: #D3BC8E;
+            font-size: clamp(0.7rem, 1.2vw, 0.9rem);
+            margin-bottom: 0.5vh;
+        }
+        
+        .game-desc {
+            color: rgba(236, 229, 216, 0.6);
+            font-size: clamp(0.6rem, 1vw, 0.75rem);
+        }
+        
+        .game-tags {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+            margin-top: 0.5vh;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            font-size: clamp(0.5rem, 0.8vw, 0.65rem);
+            padding: 2px 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: rgba(236, 229, 216, 0.7);
+        }
+        
+        /* Decorative elements */
+        .mandala-decoration {
+            position: absolute;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        
+        .mandala-decoration.top-left {
+            top: 2%;
+            left: 2%;
+            font-size: clamp(3rem, 8vw, 6rem);
+        }
+        
+        .mandala-decoration.bottom-right {
+            bottom: 2%;
+            right: 2%;
+            font-size: clamp(3rem, 8vw, 6rem);
+        }
+        
+        /* Loading screen */
+        #loading-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.5s;
+        }
+        
+        #loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(211, 188, 142, 0.2);
+            border-top-color: #D3BC8E;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            margin-top: 20px;
+            color: #D3BC8E;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading Elemental Trials...</div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app-container">
+        <div id="game-stage">
+            <!-- Decorative Elements -->
+            <div class="mandala-decoration top-left">☸️</div>
+            <div class="mandala-decoration bottom-right">🕉️</div>
+            
+            <!-- Main Menu -->
+            <div class="main-menu" id="mainMenu">
+                <h1 class="menu-title">✨ Mandala Elemental Trials</h1>
+                <p class="menu-subtitle">Choose your challenge — Master the elements, prove your worth</p>
+                
+                <!-- Mandala 1 Section -->
+                <div class="mandala-section">
+                    <div class="mandala-title">📖 Mandala I — Madhuchchhandas (Hymns of Invocation)</div>
+                    <div class="game-grid">
+                        <div class="game-card" onclick="Mandala1Games.agniFlame.start()">
+                            <div class="game-icon">🔥</div>
+                            <div class="game-name">Agni's Eternal Flame</div>
+                            <div class="game-desc">Rhythm-based chant trial</div>
+                            <div class="game-tags">
+                                <span class="tag">Rhythm</span>
+                                <span class="tag">Reflex</span>
+                            </div>
+                        </div>
+                        <div class="game-card" onclick="Mandala1Games.indraStrike.start()">
+                            <div class="game-icon">⚡</div>
+                            <div class="game-name">Indra's Vajra Strike</div>
+                            <div class="game-desc">Bullet-hell thunder combat</div>
+                            <div class="game-tags">
+                                <span class="tag">Action</span>
+                                <span class="tag">Shooter</span>
+                            </div>
+                        </div>
+                        <div class="game-card" onclick="Mandala1Games.somaPress.start()">
+                            <div class="game-icon">🏺</div>
+                            <div class="game-name">Soma Press Dominion</div>
+                            <div class="game-desc">Timing puzzle ritual</div>
+                            <div class="game-tags">
+                                <span class="tag">Timing</span>
+                                <span class="tag">Puzzle</span>
+                            </div>
+                        </div>
+                        <div class="game-card" onclick="Mandala1Games.ashvinRace.start()">
+                            <div class="game-icon">🐎</div>
+                            <div class="game-name">Ashvins' Divine Rally</div>
+                            <div class="game-desc">High-octane chariot racing</div>
+                            <div class="game-tags">
+                                <span class="tag">Racing</span>
+                                <span class="tag">Dodging</span>
+                            </div>
+                        </div>
+                        <div class="game-card" onclick="Mandala1Games.sarasvatiBlossom.start()">
+                            <div class="game-icon">🌊</div>
+                            <div class="game-name">Sarasvati's Blossom</div>
+                            <div class="game-desc">Flow-matching mandala</div>
+                            <div class="game-tags">
+                                <span class="tag">Match-3</span>
+                                <span class="tag">Puzzle</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mandala 2 Section -->
+                <div class="mandala-section">
+                    <div class="mandala-title">📖 Mandala II — Gṛtsamada (Ritual Flames)</div>
+                    <div class="game-grid">
+                        <div class="game-card" onclick="Mandala2Games.fireForge.start()">
+                            <div class="game-icon">🔥</div>
+                            <div class="game-name">Gṛtsamada Fire Forge</div>
+                            <div class="game-desc">Strike molten runes</div>
+                            <div class="game-tags">
+                                <span class="tag">Timing</span>
+                                <span class="tag">Rhythm</span>
+                            </div>
+                        </div>
+                        <div class="game-card" onclick="Mandala2Games.ritualThunder.start()">
+                            <div class="game-icon">⚡</div>
+                            <div class="game-name">Indra's Ritual Thunder</div>
+                            <div class="game-desc">Arena survival combat</div>
+                            <div class="game-tags">
+                                <span class="tag">Arena</span>
+                                <span class="tag">Shooter</span>
+                            </div>
+                        </div>
+                        <div class="game-card" onclick="Mandala2Games.pillarAscent.start()">
+                            <div class="game-icon">🧱</div>
+                            <div class="game-name">Yajna Pillar Ascent</div>
+                            <div class="game-desc">Vertical platformer climb</div>
+                            <div class="game-tags">
+                                <span class="tag">Platformer</span>
+                                <span class="tag">Jump</span>
+                            </div>
+                        </div>
+                        <div class="game-card" onclick="Mandala2Games.steedSprint.start()">
+                            <div class="game-icon">🐎</div>
+                            <div class="game-name">Bay Steed Sprint</div>
+                            <div class="game-desc">Endless runner dash</div>
+                            <div class="game-tags">
+                                <span class="tag">Runner</span>
+                                <span class="tag">Jump</span>
+                            </div>
+                        </div>
+                        <div class="game-card" onclick="Mandala2Games.wealthCascade.start()">
+                            <div class="game-icon">💰</div>
+                            <div class="game-name">Agni's Wealth Cascade</div>
+                            <div class="game-desc">Match treasures for opulence</div>
+                            <div class="game-tags">
+                                <span class="tag">Match-3</span>
+                                <span class="tag">Casual</span>
+                            </div>
+                        </div>
+                        <div class="game-card" onclick="MandalaExtraGames.fireKindling.start()">
+                            <div class="game-icon">🔥</div>
+                            <div class="game-name">Fire Kindling Ritual</div>
+                            <div class="game-desc">Tap the beat to kindle the sacred fire</div>
+                            <div class="game-tags">
+                                <span class="tag">Rhythm</span>
+                                <span class="tag">Casual</span>
+                            </div>
+                        </div>
+                        <div class="game-card" onclick="MandalaExtraGames.gayatri.start()">
+                            <div class="game-icon">🕉️</div>
+                            <div class="game-name">Gayatri Mantra</div>
+                            <div class="game-desc">Repeat the chanting sequence</div>
+                            <div class="game-tags">
+                                <span class="tag">Memory</span>
+                                <span class="tag">Puzzle</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Instructions Footer -->
+                <div style="margin-top: 2vh; text-align: center; color: rgba(236, 229, 216, 0.5); font-size: 0.8rem;">
+                    <p>Press SPACE or Click to interact • Arrow Keys / WASD for movement</p>
+                    <p style="margin-top: 5px;">All games support keyboard and mouse controls</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="mandala_minigames_merged.js"></script>
+    <script>
+        // Hide loading screen when ready
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading-screen').classList.add('hidden');
+            }, 500);
+        });
+        
+        // Handle escape key to return to menu
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const overlay = document.getElementById('vn-game-layer');
+                if (overlay) {
+                    MandalaHUD.close();
+                }
+            }
+        });
+        
+        // Prevent context menu on right click for better game experience
+        document.addEventListener('contextmenu', (e) => e.preventDefault());
+        
+        console.log('🎮 Mandala Mini-Games Ready');
+        console.log('📋 Controls:');
+        console.log('  - Click game cards to start');
+        console.log('  - SPACE or Click for rhythm games');
+        console.log('  - WASD/Arrows for movement');
+        console.log('  - ESC to close game');
+    </script>
+</body>
+</html>
