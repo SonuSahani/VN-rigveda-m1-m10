@@ -1,0 +1,146 @@
+﻿/*
+This file: CSS for the world-map scene. What this code styles: This CSS file styles the World Map scene. It controls the map title, tooltip, legend, back button, and the Vedic map screen look. When to use it: Use this stylesheet whenever the matching scene JS or markup is mounted in the game. Use with: The matching world-map.asset.js file and the manifest markup from FINAL/final_assets.js. Quick load example: FinalAssetsHub.mount('world-map', target)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Noto+Serif+Devanagari:wght@400&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #0a0a12;
+            min-height: 100vh;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .location-tooltip {
+            position: fixed;
+            background: rgba(10, 10, 20, 0.95);
+            border: 1px solid var(--gold);
+            padding: 15px 20px;
+            border-radius: 10px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 100;
+            max-width: 250px;
+        }
+
+        .location-tooltip.visible {
+            opacity: 1;
+        }
+
+        .tooltip-name {
+            color: var(--gold);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .tooltip-sanskrit {
+            font-family: 'Noto Serif Devanagari', serif;
+            color: rgba(212, 175, 55, 0.7);
+            font-size: 14px;
+        }
+
+        .tooltip-desc {
+            font-size: 12px;
+            color: rgba(236, 229, 216, 0.7);
+            margin-top: 10px;
+        }
+
+        .tooltip-status {
+            font-size: 11px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .tooltip-status.unlocked {
+            color: #6f6;
+        }
+
+        .tooltip-status.locked {
+            color: #f66;
+        }
+
+        .map-title {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            z-index: 50;
+            letter-spacing: 0.2em;
+        }
+
+        .legend {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(10, 10, 20, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 15px 20px;
+            border-radius: 10px;
+            z-index: 50;
+            font-size: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.available {
+            background: var(--gold);
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        .legend-dot.completed {
+            background: #6f6;
+            box-shadow: 0 0 10px #6f6;
+        }
+
+        .legend-dot.locked {
+            background: #666;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            z-index: 50;
+        }
+
