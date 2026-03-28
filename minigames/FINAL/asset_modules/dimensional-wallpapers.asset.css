@@ -1,0 +1,74 @@
+﻿/*
+This file: CSS for the dimensional-wallpapers scene. What this code styles: This CSS file styles the Dimensional Wallpapers scene. It handles the canvas view and the dimension selector panel shown over the wallpaper. When to use it: Use this stylesheet whenever the matching scene JS or markup is mounted in the game. Use with: The matching dimensional-wallpapers.asset.js file and the manifest markup from FINAL/final_assets.js. Quick load example: FinalAssetsHub.mount('dimensional-wallpapers', target)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: #000;
+            overflow: hidden;
+        }
+
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(10, 5, 20, 0.9);
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(150, 100, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .panel h3 {
+            color: #a080ff;
+            font-size: 10px;
+            margin-bottom: 12px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(150, 100, 255, 0.15), rgba(100, 50, 200, 0.05));
+            border: 1px solid rgba(150, 100, 255, 0.25);
+            color: #c0b0ff;
+            padding: 7px 12px;
+            margin-bottom: 4px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 9px;
+            text-align: left;
+            transition: all 0.3s;
+            letter-spacing: 0.05em;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, rgba(150, 100, 255, 0.3), rgba(100, 50, 200, 0.15));
+            border-color: rgba(150, 100, 255, 0.6);
+        }
+
+        .btn.active {
+            background: linear-gradient(135deg, rgba(150, 100, 255, 0.4), rgba(100, 50, 200, 0.2));
+            border-color: #a080ff;
+            box-shadow: 0 0 20px rgba(150, 100, 255, 0.3);
+        }
+
