@@ -1,0 +1,353 @@
+﻿/*
+This file: CSS for the divine-bg scene. What this code styles: This CSS file styles the Divine Background scene. It controls the 3D container, loading screen, control panel, info panel, dialogue overlay, and divine visual shell. When to use it: Use this stylesheet whenever the matching scene JS or markup is mounted in the game. Use with: The matching divine-bg.asset.js file and the manifest markup from FINAL/final_assets.js. Quick load example: FinalAssetsHub.mount('divine-bg', target)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BA;
+            --gold-dark: #8B7355;
+            --divine-orange: #FF8C42;
+            --divine-pink: #FFB6C1;
+            --celestial-blue: #87CEEB;
+            --heaven-white: #FFF8E7;
+            --text: #ECE5D8;
+            --sprite-total: 75vh;
+            --sprite-hidden-below: 0px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #0a0a15;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        /* ========================================
+           CANVAS CONTAINER
+           ======================================== */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            transition: filter 0.8s ease;
+        }
+
+        #canvas-container.blurred {
+            filter: blur(8px) brightness(0.6);
+        }
+
+        /* ========================================
+           BLUR OVERLAY (Genshin style)
+           ======================================== */
+        .blur-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 45;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(ellipse at center bottom,
+                    rgba(212, 175, 55, 0.15) 0%,
+                    rgba(10, 10, 21, 0.7) 60%,
+                    rgba(10, 10, 21, 0.9) 100%);
+            transition: opacity 0.8s ease;
+        }
+
+        .blur-overlay.active {
+            opacity: 1;
+        }
+
+        /* ========================================
+           DIVINE LIGHT RAYS (CSS overlay)
+           ======================================== */
+        .divine-rays {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            background:
+                linear-gradient(180deg,
+                    rgba(255, 248, 231, 0.3) 0%,
+                    transparent 30%),
+                repeating-conic-gradient(from 0deg at 50% 0%,
+                    rgba(255, 215, 0, 0.03) 0deg 3deg,
+                    transparent 3deg 12deg);
+            animation: raysPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes raysPulse {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* ========================================
+           CHARACTER SPRITES - Same as original game
+           ======================================== */
+        .sprite {
+            position: absolute;
+            bottom: calc(0px - var(--sprite-hidden-below));
+            z-index: 50;
+            transition: all 0.6s ease;
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            filter: brightness(0.7);
+            height: var(--sprite-total);
+            width: auto;
+        }
+
+        .sprite.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sprite.player {
+            left: 28px;
+        }
+
+        .sprite.apsara {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .sprite.gandharva {
+            right: 28px;
+        }
+
+        /* Breathing animation */
+        @keyframes breathing {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-5px) scale(1.02);
+            }
+
+            100% {
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes breathingCentered {
+            0% {
+                transform: translateX(-50%) translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-5px) scale(1.02);
+            }
+
+            100% {
+                transform: translateX(-50%) translateY(0) scale(1);
+            }
+        }
+
+        .sprite.breathing {
+            animation: breathing 4s ease-in-out infinite;
+        }
+
+        .sprite.apsara.breathing {
+            animation: breathingCentered 4s ease-in-out infinite;
+        }
+
+        /* Speaking highlight */
+        .sprite.speaking {
+            filter: brightness(1);
+        }
+
+        .sprite.non-speaking {
+            filter: brightness(0.5);
+        }
+
+        /* ========================================
+           CONTROL PANEL
+           ======================================== */
+        .control-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .control-btn {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(139, 115, 85, 0.3));
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .control-btn:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.5), rgba(139, 115, 85, 0.5));
+            transform: translateX(-5px);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ========================================
+           INFO PANEL
+           ======================================== */
+        .info-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(10, 10, 21, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 15px 20px;
+            backdrop-filter: blur(10px);
+            font-size: 12px;
+            color: rgba(236, 229, 216, 0.7);
+        }
+
+        .info-label {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        /* ========================================
+           DIALOGUE SYSTEM
+           ======================================== */
+        .dialogue-overlay {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 60;
+            padding: 20px;
+            pointer-events: auto;
+        }
+
+        .dialogue-box {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(135deg,
+                    rgba(25, 25, 40, 0.95),
+                    rgba(15, 12, 30, 0.98));
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            border-radius: 20px;
+            padding: 25px 30px;
+            backdrop-filter: blur(16px);
+            box-shadow:
+                0 -10px 40px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .speaker-name {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            color: var(--gold);
+            margin-bottom: 12px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .dialogue-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text);
+            min-height: 60px;
+        }
+
+        .dialogue-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .dialogue-btn {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(139, 115, 85, 0.2));
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: var(--gold-light);
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .dialogue-btn:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.4), rgba(139, 115, 85, 0.4));
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ========================================
+           LOADING SCREEN
+           ======================================== */
+        #loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, #1a1520 0%, #0a0a15 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 1s;
+        }
+
+        #loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(212, 175, 55, 0.2);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            margin-top: 20px;
+            color: var(--gold);
+            font-size: 14px;
+            letter-spacing: 0.2em;
+        }
+
