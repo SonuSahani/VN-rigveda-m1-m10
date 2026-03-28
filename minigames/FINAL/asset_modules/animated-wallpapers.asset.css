@@ -1,0 +1,74 @@
+﻿/*
+This file: CSS for the animated-wallpapers scene. What this code styles: This CSS file styles the Animated Wallpapers scene. It handles the wallpaper control panel, buttons, and the full-screen wallpaper presentation. When to use it: Use this stylesheet whenever the matching scene JS or markup is mounted in the game. Use with: The matching animated-wallpapers.asset.js file and the manifest markup from FINAL/final_assets.js. Quick load example: FinalAssetsHub.mount('animated-wallpapers', target)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #000;
+            overflow: hidden;
+        }
+
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .controls {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--gold);
+        }
+
+        .controls h3 {
+            color: var(--gold);
+            font-size: 11px;
+            margin-bottom: 10px;
+            letter-spacing: 0.1em;
+        }
+
+        .wp-btn {
+            display: block;
+            width: 100%;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--text);
+            padding: 6px 10px;
+            margin-bottom: 4px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 10px;
+            text-align: left;
+            transition: all 0.2s;
+        }
+
+        .wp-btn:hover {
+            background: rgba(212, 175, 55, 0.3);
+        }
+
+        .wp-btn.active {
+            background: rgba(212, 175, 55, 0.4);
+            border-color: var(--gold);
+        }
+
