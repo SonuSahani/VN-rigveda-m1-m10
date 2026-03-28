@@ -1,0 +1,657 @@
+/* ==========================================
+   MANDALA MINI-GAMES: TRUE FIXED HUD
+   - Zero-scroll guarantee
+   - Fixed resolution interaction layer
+   - Scales to fit screen (like a real game canvas)
+   ========================================== */
+
+/* The dark overlay behind the game */
+#vn-game-layer {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 8, 16, 0.85);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+}
+
+/* The fixed-resolution game container (HUD) 
+   We design for a base resolution of 960x600.
+   JS will scale this entire element to fit the window.
+*/
+.vn-game-hud {
+    position: relative;
+    width: 960px;
+    height: 600px;
+    background: linear-gradient(135deg, rgba(20, 22, 35, 0.95), rgba(10, 8, 20, 0.98));
+    border: 2px solid rgba(211, 188, 142, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* ABSOLUTELY NO SCROLL */
+    font-family: 'Inter', sans-serif;
+    color: #ECE5D8;
+    transform-origin: center center;
+}
+
+/* --- HEADER SECTION --- */
+.hud-header {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid rgba(211, 188, 142, 0.15);
+    background: rgba(255, 215, 0, 0.02);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.hud-title {
+    font-size: 1.8rem;
+    font-family: 'Cinzel', serif;
+    color: #D3BC8E;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    letter-spacing: 0.05em;
+}
+
+.hud-close {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: 1px solid rgba(255, 100, 100, 0.3);
+    color: #ff8888;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.hud-close:hover {
+    background: rgba(255, 50, 50, 0.2);
+    border-color: #ff5555;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* --- CONTENT AREA (Grid) --- */
+/* We use a fixed grid layout for the game area */
+.hud-content {
+    flex: 1;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    /* Instruction, Game, Controls */
+    padding: 20px 40px;
+    gap: 10px;
+}
+
+.hud-instruction {
+    text-align: center;
+    color: rgba(236, 229, 216, 0.7);
+    font-size: 1.1rem;
+    height: 30px;
+}
+
+.hud-game-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.hud-controls {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* --- COMMON GAME ELEMENTS --- */
+
+/* Buttons */
+.vn-btn {
+    background: linear-gradient(180deg, rgba(244, 215, 157, 0.95) 0%, rgba(227, 186, 113, 0.95) 100%);
+    border: 1px solid rgba(255, 240, 200, 0.6);
+    color: #2a1a08;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4), inset 0 2px 5px rgba(255, 255, 255, 0.4);
+    padding: 16px 40px;
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s cubic-bezier(0.2, 0, 0, 1);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.4);
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+    min-height: 56px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vn-btn:hover {
+    filter: brightness(1.2) contrast(1.1);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(227, 186, 113, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.6);
+}
+
+.vn-btn:active {
+    transform: translateY(2px) scale(0.96);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5), inset 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.vn-btn-secondary {
+    background: rgba(30, 30, 45, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: rgba(236, 229, 216, 0.9);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 12px 30px;
+    border-radius: 10px;
+    transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 1px;
+}
+
+.vn-btn-secondary:hover {
+    background: rgba(50, 50, 70, 0.9);
+    border-color: rgba(255, 215, 0, 0.5);
+    transform: translateY(-2px);
+    color: #fff;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 215, 0, 0.2);
+}
+
+.vn-btn-secondary:active {
+    transform: translateY(2px) scale(0.96);
+    background: rgba(20, 20, 30, 0.95);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+/* FIRE GAME SPECIFIC */
+.fire-circle-base {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 4px solid rgba(211, 188, 142, 0.2);
+    background: radial-gradient(circle, rgba(50, 20, 10, 0.5), transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fire-flame-core {
+    width: 100px;
+    height: 100px;
+    background: orange;
+    border-radius: 50% 50% 20% 20%;
+    filter: blur(20px);
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.2s;
+}
+
+/* GAYATRI SPECIFIC */
+.word-slots {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    min-height: 50px;
+}
+
+.word-slot {
+    width: 80px;
+    height: 50px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    color: #ffd700;
+    font-size: 1.2rem;
+}
+
+.word-bank {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 800px;
+}
+
+.word-chip {
+    background: rgba(30, 35, 50, 0.9);
+    border: 1px solid rgba(100, 120, 160, 0.5);
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    transition: all 0.2s;
+}
+
+.word-chip:hover {
+    border-color: #ffd700;
+    background: rgba(40, 45, 60, 1);
+}
+
+/* SOMA SPECIFIC */
+.stones-container {
+    display: flex;
+    gap: 40px;
+}
+
+.soma-stone {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(to bottom right, #4a4a5a, #2a2a3a);
+    border-radius: 20px;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    transition: transform 0.1s;
+}
+
+.soma-stone:active,
+.soma-stone.active {
+    transform: scale(0.9);
+    background: #6a6a7a;
+}
+
+/* ==========================================
+   MINIGAME OVERLAY (mandala1_2 games)
+   ========================================== */
+.minigame-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 8, 16, 0.92);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    overflow: hidden;
+    animation: fadeInOverlay 0.3s ease-out;
+}
+
+@keyframes fadeInOverlay {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.minigame-panel {
+    width: 95vw;
+    max-width: 1400px;
+    height: 85vh;
+    max-height: 900px;
+    background: linear-gradient(135deg, rgba(15, 18, 30, 0.92), rgba(5, 5, 12, 0.96));
+    border: 2px solid rgba(220, 195, 140, 0.4);
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(255, 215, 0, 0.15) inset,
+        0 0 50px rgba(211, 188, 142, 0.1);
+    padding: 40px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', sans-serif;
+    color: #ECE5D8;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+/* ==========================================
+   GLOBAL GAME UI RULES
+   ========================================== */
+
+/* Prevent text selection everywhere in games */
+#vn-game-layer,
+.minigame-overlay,
+.vn-game-hud,
+.minigame-panel {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Common button styles for both game systems */
+.btn,
+.btn-primary {
+    background: linear-gradient(180deg, rgba(244, 215, 157, 0.95) 0%, rgba(227, 186, 113, 0.95) 100%);
+    border: 1px solid rgba(255, 240, 200, 0.6);
+    color: #2a1a08;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4), inset 0 2px 5px rgba(255, 255, 255, 0.4);
+    padding: 16px 40px;
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s cubic-bezier(0.2, 0, 0, 1);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.4);
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+    min-height: 56px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn:hover,
+.btn-primary:hover {
+    filter: brightness(1.2) contrast(1.1);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(227, 186, 113, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.6);
+}
+
+.btn:active,
+.btn-primary:active {
+    transform: translateY(2px) scale(0.96);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5), inset 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.skip-btn {
+    background: rgba(30, 30, 45, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: rgba(236, 229, 216, 0.9);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 12px 30px;
+    border-radius: 10px;
+    transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 1px;
+}
+
+.skip-btn:hover {
+    background: rgba(50, 50, 70, 0.9);
+    border-color: rgba(255, 215, 0, 0.5);
+    transform: translateY(-2px);
+    color: #fff;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 215, 0, 0.2);
+}
+
+.skip-btn:active {
+    transform: translateY(2px) scale(0.96);
+    background: rgba(20, 20, 30, 0.95);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================
+   RESULT SCREEN (Victory/Fail)
+   ========================================== */
+.game-result-screen {
+    text-align: center;
+    padding: 30px 20px;
+    animation: resultAppear 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes resultAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.result-icon {
+    font-size: 4rem;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
+    animation: resultPulse 2s infinite;
+}
+
+@keyframes resultPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
+    }
+
+    50% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.6));
+    }
+}
+
+.result-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    color: #f4d79d;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 15px rgba(244, 215, 157, 0.3);
+}
+
+.result-grade {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: #ffd700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 12px;
+}
+
+.result-desc {
+    color: #D3BC8E;
+    font-size: 1rem;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.result-verse {
+    color: #ffd700;
+    font-style: italic;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    opacity: 0.85;
+}
+
+.result-reward {
+    color: #88ff88;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(136, 255, 136, 0.3);
+}
+
+.result-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Fail screen variant */
+.game-result-screen.fail .result-icon {
+    filter: grayscale(0.7) drop-shadow(0 0 10px rgba(255, 80, 80, 0.3));
+    animation: none;
+}
+
+.game-result-screen.fail .result-title {
+    color: #ff8888;
+    text-shadow: 0 2px 10px rgba(255, 80, 80, 0.2);
+}
+
+/* ==========================================
+   MEMORY CARD STYLES (Celestial Veil)
+   ========================================== */
+.star-card.face-down {
+    background: linear-gradient(135deg, #2a2a3a, #1a1a2e) !important;
+    border: 2px solid rgba(100, 120, 180, 0.3) !important;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.star-card.face-down:hover {
+    border-color: rgba(255, 215, 0, 0.5) !important;
+    background: linear-gradient(135deg, #3a3a4a, #2a2a3e) !important;
+}
+
+.star-card.revealed {
+    background: linear-gradient(135deg, #3a3550, #2a2a40) !important;
+    border-color: rgba(255, 215, 0, 0.4) !important;
+    animation: cardReveal 0.3s ease-out;
+}
+
+@keyframes cardReveal {
+    from {
+        transform: scale(0.8) rotateY(90deg);
+    }
+
+    to {
+        transform: scale(1) rotateY(0deg);
+    }
+}
+
+.star-card.matched {
+    background: linear-gradient(135deg, rgba(80, 180, 80, 0.3), rgba(40, 100, 40, 0.3)) !important;
+    border-color: rgba(80, 180, 80, 0.5) !important;
+    transform: scale(0.95);
+    opacity: 0.7;
+}
+
+/* ==========================================
+   FEEDBACK / HIT GRADING
+   ========================================== */
+.feedback-text {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.feedback-text.perfect {
+    color: #ffd700;
+}
+
+.feedback-text.great {
+    color: #88ccff;
+}
+
+.feedback-text.good {
+    color: #88ff88;
+}
+
+.feedback-text.miss {
+    color: #ff6666;
+}
+
+/* River feedback (mandala1_2) */
+.river-feedback {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    min-height: 30px;
+    transition: opacity 0.3s;
+}
+
+/* ==========================================
+   FAIL SCREEN (inline for genshin games)
+   ========================================== */
+.fail-text {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: #ff6666;
+    text-align: center;
+    margin: 20px 0;
+    text-shadow: 0 2px 10px rgba(255, 80, 80, 0.3);
+}
+
+.victory-icon {
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+}
+
+.victory-text {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    color: #f4d79d;
+    text-align: center;
+    text-shadow: 0 2px 15px rgba(244, 215, 157, 0.3);
+}
+
+.verse-quote {
+    font-style: italic;
+    color: rgba(255, 215, 0, 0.7);
+    text-align: center;
+    margin-top: 8px;
+    font-size: 0.95rem;
+}
+
+.final-score {
+    text-align: center;
+    color: #88ff88;
+    font-size: 1.1rem;
+    margin-top: 8px;
+}
