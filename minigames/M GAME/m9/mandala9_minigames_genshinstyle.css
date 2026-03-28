@@ -1,0 +1,313 @@
+/**
+ * Mandala 9 Genshin-Style Mini-Games CSS
+ * Theme: Soma Pavamana's Pure Ecstasy
+ */
+
+/* ===== HUD OVERRIDES ===== */
+.vn-game-hud.soma-stream-theme {
+    background: linear-gradient(135deg, #fbc02d 0%, #3e2723 100%);
+    border: 2px solid #fff176;
+    box-shadow: 0 0 50px rgba(255, 241, 118, 0.3);
+}
+
+.vn-game-hud.press-theme {
+    background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+    border: 2px solid #a5d6a7;
+}
+
+.vn-game-hud.infusion-theme {
+    background: linear-gradient(135deg, #4a148c 0%, #000 100%);
+    border: 2px solid #e040fb;
+    box-shadow: inset 0 0 50px #4a148c;
+}
+
+.vn-game-hud.rapids-theme {
+    background: linear-gradient(135deg, #0288d1 0%, #01579b 100%);
+    border: 2px solid #4fc3f7;
+}
+
+.vn-game-hud.offering-theme {
+    background: linear-gradient(135deg, #d84315 0%, #bf360c 100%);
+    border: 2px solid #ff5722;
+    box-shadow: 0 0 60px rgba(255, 87, 34, 0.5);
+}
+
+/* ===== SHARED ===== */
+.no-padding {
+    padding: 0 !important;
+}
+
+/* ===== GAME 1: PAVAMANA STREAM ===== */
+.stream-grid {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 30px;
+}
+
+.stream-tile {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    color: #fb8c00;
+}
+
+.stream-tile.flowing {
+    color: #fff176;
+    text-shadow: 0 0 10px #fbc02d;
+    background: rgba(251, 192, 45, 0.2);
+    border-color: #fbc02d;
+}
+
+/* ===== GAME 2: FRENZY PRESS ===== */
+.press-machine {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.stone-press {
+    font-size: 4rem;
+    transition: transform 0.05s;
+    z-index: 2;
+}
+
+.stone-press.anim {
+    transform: translateY(20px);
+}
+
+.stalk-pile {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.juice-vat {
+    width: 150px;
+    height: 20px;
+    background: #333;
+    margin: 10px auto;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #fff;
+}
+
+.juice-fill {
+    width: 0%;
+    height: 100%;
+    background: #76ff03;
+    transition: width 0.1s;
+}
+
+.soma-splash {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #76ff03;
+    box-shadow: 0 0 10px #76ff03;
+    animation: splashOut 0.5s ease-out;
+}
+
+@keyframes splashOut {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(3) translate(20px, -20px);
+        opacity: 0;
+    }
+}
+
+.press-score {
+    font-size: 2rem;
+    font-family: 'Cinzel', serif;
+    color: #76ff03;
+    margin-top: 10px;
+}
+
+/* ===== GAME 3: STRAIN INFUSION ===== */
+.flask-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.flask {
+    width: 100px;
+    height: 150px;
+    border-radius: 0 0 40px 40px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.target-swatch {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgb(255, 215, 0);
+    /* Gold */
+    border: 4px solid #fff;
+    box-shadow: 0 0 20px #ffd700;
+}
+
+.infusion-controls {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.chem-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #fff;
+}
+
+.chem-btn.red {
+    background: #d32f2f;
+}
+
+.chem-btn.green {
+    background: #388e3c;
+}
+
+.chem-btn.blue {
+    background: #1976d2;
+}
+
+.chem-btn:active {
+    transform: scale(0.95);
+}
+
+/* ===== GAME 4: PAVAMANA RAPIDS ===== */
+.river-run {
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(180deg, #0277bd 0%, #01579b 100%);
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+}
+
+.river-run::before {
+    /* Flow lines */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255, 255, 255, 0.1) 40px, rgba(255, 255, 255, 0.1) 42px);
+    animation: flowDown 1s linear infinite;
+}
+
+@keyframes flowDown {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 0 50px;
+    }
+}
+
+.raft {
+    position: absolute;
+    bottom: 20px;
+    font-size: 3rem;
+    transform: translateX(-50%);
+    transition: transform 0.1s;
+}
+
+.raft.shake {
+    animation: shake 0.2s;
+}
+
+.soma-drop {
+    position: absolute;
+    font-size: 2rem;
+    filter: drop-shadow(0 0 10px #fff);
+    z-index: 10;
+}
+
+.whirlpool {
+    position: absolute;
+    font-size: 3rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.rapids-score {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+/* ===== GAME 5: SOMA OFFERING ===== */
+.fire-altar {
+    width: 200px;
+    height: 200px;
+    margin: 20px auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.fire-core {
+    font-size: 4rem;
+    z-index: 2;
+    transition: transform 0.1s;
+}
+
+.charge-aura {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255, 87, 34, 0.5);
+    box-shadow: 0 0 30px #ff5722;
+    opacity: 0;
+    transition: transform 0.05s, opacity 0.05s;
+}
+
+.offering-msg {
+    font-size: 1.5rem;
+    font-family: 'Cinzel', serif;
+    color: #ffccbc;
+    margin-top: 10px;
+}
