@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rta's Whisper - Unlock Screens Test</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4D79D;
+            --gold-dark: #B8860B;
+            --bg-dark: #0a0812;
+            --bg-gradient: linear-gradient(180deg, #1a1028 0%, #0a0812 100%);
+            --text-light: #ECE5D8;
+            --accent-blue: #4a9eff;
+            --accent-orange: #ff8c42;
+            --accent-purple: #9b59b6;
+            --accent-green: #27ae60;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ========================================
+           CONTROL PANEL
+           ======================================== */
+        .control-panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .control-btn {
+            background: linear-gradient(180deg, #F4D79D 0%, #E3BA71 100%);
+            border: 2px solid var(--gold);
+            padding: 12px 24px;
+            border-radius: 50px;
+            color: #3B4255;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .control-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* ========================================
+           SVG ICON STYLES
+           ======================================== */
+        .icon {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            vertical-align: middle;
+        }
+
+        .icon-large {
+            width: 80px;
+            height: 80px;
+        }
+
+        .icon-xlarge {
+            width: 120px;
+            height: 120px;
+        }
+
+        /* ========================================
+           SHARED OVERLAY STYLES
+           ======================================== */
+        .unlock-overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .unlock-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .unlock-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(20, 15, 30, 0.95) 0%, rgba(5, 3, 10, 0.98) 100%);
+        }
+
+        /* Particle container */
+        .particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: float-up 4s ease-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0);
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(1);
+            }
+        }
+
+        /* ========================================
+           MANDALA UNLOCK SCREEN
+           ======================================== */
+        .mandala-unlock .unlock-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            animation: reveal-content 1.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes reveal-content {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .mandala-symbol {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 40px;
+            position: relative;
+            animation: mandala-spin 20s linear infinite;
+        }
+
+        @keyframes mandala-spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .mandala-ring {
+            position: absolute;
+            inset: 0;
+            border: 3px solid var(--gold);
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        .mandala-ring:nth-child(2) {
+            inset: 20px;
+            animation: pulse-ring 2s ease-in-out infinite;
+        }
+
+        .mandala-ring:nth-child(3) {
+            inset: 40px;
+            animation: pulse-ring 2s ease-in-out infinite 0.5s;
+        }
+
+        .mandala-ring:nth-child(4) {
+            inset: 60px;
+            border-color: var(--gold-light);
+            opacity: 1;
+        }
+
+        @keyframes pulse-ring {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+
+        .mandala-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+        }
+
+        .mandala-center svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--gold);
+            filter: drop-shadow(0 0 20px var(--gold));
+        }
+
+        .unlock-label {
+            font-size: 14px;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fade-in 0.5s ease-out 0.5s forwards;
+        }
+
+        @keyframes fade-in {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .unlock-title {
+            font-size: 64px;
+            font-weight: 700;
+            color: var(--text-light);
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: title-reveal 1s ease-out 0.8s forwards;
+        }
+
+        @keyframes title-reveal {
+            0% {
+                opacity: 0;
+                letter-spacing: 0.5em;
+                transform: scaleX(1.2);
+            }
+
+            100% {
+                opacity: 1;
+                letter-spacing: 0.1em;
+                transform: scaleX(1);
+            }
+        }
+
+        .unlock-subtitle {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 36px;
+            color: var(--gold);
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fade-in 0.5s ease-out 1.3s forwards;
+        }
+
+        .unlock-description {
+            font-size: 18px;
+            color: rgba(236, 229, 216, 0.8);
+            max-width: 600px;
+            margin: 0 auto 20px;
+            opacity: 0;
+            animation: fade-in 0.5s ease-out 1.6s forwards;
+        }
+
+        .unlock-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            opacity: 0;
+            animation: fade-in 0.5s ease-out 1.9s forwards;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            opacity: 0.7;
+        }
+
+        /* Continue button */
+        .continue-btn {
+            margin-top: 50px;
+            background: linear-gradient(180deg, #F4D79D 0%, #E3BA71 100%);
+            border: 2px solid var(--gold);
+            padding: 15px 50px;
+            border-radius: 50px;
+            color: #3B4255;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            opacity: 0;
+            animation: fade-in 0.5s ease-out 2.2s forwards;
+            transition: all 0.3s;
+        }
+
+        .continue-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        /* ========================================
+           DEITY ENCOUNTER SCREEN
+           ======================================== */
+        .deity-encounter .deity-silhouette {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 600px;
+            background: linear-gradient(to top, transparent, rgba(212, 175, 55, 0.1));
+            clip-path: polygon(30% 100%, 70% 100%, 85% 30%, 50% 0%, 15% 30%);
+            animation: deity-reveal 2s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes deity-reveal {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(100px) scale(0.9);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0) scale(1);
+            }
+        }
+
+        .deity-glow {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.4) 0%, transparent 70%);
+            animation: glow-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glow-pulse {
+
+            0%,
+            100% {
+                transform: translateX(-50%) scale(1);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: translateX(-50%) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .deity-encounter .unlock-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            margin-top: -150px;
+        }
+
+        .deity-symbol {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            opacity: 0;
+            animation: symbol-appear 1s ease-out 0.5s forwards;
+        }
+
+        .deity-symbol svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 30px currentColor);
+        }
+
+        @keyframes symbol-appear {
+            0% {
+                opacity: 0;
+                transform: scale(2);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .deity-name {
+            font-size: 72px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: title-reveal 1s ease-out 1s forwards;
+        }
+
+        .deity-epithet {
+            font-size: 24px;
+            font-style: italic;
+            color: var(--gold);
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fade-in 0.5s ease-out 1.5s forwards;
+        }
+
+        .deity-domain {
+            font-size: 16px;
+            color: rgba(236, 229, 216, 0.7);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fade-in 0.5s ease-out 1.8s forwards;
+        }
+
+        /* ========================================
+           BLESSING OBTAINED SCREEN
+           ======================================== */
+        .blessing-obtained .blessing-rays {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+        }
+
+        .blessing-ray {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 300px;
+            background: linear-gradient(to top, transparent, var(--gold));
+            transform-origin: bottom center;
+            opacity: 0;
+            animation: ray-appear 0.5s ease-out forwards;
+        }
+
+        @keyframes ray-appear {
+            0% {
+                opacity: 0;
+                height: 0;
+            }
+
+            100% {
+                opacity: 0.6;
+                height: 300px;
+            }
+        }
+
+        .blessing-circle {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            border: 3px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+            animation: circle-appear 0.8s ease-out 0.3s forwards;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+        }
+
+        @keyframes circle-appear {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0) rotate(-180deg);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+            }
+        }
+
+        .blessing-circle svg {
+            width: 60px;
+            height: 60px;
+            fill: var(--gold);
+        }
+
+        .blessing-obtained .unlock-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            margin-top: 150px;
+        }
+
+        .blessing-label {
+            font-size: 14px;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 15px;
+            opacity: 0;
+            animation: fade-in 0.5s ease-out 1s forwards;
+        }
+
+        .blessing-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--text-light);
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: title-reveal 1s ease-out 1.2s forwards;
+        }
+
+        .blessing-description {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 16px;
+            padding: 25px 40px;
+            max-width: 500px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: fade-in 0.5s ease-out 1.6s forwards;
+        }
+
+        .blessing-effect {
+            font-size: 18px;
+            color: var(--gold);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .blessing-effect svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--gold);
+        }
+
+        .blessing-detail {
+            font-size: 14px;
+            color: rgba(236, 229, 216, 0.7);
+            line-height: 1.6;
+        }
+
+        /* ========================================
+           COSMIC MAP SCREEN
+           ======================================== */
+        .cosmic-map .map-container {
+            position: relative;
+            width: 90vw;
+            max-width: 1200px;
+            height: 70vh;
+            background: radial-gradient(ellipse at center, rgba(30, 20, 50, 0.9) 0%, rgba(10, 8, 18, 0.95) 100%);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .map-title {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+        }
+
+        .world-layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 25%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed rgba(212, 175, 55, 0.2);
+            border-radius: 100px;
+        }
+
+        .world-layer.svarga {
+            top: 10%;
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .world-layer.bhuvar {
+            top: 40%;
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .world-layer.bhumi {
+            top: 70%;
+            background: rgba(212, 175, 55, 0.03);
+        }
+
+        .world-label {
+            position: absolute;
+            left: 20px;
+            font-size: 14px;
+            color: var(--gold);
+            letter-spacing: 0.2em;
+        }
+
+        .mandala-node {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: rgba(212, 175, 55, 0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: absolute;
+        }
+
+        .mandala-node:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px var(--gold);
+        }
+
+        .mandala-node.locked {
+            opacity: 0.4;
+            border-style: dashed;
+            cursor: not-allowed;
+        }
+
+        .mandala-node.locked::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 24px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D4AF37'%3E%3Cpath d='M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z'/%3E%3C/svg%3E") no-repeat center;
+        }
+
+        .map-legend {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+        }
+
+        .legend-dot.unlocked {
+            background: var(--gold);
+        }
+
+        .legend-dot.locked {
+            border-style: dashed;
+        }
+
+        /* ========================================
+           RESPONSIVE
+           ======================================== */
+        @media (max-width: 768px) {
+
+            .unlock-title,
+            .deity-name {
+                font-size: 40px;
+            }
+
+            .unlock-subtitle {
+                font-size: 24px;
+            }
+
+            .mandala-symbol {
+                width: 150px;
+                height: 150px;
+            }
+
+            .control-panel {
+                top: 10px;
+                left: 10px;
+            }
+
+            .control-btn {
+                padding: 10px 16px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- SVG Definitions -->
+    <svg style="display: none;">
+        <defs>
+            <!-- Om Symbol -->
+            <symbol id="icon-om" viewBox="0 0 100 100">
+                <path
+                    d="M50 5C25 5 5 25 5 50s20 45 45 45 45-20 45-45S75 5 50 5zm0 80c-19.3 0-35-15.7-35-35s15.7-35 35-35 35 15.7 35 35-15.7 35-35 35z" />
+                <text x="50" y="65" text-anchor="middle" font-size="40" font-family="serif">ॐ</text>
+            </symbol>
+
+            <!-- Fire/Agni Symbol -->
+            <symbol id="icon-fire" viewBox="0 0 24 24">
+                <path
+                    d="M12 2c-5.33 4.55-8 8.48-8 11.8 0 4.98 3.8 8.2 8 8.2s8-3.22 8-8.2c0-3.32-2.67-7.25-8-11.8zm0 18c-3.35 0-6-2.57-6-6.2 0-2.34 1.95-5.44 6-9.14 4.05 3.7 6 6.79 6 9.14 0 3.63-2.65 6.2-6 6.2zm-1-6c0 1.1.9 2 2 2s2-.9 2-2c0-1.68-2-3.08-2-3.08S11 12.32 11 14z" />
+            </symbol>
+
+            <!-- Thunder/Indra Symbol -->
+            <symbol id="icon-thunder" viewBox="0 0 24 24">
+                <path d="M7 2v11h3v9l7-12h-4l4-8z" />
+            </symbol>
+
+            <!-- Water/Varuna Symbol -->
+            <symbol id="icon-water" viewBox="0 0 24 24">
+                <path
+                    d="M12 2c-5.33 4.55-8 8.48-8 11.8 0 4.98 3.8 8.2 8 8.2s8-3.22 8-8.2c0-3.32-2.67-7.25-8-11.8zm0 18c-3.35 0-6-2.57-6-6.2 0-2.34 1.95-5.44 6-9.14 4.05 3.7 6 6.79 6 9.14 0 3.63-2.65 6.2-6 6.2z" />
+            </symbol>
+
+            <!-- Moon/Soma Symbol -->
+            <symbol id="icon-moon" viewBox="0 0 24 24">
+                <path
+                    d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z" />
+            </symbol>
+
+            <!-- Scroll/Book Symbol -->
+            <symbol id="icon-scroll" viewBox="0 0 24 24">
+                <path
+                    d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+            </symbol>
+
+            <!-- Star/Blessing Symbol -->
+            <symbol id="icon-star" viewBox="0 0 24 24">
+                <path
+                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </symbol>
+
+            <!-- Map Symbol -->
+            <symbol id="icon-map" viewBox="0 0 24 24">
+                <path
+                    d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- Control Panel -->
+    <div class="control-panel">
+        <button class="control-btn" onclick="showMandalaUnlock()">
+            <svg>
+                <use href="#icon-scroll" />
+            </svg>
+            Mandala Unlock
+        </button>
+        <button class="control-btn" onclick="showDeityEncounter('agni')">
+            <svg>
+                <use href="#icon-fire" />
+            </svg>
+            Deity: Agni
+        </button>
+        <button class="control-btn" onclick="showDeityEncounter('indra')">
+            <svg>
+                <use href="#icon-thunder" />
+            </svg>
+            Deity: Indra
+        </button>
+        <button class="control-btn" onclick="showBlessingObtained()">
+            <svg>
+                <use href="#icon-star" />
+            </svg>
+            Blessing Obtained
+        </button>
+        <button class="control-btn" onclick="showCosmicMap()">
+            <svg>
+                <use href="#icon-map" />
+            </svg>
+            Cosmic Map
+        </button>
+    </div>
+
+    <!-- Mandala Unlock Screen -->
+    <div class="unlock-overlay mandala-unlock" id="mandalaUnlock">
+        <div class="unlock-bg"></div>
+        <div class="particles" id="mandalaParticles"></div>
+
+        <div class="unlock-content">
+            <div class="mandala-symbol">
+                <div class="mandala-ring"></div>
+                <div class="mandala-ring"></div>
+                <div class="mandala-ring"></div>
+                <div class="mandala-ring"></div>
+                <div class="mandala-center">
+                    <svg viewBox="0 0 100 100">
+                        <text x="50" y="70" text-anchor="middle" font-size="50"
+                            font-family="'Noto Serif Devanagari', serif" fill="currentColor">ॐ</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="unlock-label">New Chapter Unlocked</div>
+            <div class="unlock-title">MANDALA II</div>
+            <div class="unlock-subtitle">मण्डल द्वितीय</div>
+            <div class="unlock-description">The Hymns of Grtsamada — Explore the wisdom of the second book, featuring
+                prayers to Indra, Agni, and the Maruts.</div>
+
+            <div class="unlock-stats">
+                <div class="stat-item">
+                    <div class="stat-value">43</div>
+                    <div class="stat-label">Hymns</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Deities</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Secrets</div>
+                </div>
+            </div>
+
+            <button class="continue-btn" onclick="hideOverlay('mandalaUnlock')">Continue Journey</button>
+        </div>
+    </div>
+
+    <!-- Deity Encounter Screen -->
+    <div class="unlock-overlay deity-encounter" id="deityEncounter">
+        <div class="unlock-bg"></div>
+        <div class="particles" id="deityParticles"></div>
+        <div class="deity-glow"></div>
+        <div class="deity-silhouette"></div>
+
+        <div class="unlock-content">
+            <div class="deity-symbol" id="deitySymbol">
+                <svg>
+                    <use href="#icon-fire" />
+                </svg>
+            </div>
+            <div class="deity-name" id="deityName">AGNI</div>
+            <div class="deity-epithet" id="deityEpithet">"The Sacred Flame"</div>
+            <div class="deity-domain" id="deityDomain">God of Fire | Messenger of the Gods | Keeper of Sacrifice</div>
+
+            <button class="continue-btn" onclick="hideOverlay('deityEncounter')">Acknowledge</button>
+        </div>
+    </div>
+
+    <!-- Blessing Obtained Screen -->
+    <div class="unlock-overlay blessing-obtained" id="blessingObtained">
+        <div class="unlock-bg"></div>
+        <div class="particles" id="blessingParticles"></div>
+
+        <div class="blessing-rays" id="blessingRays"></div>
+        <div class="blessing-circle">
+            <svg>
+                <use href="#icon-thunder" />
+            </svg>
+        </div>
+
+        <div class="unlock-content">
+            <div class="blessing-label">Divine Blessing Obtained</div>
+            <div class="blessing-title">Blessing of Indra</div>
+
+            <div class="blessing-description">
+                <div class="blessing-effect">
+                    <svg>
+                        <use href="#icon-thunder" />
+                    </svg>
+                    Thunderbolt's Might
+                </div>
+                <div class="blessing-detail">
+                    Your dialogue choices carry the power of conviction.
+                    Gain +50% persuasion success in debates with rival sages.
+                    Unlock special dialogue options when confronting obstacles.
+                </div>
+            </div>
+
+            <button class="continue-btn" onclick="hideOverlay('blessingObtained')">Accept Blessing</button>
+        </div>
+    </div>
+
+    <!-- Cosmic Map Screen -->
+    <div class="unlock-overlay cosmic-map" id="cosmicMap">
+        <div class="unlock-bg"></div>
+
+        <div class="map-container">
+            <div class="map-title">The Three Worlds</div>
+
+            <!-- Svarga (Heaven) -->
+            <div class="world-layer svarga">
+                <span class="world-label">SVARGA स्वर्ग</span>
+                <div class="mandala-node locked" style="left: 30%;">IX</div>
+                <div class="mandala-node locked" style="left: 50%;">X</div>
+            </div>
+
+            <!-- Bhuvar (Atmosphere) -->
+            <div class="world-layer bhuvar">
+                <span class="world-label">BHUVAR भुवर्</span>
+                <div class="mandala-node locked" style="left: 20%;">V</div>
+                <div class="mandala-node locked" style="left: 35%;">VI</div>
+                <div class="mandala-node locked" style="left: 50%;">VII</div>
+                <div class="mandala-node locked" style="left: 65%;">VIII</div>
+            </div>
+
+            <!-- Bhumi (Earth) -->
+            <div class="world-layer bhumi">
+                <span class="world-label">BHUMI भूमि</span>
+                <div class="mandala-node" style="left: 25%;" onclick="alert('Mandala I - Completed!')">I</div>
+                <div class="mandala-node" style="left: 40%;" onclick="showMandalaUnlock()">II</div>
+                <div class="mandala-node locked" style="left: 55%;">III</div>
+                <div class="mandala-node locked" style="left: 70%;">IV</div>
+            </div>
+
+            <div class="map-legend">
+                <div class="legend-item">
+                    <div class="legend-dot unlocked"></div>
+                    <span>Unlocked</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot locked"></div>
+                    <span>Locked</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="continue-btn" style="position: absolute; bottom: 30px; opacity: 1; animation: none;"
+            onclick="hideOverlay('cosmicMap')">Close Map</button>
+    </div>
+
+    <script>
+        // Deity data - all use gold monocolor
+        const goldColor = '#D4AF37';
+        const deities = {
+            agni: {
+                icon: 'icon-fire',
+                name: 'AGNI',
+                epithet: '"The Sacred Flame"',
+                domain: 'God of Fire | Messenger of the Gods | Keeper of Sacrifice'
+            },
+            indra: {
+                icon: 'icon-thunder',
+                name: 'INDRA',
+                epithet: '"King of the Devas"',
+                domain: 'God of Thunder | Slayer of Vritra | Lord of Storms'
+            },
+            varuna: {
+                icon: 'icon-water',
+                name: 'VARUNA',
+                epithet: '"Guardian of Cosmic Order"',
+                domain: 'God of Waters | Keeper of Rta | All-Seeing One'
+            },
+            soma: {
+                icon: 'icon-moon',
+                name: 'SOMA',
+                epithet: '"Lord of the Sacred Drink"',
+                domain: 'God of the Moon | Giver of Immortality | Inspirer of Poetry'
+            }
+        };
+
+        // Create particles
+        function createParticles(containerId, color = '#D4AF37') {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 4 + 's';
+                particle.style.animationDuration = (3 + Math.random() * 3) + 's';
+                particle.style.background = color;
+                particle.style.width = (2 + Math.random() * 4) + 'px';
+                particle.style.height = particle.style.width;
+                container.appendChild(particle);
+            }
+        }
+
+        // Create blessing rays
+        function createBlessingRays() {
+            const container = document.getElementById('blessingRays');
+            container.innerHTML = '';
+
+            for (let i = 0; i < 12; i++) {
+                const ray = document.createElement('div');
+                ray.className = 'blessing-ray';
+                ray.style.transform = `rotate(${i * 30}deg)`;
+                ray.style.animationDelay = (i * 0.1) + 's';
+                container.appendChild(ray);
+            }
+        }
+
+        // Show Mandala Unlock
+        function showMandalaUnlock() {
+            hideAllOverlays();
+            createParticles('mandalaParticles');
+            const overlay = document.getElementById('mandalaUnlock');
+            overlay.classList.add('active');
+        }
+
+        // Show Deity Encounter - uses gold monocolor
+        function showDeityEncounter(deityId) {
+            hideAllOverlays();
+            const deity = deities[deityId];
+            const overlay = document.getElementById('deityEncounter');
+
+            // Update SVG icon - use gold color
+            const symbolContainer = document.getElementById('deitySymbol');
+            symbolContainer.innerHTML = `<svg style="fill: ${goldColor}"><use href="#${deity.icon}"/></svg>`;
+
+            // Update text content - use gold color
+            document.getElementById('deityName').textContent = deity.name;
+            document.getElementById('deityName').style.color = goldColor;
+            document.getElementById('deityEpithet').textContent = deity.epithet;
+            document.getElementById('deityDomain').textContent = deity.domain;
+
+            // Update glow color - use gold
+            overlay.querySelector('.deity-glow').style.background =
+                `radial-gradient(circle, ${goldColor}66 0%, transparent 70%)`;
+
+            // Update silhouette color - use gold
+            overlay.querySelector('.deity-silhouette').style.background =
+                `linear-gradient(to top, transparent, ${goldColor}1a)`;
+
+            // Particles use gold
+            createParticles('deityParticles', goldColor);
+            overlay.classList.add('active');
+        }
+
+        // Show Blessing Obtained
+        function showBlessingObtained() {
+            hideAllOverlays();
+            createParticles('blessingParticles');
+            createBlessingRays();
+            const overlay = document.getElementById('blessingObtained');
+            overlay.classList.add('active');
+        }
+
+        // Show Cosmic Map
+        function showCosmicMap() {
+            hideAllOverlays();
+            const overlay = document.getElementById('cosmicMap');
+            overlay.classList.add('active');
+        }
+
+        // Hide specific overlay
+        function hideOverlay(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // Hide all overlays
+        function hideAllOverlays() {
+            document.querySelectorAll('.unlock-overlay').forEach(overlay => {
+                overlay.classList.remove('active');
+            });
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                hideAllOverlays();
+            }
+        });
+
+        // Initial welcome message
+        console.log('Rta\'s Whisper - Unlock Screens Test');
+        console.log('Click the buttons on the left to preview each unlock screen!');
+    </script>
+</body>
+
+</html>
