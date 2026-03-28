@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+This file: Single launcher HTML for all converted intro and trailer scenes.
+What happens here: It shows one fullscreen preview and one bottom dock so you can switch between every converted intro/trailer scene from one page.
+When to use it: Open this file when you want to test, preview, or reuse the intro and trailer scenes without opening separate HTML pages.
+Use with: intro_trailer_assets.css for launcher styling and intro_trailer_assets.js for the registry and mount logic.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rigveda Intro Trailer Launcher</title>
+    <link rel="stylesheet" href="intro_trailer_assets.css">
+</head>
+<body>
+    <div class="media-app">
+        <main class="media-stage">
+            <div class="media-frame-wrap">
+                <iframe id="mediaPreview" title="Intro and trailer preview"></iframe>
+
+                <div class="media-overlay">
+                    <div class="media-copy">
+                        <p class="media-kicker">INTRO + TRAILER LAUNCHER</p>
+                        <h1 id="mediaTitle">Converted intro and trailer scenes</h1>
+                    </div>
+                    <button type="button" id="reloadMediaBtn" class="media-btn">Reload</button>
+                </div>
+            </div>
+
+            <div id="mediaMeta" class="media-meta"></div>
+        </main>
+
+        <section class="media-dock" aria-label="Intro and trailer launcher">
+            <div class="media-brand">
+                <p class="media-kicker">ONE INDEX</p>
+                <p class="media-subline">All intro and trailer scenes now launch from this single page using converted CSS and JS asset modules.</p>
+            </div>
+
+            <div class="media-toolbar">
+                <input id="mediaSearch" class="media-search" type="search" placeholder="Find intro or trailer">
+            </div>
+
+            <nav id="mediaList" class="media-list" aria-label="Intro and trailer scenes"></nav>
+        </section>
+    </div>
+
+    <script src="intro_trailer_assets.js"></script>
+</body>
+</html>
