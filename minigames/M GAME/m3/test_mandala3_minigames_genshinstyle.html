@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandala 3: Viśvāmitra's Universal Light</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="all_minigames.css">
+    <style>
+        body {
+            background: #050510;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #ffb74d;
+            font-size: 2.5rem;
+            text-shadow: 0 0 20px rgba(255, 183, 77, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            color: #bdbdbd;
+            margin-bottom: 40px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .card.solar {
+            border-color: #ffca28;
+        }
+
+        .card.harmony {
+            border-color: #42a5f5;
+        }
+
+        .card.star {
+            border-color: #7e57c2;
+        }
+
+        .card h3 {
+            font-family: 'Cinzel', serif;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>☀️ Mandala 3: Universal Light</h1>
+    <p class="subtitle">Viśvāmitra's Genshin-Style Trials</p>
+    <div class="game-grid">
+        <div class="card solar" onclick="Mandala3Games.gayatriChant.start()">
+            <h3>☀️ Gayatri Solar Chant</h3>
+            <p>Rhythm Mantra Recitation</p>
+            <span class="tag">Rhythm</span>
+        </div>
+        <div class="card harmony" onclick="Mandala3Games.visvedevasHarmony.start()">
+            <h3>🌍 Visvedevas Harmony</h3>
+            <p>Elemental Orb Alignment</p>
+            <span class="tag">Puzzle</span>
+        </div>
+        <div class="card star" onclick="Mandala3Games.starforge.start()">
+            <h3>✨ Viśvāmitra's Starforge</h3>
+            <p>Constellation Connection</p>
+            <span class="tag">Puzzle</span>
+        </div>
+        <div class="card harmony" onclick="Mandala3Games.dawnPatrol.start()">
+            <h3>🦅 Dawn's Mantra Patrol</h3>
+            <p>Aerial Obstacle Flight</p>
+            <span class="tag">Action</span>
+        </div>
+        <div class="card solar" onclick="Mandala3Games.prayerRadiance.start()">
+            <h3>🌊 Universal Prayer Radiance</h3>
+            <p>Wave Surfing Unity</p>
+            <span class="tag">Action</span>
+        </div>
+    </div>
+    <script src="all_minigames.js"></script>
+    <script>
+        var MandalaHUD = {
+            fitToScreen: function () {
+                const hud = document.querySelector('.vn-game-hud');
+                if (!hud) return;
+                const scale = Math.min(window.innerWidth / 960, window.innerHeight / 600) * 0.9;
+                hud.style.transform = `scale(${scale})`;
+            }
+        };
+        window.onresize = MandalaHUD.fitToScreen;
+    </script>
+</body>
+
+</html>
