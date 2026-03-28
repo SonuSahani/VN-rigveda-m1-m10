@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<!--
+This file: Single launcher HTML for all converted FINAL scenes.
+What happens here: It shows one preview frame and a bottom dock so you can switch between every converted scene from one index page.
+When to use it: Open this file when you want to test, browse, or preview all FINAL scenes without opening separate HTML pages.
+Use with: final_assets.css for launcher styling and final_assets.js for the asset registry and mounting logic.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINAL Asset Launcher</title>
+    <link rel="stylesheet" href="final_assets.css">
+</head>
+<body>
+    <div class="assets-app">
+        <main class="assets-stage">
+            <div class="assets-frame-wrap">
+                <iframe id="assetPreview" title="Asset preview"></iframe>
+
+                <div class="assets-overlay">
+                    <div class="assets-copy">
+                        <p class="assets-kicker">FINAL ASSET LAUNCHER</p>
+                        <h1 id="assetTitle">Converted demo assets</h1>
+                    </div>
+                    <button type="button" id="reloadAssetBtn" class="assets-btn">Reload</button>
+                </div>
+            </div>
+
+            <div id="assetMeta" class="assets-meta"></div>
+        </main>
+
+        <section class="assets-dock" aria-label="Asset launcher">
+            <div class="assets-brand">
+                <p class="assets-kicker">ONE INDEX</p>
+                <p class="assets-subline">All provided scenes now launch from this single index using converted CSS and JS asset modules.</p>
+            </div>
+
+            <div class="assets-toolbar">
+                <input id="assetSearch" class="assets-search" type="search" placeholder="Find scene or system">
+            </div>
+
+            <nav id="assetList" class="assets-list" aria-label="Final asset demos"></nav>
+        </section>
+    </div>
+
+    <script src="final_assets.js"></script>
+</body>
+</html>
+
+
