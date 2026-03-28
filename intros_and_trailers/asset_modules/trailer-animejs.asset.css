@@ -1,0 +1,260 @@
+/*
+This file: CSS for the trailer-animejs scene.
+What this code styles: This stylesheet styles the Anime.js Trailer screen layout, its overlays, controls, and visual presentation.
+When to use it: Use this CSS whenever the matching trailer-animejs scene is mounted from the intro/trailer launcher or inside the game.
+Use with: The matching trailer-animejs.asset.js file and the markup from intros_and_trailers/index.html or intro_trailer_assets.js.
+*/
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BA;
+            --text: #ECE5D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #000;
+            min-height: 100vh;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        /* Scene 1: Studio */
+        .studio-text {
+            font-size: 32px;
+            color: var(--gold);
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+        }
+
+        /* Scene 2: Sanskrit Quote */
+        .sanskrit-verse {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(36px, 6vw, 72px);
+            color: var(--gold);
+            text-align: center;
+            line-height: 1.6;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .verse-translation {
+            font-size: clamp(16px, 2.5vw, 24px);
+            color: var(--text);
+            margin-top: 30px;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        /* Scene 3: Title */
+        .main-title {
+            text-align: center;
+        }
+
+        .title-om {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(80px, 15vw, 180px);
+            color: var(--gold);
+            text-shadow: 0 0 60px rgba(212, 175, 55, 0.6);
+        }
+
+        .title-sanskrit {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: clamp(48px, 10vw, 120px);
+            color: var(--gold);
+            margin-top: 20px;
+        }
+
+        .title-english {
+            font-size: clamp(24px, 5vw, 60px);
+            color: var(--text);
+            letter-spacing: 0.3em;
+            margin-top: 15px;
+        }
+
+        .title-tagline {
+            font-size: clamp(12px, 2vw, 20px);
+            color: rgba(236, 229, 216, 0.6);
+            letter-spacing: 0.4em;
+            margin-top: 30px;
+            text-transform: uppercase;
+        }
+
+        /* Scene 4: Deities */
+        .deities-grid {
+            display: flex;
+            gap: 60px;
+            justify-content: center;
+        }
+
+        .deity-card {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .deity-symbol {
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 80px;
+            color: var(--gold);
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .deity-name {
+            font-size: 18px;
+            color: var(--text);
+            margin-top: 15px;
+            letter-spacing: 0.2em;
+        }
+
+        /* Scene 5: Features */
+        .feature-list {
+            text-align: center;
+        }
+
+        .feature-item {
+            font-size: clamp(18px, 3vw, 32px);
+            color: var(--gold);
+            margin: 20px 0;
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        /* Scene 6: Final */
+        .final-cta {
+            font-size: clamp(16px, 2.5vw, 28px);
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Overlays */
+        .letterbox {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: 10%;
+            background: #000;
+            z-index: 100;
+        }
+
+        .letterbox-top {
+            top: -10%;
+        }
+
+        .letterbox-bottom {
+            bottom: -10%;
+        }
+
+        .flash-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            opacity: 0;
+            z-index: 200;
+            pointer-events: none;
+        }
+
+        .fade-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            opacity: 1;
+            z-index: 150;
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.6) 100%);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* Progress */
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            z-index: 300;
+        }
+
+        /* Controls */
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 300;
+            display: flex;
+            gap: 10px;
+        }
+
+        .ctrl-btn {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+        }
