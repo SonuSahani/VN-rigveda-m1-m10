@@ -1,0 +1,357 @@
+/* ==========================================
+   MANDALA 1 & 2 ADDITIONAL MINI-GAMES STYLES
+   Matching game aesthetic
+   ========================================== */
+
+/* Fire Kindling */
+.fire-kindling-area {
+    margin: 20px 0;
+}
+
+.fire-pit {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 20px auto;
+    background: radial-gradient(circle, rgba(40, 20, 10, 0.8), rgba(20, 10, 5, 0.9));
+    border-radius: 50%;
+    border: 3px solid rgba(211, 188, 142, 0.3);
+    overflow: hidden;
+}
+
+.spark-container {
+    position: absolute;
+    inset: 0;
+}
+
+.fire-spark {
+    position: absolute;
+    bottom: 20%;
+    width: 8px;
+    height: 8px;
+    background: #ffd700;
+    border-radius: 50%;
+    animation: sparkRise 1s ease-out forwards;
+    box-shadow: 0 0 10px #ffd700;
+}
+
+@keyframes sparkRise {
+    from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-100px) scale(0.3);
+        opacity: 0;
+    }
+}
+
+.flame-indicator {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 0%;
+    background: linear-gradient(to top, #ff6b35, #ffd700, transparent);
+    border-radius: 50% 50% 0 0;
+    transition: height 0.3s, opacity 0.3s;
+    opacity: 0;
+    filter: blur(8px);
+}
+
+.rhythm-bar {
+    width: 80%;
+    height: 8px;
+    background: rgba(20, 22, 40, 0.6);
+    border-radius: 4px;
+    margin: 20px auto;
+    position: relative;
+}
+
+.beat-guide {
+    position: absolute;
+    width: 4px;
+    height: 12px;
+    background: var(--game-gold);
+    top: -2px;
+    animation: beatPulse 0.6s infinite;
+}
+
+@keyframes beatPulse {
+
+    0%,
+    100% {
+        transform: scaleY(1);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: scaleY(1.5);
+        opacity: 1;
+    }
+}
+
+/* Soma Pressing */
+.soma-press-area {
+    margin: 20px 0;
+}
+
+.soma-vessel {
+    width: 150px;
+    height: 200px;
+    margin: 20px auto;
+    background: linear-gradient(180deg, transparent, rgba(30, 32, 50, 0.6));
+    border: 3px solid rgba(211, 188, 142, 0.4);
+    border-radius: 8px 8px 50px 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+.soma-liquid {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 0%;
+    background: linear-gradient(180deg, rgba(255, 215, 0, 0.4), rgba(211, 188, 142, 0.6));
+    transition: height 0.5s ease;
+    box-shadow: 0 -5px 20px rgba(255, 215, 0, 0.3);
+}
+
+.press-stones {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.press-stone {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, rgba(60, 60, 70, 0.8), rgba(40, 40, 50, 0.9));
+    border: 3px solid rgba(211, 188, 142, 0.3);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.press-stone:hover:not(:disabled) {
+    transform: translateY(-5px);
+    border-color: var(--game-gold);
+    box-shadow: 0 10px 20px rgba(211, 188, 142, 0.2);
+}
+
+.press-stone:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.press-stone.stone-pressed {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(211, 188, 142, 0.4));
+    transform: translateY(2px);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.stone-label {
+    color: var(--game-text);
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* Dawn Welcoming */
+.dawn-sky {
+    width: 100%;
+    height: 250px;
+    background: linear-gradient(180deg, #1a1a2e, #2d2a4a);
+    border-radius: 16px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.5s ease;
+    border: 2px solid rgba(211, 188, 142, 0.2);
+}
+
+.dawn-goddess {
+    font-size: 4rem;
+    opacity: 0.3;
+    transform: scale(1);
+    transition: all 0.5s ease;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
+}
+
+/* Storm Calling */
+.storm-area {
+    margin: 20px 0;
+}
+
+.wind-meter {
+    width: 80%;
+    height: 40px;
+    background: rgba(20, 22, 40, 0.6);
+    border: 2px solid rgba(211, 188, 142, 0.3);
+    border-radius: 20px;
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.wind-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, rgba(92, 156, 230, 0.6), rgba(74, 144, 226, 0.8));
+    transition: width 0.05s linear;
+    box-shadow: 0 0 20px rgba(92, 156, 230, 0.5);
+}
+
+.wind-target {
+    position: absolute;
+    top: -10px;
+    font-size: 1.5rem;
+    transform: translateX(-50%);
+}
+
+.storm-clouds {
+    display: flex;
+    justify-content: space-around;
+    font-size: 3rem;
+    margin: 30px 0;
+    opacity: 0.3;
+    transition: opacity 0.3s;
+}
+
+.cloud {
+    animation: cloudFloat 3s infinite ease-in-out;
+}
+
+.cloud:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.cloud:nth-child(3) {
+    animation-delay: 1s;
+}
+
+@keyframes cloudFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Sacred Water Flow */
+.water-channels {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.water-channel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.channel-pipe {
+    width: 60px;
+    height: 120px;
+    background: linear-gradient(180deg, rgba(92, 156, 230, 0.1), rgba(92, 156, 230, 0.3));
+    border: 2px solid rgba(92, 156, 230, 0.3);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: all 0.3s;
+}
+
+.water-channel.channel-active .channel-pipe {
+    background: linear-gradient(180deg, rgba(92, 156, 230, 0.4), rgba(92, 156, 230, 0.7));
+    border-color: #5c9ce6;
+    box-shadow: 0 0 20px rgba(92, 156, 230, 0.6);
+    animation: waterFlow 1s infinite;
+}
+
+@keyframes waterFlow {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.channel-gate {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, rgba(30, 32, 50, 0.9), rgba(20, 22, 40, 0.95));
+    border: 2px solid rgba(211, 188, 142, 0.3);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.channel-gate:hover {
+    transform: scale(1.1);
+    border-color: var(--game-gold);
+    box-shadow: 0 0 15px rgba(211, 188, 142, 0.3);
+}
+
+.gate-label {
+    color: var(--game-text);
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .press-stones {
+        gap: 10px;
+    }
+
+    .press-stone {
+        width: 80px;
+        height: 80px;
+    }
+
+    .water-channels {
+        gap: 8px;
+    }
+
+    .channel-pipe {
+        width: 50px;
+        height: 100px;
+    }
+
+    .channel-gate {
+        width: 50px;
+        height: 50px;
+    }
+
+    .gate-label {
+        font-size: 0.65rem;
+    }
+
+    .storm-clouds {
+        font-size: 2rem;
+    }
+}
