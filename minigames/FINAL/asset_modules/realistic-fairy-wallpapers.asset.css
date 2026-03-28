@@ -1,0 +1,109 @@
+﻿/*
+This file: CSS for the realistic-fairy-wallpapers scene. What this code styles: This CSS file styles the Realistic Fairy Wallpapers scene. It controls the canvas look and the soft fantasy mode-switching panel. When to use it: Use this stylesheet whenever the matching scene JS or markup is mounted in the game. Use with: The matching realistic-fairy-wallpapers.asset.js file and the manifest markup from FINAL/final_assets.js. Quick load example: FinalAssetsHub.mount('realistic-fairy-wallpapers', target)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            overflow: hidden;
+            font-family: 'Playfair Display', serif;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .ui-panel {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            width: 260px;
+            background: rgba(15, 10, 20, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+            z-index: 100;
+            transition: opacity 0.3s;
+        }
+
+        h2 {
+            color: rgba(255, 235, 205, 0.9);
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            color: rgba(230, 230, 250, 0.7);
+            font-family: 'Playfair Display', serif;
+            font-size: 13px;
+            text-align: left;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent);
+            transition: width 0.4s ease;
+        }
+
+        button:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding-left: 20px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        button:hover::before {
+            width: 100%;
+        }
+
+        button.active {
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.1), rgba(0, 0, 0, 0));
+            border-color: rgba(255, 215, 0, 0.4);
+            color: #fff;
+            padding-left: 20px;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.05);
+        }
+
+        button span {
+            float: right;
+            opacity: 0.5;
+            font-size: 10px;
+            margin-top: 2px;
+        }
+
