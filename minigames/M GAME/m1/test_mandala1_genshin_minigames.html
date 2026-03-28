@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandala 1 Genshin-Style Mini-Games</title>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="mandala_minigames.css"> <!-- Base styles -->
+    <link rel="stylesheet" href="mandala1_genshin_minigames.css"> <!-- Game specific styles -->
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            margin-bottom: 40px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .game-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .game-card.agni:hover {
+            border-color: #ff4400;
+            box-shadow: 0 0 30px rgba(255, 68, 0, 0.3);
+        }
+
+        .game-card.indra:hover {
+            border-color: #00ffff;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+        }
+
+        .game-card.soma:hover {
+            border-color: #daa520;
+            box-shadow: 0 0 30px rgba(218, 165, 32, 0.3);
+        }
+
+        .game-card.ashvin:hover {
+            border-color: #ffcc00;
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.3);
+        }
+
+        .game-card.sarasvati:hover {
+            border-color: #00bfff;
+            box-shadow: 0 0 30px rgba(0, 191, 255, 0.3);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>✨ Mandala 1 Elemental Trials</h1>
+
+    <div class="game-grid">
+        <!-- Game 1 -->
+        <div class="game-card agni" onclick="Mandala1Games.agniFlame.start()">
+            <h3>🔥 Agni's Eternal Flame</h3>
+            <p>Rhythm-based chant trial. Tap glowing runes in sync to build the fire trail.</p>
+            <span class="tag">Rhythm</span> <span class="tag">Reflex</span>
+        </div>
+
+        <!-- Game 2 -->
+        <div class="game-card indra" onclick="Mandala1Games.indraStrike.start()">
+            <h3>⚡ Indra's Vajra Strike</h3>
+            <p>Bullet-hell combat. Pilot the thunder chariot and strike Vritra.</p>
+            <span class="tag">Action</span> <span class="tag">Shooter</span>
+        </div>
+
+        <!-- Game 3 -->
+        <div class="game-card soma" onclick="Mandala1Games.somaPress.start()">
+            <h3>🏺 Soma Press Dominion</h3>
+            <p>Timing puzzle. Crush stones rhythmically to extract pure Soma drops.</p>
+            <span class="tag">Timing</span> <span class="tag">Puzzle</span>
+        </div>
+
+        <!-- Game 4 -->
+        <div class="game-card ashvin" onclick="Mandala1Games.ashvinRace.start()">
+            <h3>🐎 Ashvins' Divine Rally</h3>
+            <p>High-octane racing. Dodge obstacles and collect lotus sparks.</p>
+            <span class="tag">Racing</span> <span class="tag">Dodging</span>
+        </div>
+
+        <!-- Game 5 -->
+        <div class="game-card sarasvati" onclick="Mandala1Games.sarasvatiBlossom.start()">
+            <h3>🌊 Sarasvati's Blossom</h3>
+            <p>Flow-matching puzzle. Arrange symbols to bloom the mandala grid.</p>
+            <span class="tag">Match-3</span> <span class="tag">Puzzle</span>
+        </div>
+    </div>
+
+    <!-- Mock HUD scaling -->
+    <script>
+        var MandalaHUD = {
+            fitToScreen: function () {
+                const hud = document.querySelector('.vn-game-hud');
+                if (!hud) return;
+                const scale = Math.min(window.innerWidth / 960, window.innerHeight / 600) * 0.9;
+                hud.style.transform = `scale(${scale})`;
+            }
+        };
+        window.onresize = MandalaHUD.fitToScreen;
+    </script>
+
+    <script src="mandala1_genshin_minigames.js"></script>
+</body>
+
+</html>
