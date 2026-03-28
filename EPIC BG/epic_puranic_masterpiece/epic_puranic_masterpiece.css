@@ -1,0 +1,340 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Inter:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #000;
+            overflow: hidden;
+            color: #FFF;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .control-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: rgba(10, 15, 20, 0.4);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px) saturate(150%);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.02);
+            width: 320px;
+            max-height: 95vh;
+            overflow-y: auto;
+        }
+
+        .control-panel::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .control-panel::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .control-panel::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .panel-title {
+            font-size: 11px;
+            color: #E8D5B5;
+            text-align: center;
+            margin-bottom: 15px;
+            letter-spacing: 4px;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 12px;
+        }
+
+        .scene-btn {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: #888;
+            padding: 12px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-align: left;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scene-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: skewX(-20deg);
+            transition: all 0.6s ease;
+        }
+
+        .scene-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(4px);
+        }
+
+        .scene-btn:hover::before {
+            left: 150%;
+        }
+
+        .scene-btn.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateX(8px);
+        }
+
+        .scene-btn[data-theme="vaikuntha"].active {
+            box-shadow: inset 0 0 20px rgba(135, 206, 235, 0.3), 0 5px 15px rgba(135, 206, 235, 0.4);
+            border-color: #87CEEB;
+        }
+
+        .scene-btn[data-theme="kailash"].active {
+            box-shadow: inset 0 0 20px rgba(220, 220, 255, 0.3), 0 5px 15px rgba(220, 220, 255, 0.4);
+            border-color: #E0E0FF;
+        }
+
+        .scene-btn[data-theme="brahmaloka"].active {
+            box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.3), 0 5px 15px rgba(255, 215, 0, 0.4);
+            border-color: #FFD700;
+        }
+
+        .scene-btn[data-theme="goloka"].active {
+            box-shadow: inset 0 0 20px rgba(144, 238, 144, 0.3), 0 5px 15px rgba(144, 238, 144, 0.4);
+            border-color: #90EE90;
+        }
+
+        .scene-btn[data-theme="dwaraka"].active {
+            box-shadow: inset 0 0 20px rgba(255, 140, 0, 0.3), 0 5px 15px rgba(255, 140, 0, 0.4);
+            border-color: #FF8C00;
+        }
+
+        .scene-btn[data-theme="kurukshetra"].active {
+            box-shadow: inset 0 0 20px rgba(178, 34, 34, 0.3), 0 5px 15px rgba(178, 34, 34, 0.4);
+            border-color: #B22222;
+        }
+
+        .scene-btn[data-theme="ayodhya"].active {
+            box-shadow: inset 0 0 20px rgba(255, 250, 205, 0.3), 0 5px 15px rgba(255, 250, 205, 0.4);
+            border-color: #FFFACD;
+        }
+
+        .scene-btn[data-theme="nagaloka"].active {
+            box-shadow: inset 0 0 20px rgba(0, 250, 154, 0.3), 0 5px 15px rgba(0, 250, 154, 0.4);
+            border-color: #00FA9A;
+        }
+
+        .scene-btn[data-theme="dandaka"].active {
+            box-shadow: inset 0 0 20px rgba(148, 0, 211, 0.3), 0 5px 15px rgba(148, 0, 211, 0.4);
+            border-color: #9400D3;
+        }
+
+        .scene-btn[data-theme="surya"].active {
+            box-shadow: inset 0 0 20px rgba(255, 69, 0, 0.3), 0 5px 15px rgba(255, 69, 0, 0.4);
+            border-color: #FF4500;
+        }
+
+        .scene-info {
+            position: fixed;
+            bottom: 60px;
+            left: 60px;
+            z-index: 100;
+            max-width: 600px;
+            pointer-events: none;
+        }
+
+        .scene-title {
+            font-size: 52px;
+            font-weight: 300;
+            letter-spacing: 12px;
+            text-transform: uppercase;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.9);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .scene-desc {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 1px;
+            line-height: 1.8;
+            margin-top: 15px;
+            opacity: 0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+        }
+
+        #loading {
+            position: fixed;
+            inset: 0;
+            background: #020205;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1.5s ease;
+        }
+
+        #loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-sigil {
+            width: 60px;
+            height: 60px;
+            position: relative;
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        .loader-sigil::before,
+        .loader-sigil::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .loader-sigil::before {
+            transform: rotate(45deg);
+            animation: spin1 4s linear infinite;
+        }
+
+        .loader-sigil::after {
+            transform: rotate(0deg);
+            animation: spin2 6s linear infinite reverse;
+        }
+
+        @keyframes spin1 {
+            100% {
+                transform: rotate(405deg);
+            }
+        }
+
+        @keyframes spin2 {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .panel-title {
+            display: none !important;
+        }
+
+        .scene-desc,
+        #sceneDesc {
+            display: none !important;
+        }
+
+        .scene-title,
+        #sceneTitle {
+            position: fixed !important;
+            left: 16px !important;
+            right: auto !important;
+            top: auto !important;
+            bottom: 14px !important;
+            transform: none !important;
+            margin: 0 !important;
+            padding: 6px 10px !important;
+            width: auto !important;
+            max-width: min(46vw, 320px) !important;
+            font-size: 11px !important;
+            line-height: 1.2 !important;
+            letter-spacing: 0.14em !important;
+            text-transform: uppercase !important;
+            font-weight: 700 !important;
+            text-align: left !important;
+            opacity: 0.52 !important;
+            z-index: 12 !important;
+            pointer-events: none !important;
+            border-radius: 999px !important;
+            background: rgba(3, 6, 14, 0.28) !important;
+            border: 1px solid rgba(255, 255, 255, 0.10) !important;
+            backdrop-filter: blur(6px) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18) !important;
+            text-shadow: none !important;
+        }
+
+        .control-panel {
+            top: auto !important;
+            left: 50% !important;
+            right: auto !important;
+            bottom: 14px !important;
+            transform: translateX(-50%) !important;
+            width: min(920px, calc(100vw - 26px)) !important;
+            max-width: calc(100vw - 26px) !important;
+            max-height: 88px !important;
+            padding: 10px !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: 8px !important;
+            border-radius: 18px !important;
+            background: rgba(5, 8, 16, 0.22) !important;
+            border: 1px solid rgba(255, 255, 255, 0.10) !important;
+            backdrop-filter: blur(8px) !important;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22) !important;
+            z-index: 13 !important;
+        }
+
+        .scene-btn {
+            padding: 10px 12px !important;
+            margin-bottom: 0 !important;
+            border-radius: 999px !important;
+            font-size: 10px !important;
+            letter-spacing: 0.10em !important;
+            min-height: 0 !important;
+            white-space: nowrap !important;
+            text-align: center !important;
+            flex: 0 0 auto !important;
+        }
