@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPIC BG</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+            font-family: "Inter", system-ui, sans-serif;
+        }
+
+        body {
+            position: relative;
+            color: #f4efe4;
+        }
+
+        .frame-wrap {
+            position: fixed;
+            inset: 0;
+            background: #000;
+        }
+
+        #showcase-frame {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: #000;
+        }
+
+        .scene-dock {
+            position: fixed;
+            left: 50%;
+            bottom: 16px;
+            transform: translateX(-50%) translateY(0);
+            width: min(920px, calc(100vw - 24px));
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: linear-gradient(180deg, rgba(9, 12, 22, 0.74), rgba(5, 6, 14, 0.52));
+            backdrop-filter: blur(14px);
+            box-shadow: 0 18px 60px rgba(0, 0, 0, 0.34);
+            z-index: 20;
+            opacity: 1;
+            pointer-events: auto;
+            transition: transform 0.28s ease, opacity 0.28s ease;
+            border-radius: 18px;
+        }
+
+        .scene-dock.is-hidden {
+            transform: translateX(-50%) translateY(calc(100% + 18px));
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .scene-list {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+            padding-bottom: 2px;
+        }
+
+        .scene-list::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .scene-list::-webkit-scrollbar-thumb {
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .scene-btn {
+            flex: 0 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(244, 239, 228, 0.86);
+            border-radius: 999px;
+            padding: 9px 13px;
+            text-align: center;
+            font: inherit;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.10em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .scene-btn:hover {
+            background: rgba(255, 255, 255, 0.09);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.18);
+            transform: translateY(-1px);
+        }
+
+        .scene-btn[aria-current="true"] {
+            background: linear-gradient(135deg, rgba(36, 193, 255, 0.88), rgba(34, 51, 186, 0.92));
+            color: #fff;
+            border-color: rgba(189, 244, 255, 0.85);
+            box-shadow: 0 0 26px rgba(42, 201, 255, 0.24);
+        }
+
+        .dock-toggle {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 21;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: 999px;
+            padding: 11px 14px;
+            min-width: 92px;
+            background: linear-gradient(135deg, rgba(36, 193, 255, 0.88), rgba(34, 51, 186, 0.92));
+            color: #fff;
+            font: inherit;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.20em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 12px 40px rgba(26, 66, 214, 0.36);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .dock-toggle:hover {
+            transform: translateY(-1px);
+        }
+
+        .dock-toggle.is-dock-open {
+            opacity: 0.38;
+        }
+
+        @media (max-width: 640px) {
+            .scene-dock {
+                bottom: 12px;
+                width: calc(100vw - 16px);
+                padding: 8px;
+            }
+
+            .scene-btn {
+                font-size: 9px;
+                padding: 8px 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="frame-wrap">
+        <iframe id="showcase-frame" title="Active showcase"></iframe>
+    </div>
+
+    <aside class="scene-dock" id="sceneDock" aria-label="Scene picker">
+        <nav class="scene-list" id="demo-nav" aria-label="Choose showcase"></nav>
+    </aside>
+
+    <button type="button" class="dock-toggle" id="dockToggleBtn" aria-label="Show scenes">Scenes</button>
+
+    <script type="application/json" id="epic-bg-demos">
+    [
+        {
+            "id": "abstract",
+            "label": "Abstract Realms",
+            "docTitle": "Epic Abstract Vedic Realms - Vol 5",
+            "css": "epic_abstract_bgs/epic_abstract_bgs.css",
+            "js": "epic_abstract_bgs/epic_abstract_bgs.js",
+            "loadingMarkup": "<div class=\"crystal-loader\"></div>",
+            "panelTitle": "SMOOTH ABSTRACT REALMS",
+            "sceneTitle": "Padma",
+            "sceneDesc": "A gentle, infinitely unfolding abstract flower of creation entirely made of soft light.",
+            "buttons": [
+                { "theme": "padma", "label": "1. Padma (Cosmic Lotus)", "active": true },
+                { "theme": "samsara", "label": "2. Samsara (The Gentle Cycle)" },
+                { "theme": "nada", "label": "3. Nada (Divine Resonance)" },
+                { "theme": "prana", "label": "4. Prana (Breath of Life)" },
+                { "theme": "sutra", "label": "5. Sutra (The Weave of Fate)" }
+            ]
+        },
+        {
+            "id": "celestial",
+            "label": "Celestial",
+            "docTitle": "Epic Celestial Backgrounds Showcase",
+            "css": "epic_celestial_bgs/epic_celestial_bgs.css",
+            "js": "epic_celestial_bgs/epic_celestial_bgs.js",
+            "loadingMarkup": "<div class=\"spinner\"></div>",
+            "panelTitle": "DIVINE REALMS",
+            "sceneTitle": "Cosmic Ocean",
+            "sceneDesc": "The boundless waters of rta, where stars are born and truth flows eternal.",
+            "buttons": [
+                { "theme": "varuna", "label": "Varuna's Cosmic Ocean", "active": true },
+                { "theme": "agni", "label": "Agni's Eternal Flame" },
+                { "theme": "indra", "label": "Indra's Thunder Court" },
+                { "theme": "void", "label": "The Nasadiya Void" }
+            ]
+        },
+        {
+            "id": "elemental",
+            "label": "Elemental & Natural",
+            "docTitle": "Epic Elemental & Natural Realms - Vol 3",
+            "css": "epic_elemental_bgs/epic_elemental_bgs.css",
+            "js": "epic_elemental_bgs/epic_elemental_bgs.js",
+            "loadingMarkup": "<div class=\"spinner\"></div>",
+            "panelTitle": "ELEMENTAL & NATURAL REALMS",
+            "sceneTitle": "Infernal Core",
+            "sceneDesc": "A massive lake of crusting magma, illuminated by erupting flares and flowing heat.",
+            "buttons": [
+                { "theme": "lava", "label": "1. Infernal Core (Lava)", "active": true },
+                { "theme": "ice", "label": "2. Glacial Expanse (Ice)" },
+                { "theme": "ocean", "label": "3. Sapphire Depths (Ocean)" },
+                { "theme": "atma", "label": "4. Atma Loka (Soul Realm)" },
+                { "theme": "jungle", "label": "5. Primeval Canopy (Dark Jungle)" },
+                { "theme": "scenic", "label": "6. Elysian Tropics (Scenic Jungle)" }
+            ]
+        },
+        {
+            "id": "otherworldly",
+            "label": "Otherworldly",
+            "docTitle": "Epic Otherworldly Realms Showcase - Vol 2",
+            "css": "epic_otherworldly_bgs/epic_otherworldly_bgs.css",
+            "js": "epic_otherworldly_bgs/epic_otherworldly_bgs.js",
+            "loadingMarkup": "<div class=\"spinner\"></div>",
+            "panelTitle": "OTHERWORLDLY REALMS",
+            "sceneTitle": "Naraka",
+            "sceneDesc": "The realm of Yama. Rivers of molten blood and falling ash.",
+            "buttons": [
+                { "theme": "underworld", "label": "1. Naraka (Underworld/Hell)", "active": true },
+                { "theme": "abyss", "label": "2. Patala (Deep Abyss)" },
+                { "theme": "floating", "label": "3. Svarga Outskirts (Floating Islands)" },
+                { "theme": "triloka", "label": "4. Triloka (Cosmic Tree)" },
+                { "theme": "mind", "label": "5. Manas (Neural Mindscape)" },
+                { "theme": "glitch", "label": "6. Maya Fractured (Glitch Realm)" }
+            ]
+        },
+        {
+            "id": "puranic",
+            "label": "Puranic",
+            "docTitle": "Epic Puranic Masterpieces - Vol 6",
+            "css": "epic_puranic_bgs/epic_puranic_bgs.css",
+            "js": "epic_puranic_bgs/epic_puranic_bgs.js",
+            "loadingMarkup": "<div class=\"loader-ring\"><div class=\"loader-inner\"></div></div>",
+            "panelTitle": "10 PURANIC EPICS",
+            "sceneTitle": "Vaikuntha",
+            "sceneDesc": "The serene, eternal abode of Lord Vishnu.",
+            "buttons": [
+                { "theme": "vaikuntha", "label": "1. Vaikuntha (Vishnu's Abode)", "active": true },
+                { "theme": "kailash", "label": "2. Kailash (Shiva's Peak)" },
+                { "theme": "brahmaloka", "label": "3. Brahmaloka (Realm of Truth)" },
+                { "theme": "goloka", "label": "4. Goloka (Krishna's Pastures)" },
+                { "theme": "dwaraka", "label": "5. Dwaraka (Golden City)" },
+                { "theme": "kurukshetra", "label": "6. Kurukshetra (Aftermath)" },
+                { "theme": "ayodhya", "label": "7. Ayodhya (The Perfect Kingdom)" },
+                { "theme": "nagaloka", "label": "8. Nagaloka (Serpent Abyss)" },
+                { "theme": "dandaka", "label": "9. Dandakaranya (Cursed Forest)" },
+                { "theme": "surya", "label": "10. Suryaloka (Solar Realm)" }
+            ]
+        },
+        {
+            "id": "masterpiece",
+            "label": "Puranic Masterpiece",
+            "docTitle": "Ultimate Puranic Masterpieces - Fully Procedural VFX",
+            "css": "epic_puranic_masterpiece/epic_puranic_masterpiece.css",
+            "js": "epic_puranic_masterpiece/epic_puranic_masterpiece.js",
+            "loadingMarkup": "<div class=\"loader-sigil\"></div><div style=\"margin-top:20px;font-size:12px;letter-spacing:4px;color:#666;\">COMPILING SHADERS...</div>",
+            "panelTitle": "ULTIMATE PROCEDURAL PURANAS",
+            "sceneTitle": "Vaikuntha",
+            "sceneDesc": "Fluid-simulated GLSL ocean and mathematically generated golden fractals.",
+            "buttons": [
+                { "theme": "vaikuntha", "label": "1. Vaikuntha (Shader Ocean)", "active": true },
+                { "theme": "kailash", "label": "2. Kailash (Aurora Peaks)" },
+                { "theme": "brahmaloka", "label": "3. Brahmaloka (Fractal Gears)" },
+                { "theme": "goloka", "label": "4. Goloka (L-System Florets)" },
+                { "theme": "dwaraka", "label": "5. Dwaraka (Parametric Spires)" },
+                { "theme": "kurukshetra", "label": "6. Kurukshetra (Particle War)" },
+                { "theme": "ayodhya", "label": "7. Ayodhya (Symmetric Rays)" },
+                { "theme": "nagaloka", "label": "8. Nagaloka (Marching Tunnels)" },
+                { "theme": "dandaka", "label": "9. Dandakaranya (Volumetric Fog)" },
+                { "theme": "surya", "label": "10. Suryaloka (Plasma Flame)" }
+            ]
+        },
+        {
+            "id": "rigvedic",
+            "label": "Rigvedic",
+            "docTitle": "Epic Rigvedic Masterpieces - Vol 4",
+            "css": "epic_rigvedic_bgs/epic_rigvedic_bgs.css",
+            "js": "epic_rigvedic_bgs/epic_rigvedic_bgs.js",
+            "loadingMarkup": "<div class=\"spinner\"></div>",
+            "panelTitle": "RIGVEDIC MASTERPIECES",
+            "sceneTitle": "Kalpavriksha",
+            "sceneDesc": "The wish-fulfilling divine tree of Svarga. Golden leaves and luminous fruits of pure desire.",
+            "buttons": [
+                { "theme": "kalpa", "label": "1. Kalpavriksha (Divine Tree)", "active": true },
+                { "theme": "amrit", "label": "2. Amrit Manthan (Ocean of Milk)" },
+                { "theme": "hiranya", "label": "3. Hiranyagarbha (Golden Womb)" },
+                { "theme": "soma", "label": "4. Soma Rasa (Divine Nectar Plants)" },
+                { "theme": "purusha", "label": "5. Purusha Abstract (Cosmic Giant)" }
+            ]
+        }
+    ]
+    </script>
+
+    <script>
+        (function () {
+            var demos = JSON.parse(document.getElementById('epic-bg-demos').textContent);
+            var nav = document.getElementById('demo-nav');
+            var frame = document.getElementById('showcase-frame');
+            var dock = document.getElementById('sceneDock');
+            var dockToggleBtn = document.getElementById('dockToggleBtn');
+            var hideTimer = null;
+            var HIDE_DELAY = 1800;
+            var baseHref = new URL('./', window.location.href).href;
+            var scriptClose = '<' + '/script>';
+
+            function clearHideTimer() {
+                if (hideTimer) {
+                    window.clearTimeout(hideTimer);
+                    hideTimer = null;
+                }
+            }
+
+            function setActive(button) {
+                nav.querySelectorAll('button').forEach(function (btn) {
+                    btn.removeAttribute('aria-current');
+                });
+                button.setAttribute('aria-current', 'true');
+            }
+
+            function closeDock() {
+                clearHideTimer();
+                dock.classList.add('is-hidden');
+                dockToggleBtn.classList.remove('is-dock-open');
+            }
+
+            function openDock() {
+                clearHideTimer();
+                dock.classList.remove('is-hidden');
+                dockToggleBtn.classList.add('is-dock-open');
+                scheduleHide();
+            }
+
+            function scheduleHide() {
+                clearHideTimer();
+                hideTimer = window.setTimeout(function () {
+                    closeDock();
+                }, HIDE_DELAY);
+            }
+
+            function escapeHtml(value) {
+                return String(value)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function buildButtons(buttons) {
+                return buttons.map(function (button) {
+                    return '<button type="button" class="scene-btn' +
+                        (button.active ? ' active' : '') +
+                        '" data-theme="' + escapeHtml(button.theme) + '">' +
+                        escapeHtml(button.label) +
+                        '</button>';
+                }).join('');
+            }
+
+            function buildShell(demo) {
+                return [
+                    '<!DOCTYPE html>',
+                    '<html lang="en">',
+                    '<head>',
+                    '<meta charset="UTF-8">',
+                    '<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">',
+                    '<base href="' + escapeHtml(baseHref) + '">',
+                    '<title>' + escapeHtml(demo.docTitle) + '</title>',
+                    '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>',
+                    '<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"><\/script>',
+                    '<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"><\/script>',
+                    '<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"><\/script>',
+                    '<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"><\/script>',
+                    '<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"><\/script>',
+                    '<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"><\/script>',
+                    '<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"><\/script>',
+                    '<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"><\/script>',
+                    '<link rel="stylesheet" href="' + escapeHtml(demo.css) + '">',
+                    '</head>',
+                    '<body>',
+                    '<div id="loading">' + demo.loadingMarkup + '</div>',
+                    '<div id="canvas-container"></div>',
+                    '<div class="control-panel">',
+                    '<div class="panel-title">' + escapeHtml(demo.panelTitle) + '</div>',
+                    buildButtons(demo.buttons),
+                    '</div>',
+                    '<div class="scene-info">',
+                    '<div class="scene-title" id="sceneTitle">' + escapeHtml(demo.sceneTitle) + '</div>',
+                    '<div class="scene-desc" id="sceneDesc">' + escapeHtml(demo.sceneDesc) + '</div>',
+                    '</div>',
+                    '<script src="shared/epic_exploration.js"><\/script>',
+                    '<script src="' + escapeHtml(demo.js) + '"><\/script>',
+                    '</body>',
+                    '</html>'
+                ].join('');
+            }
+
+            function loadDemo(demo, button) {
+                frame.srcdoc = buildShell(demo);
+                setActive(button);
+                scheduleHide();
+            }
+
+            demos.forEach(function (demo, index) {
+                var button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'scene-btn';
+                button.textContent = demo.label;
+                if (index === 0) {
+                    button.setAttribute('aria-current', 'true');
+                }
+
+                button.addEventListener('click', function () {
+                    loadDemo(demo, button);
+                });
+
+                nav.appendChild(button);
+            });
+
+            dockToggleBtn.addEventListener('click', function () {
+                if (dock.classList.contains('is-hidden')) {
+                    openDock();
+                } else {
+                    closeDock();
+                }
+            });
+
+            dock.addEventListener('mouseenter', clearHideTimer);
+            dock.addEventListener('mouseleave', scheduleHide);
+            dockToggleBtn.addEventListener('mouseenter', clearHideTimer);
+            dockToggleBtn.addEventListener('mouseleave', function () {
+                if (!dock.classList.contains('is-hidden')) {
+                    scheduleHide();
+                }
+            });
+
+            frame.addEventListener('load', function () {
+                scheduleHide();
+            });
+
+            frame.srcdoc = buildShell(demos[0]);
+            scheduleHide();
+        })();
+    </script>
+</body>
+
+</html>
